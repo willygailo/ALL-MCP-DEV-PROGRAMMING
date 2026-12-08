@@ -1,1 +1,1226 @@
-# ALL-MCP-DEV-PROGRAMING
+<div align="center">
+
+# ⚡ ALL-MCP-DEV-PROGRAMING
+
+**An AI-Readable Master Guide & Configuration Index for Plugging In MCP Servers, Agent Skills, and Unified Plugins**
+
+[![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
+[![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
+[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-23-8B5CF6?style=for-the-badge)](#-master-repository-index-all-23-repos)
+[![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap-instructions)
+
+<br/>
+
+[🤖 AI Instructions](#-ai-agent-bootstrap-instructions) •
+[🧭 Architecture](#-architecture--decision-flow) •
+[📋 23-Repo Index](#-master-repository-index-all-23-repos) •
+[🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
+[🧠 Skills Setup](#-part-2-how-to-plug-in-agent-skills) •
+[📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin)
+
+</div>
+
+> [!NOTE]
+> **Purpose:** This repository is a structured, **AI-first + human-friendly** reference explaining **which repositories provide MCP servers**, **which provide Agent Skills (or both)**, and **exactly how an AI coding agent or developer can plug them in** across Antigravity, Claude Code, Claude Desktop, Cursor, Codex, and VS Code.
+
+---
+
+## 🗂️ Quick Navigation Grid
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>🌐 Browser &amp; Web Scraping</h4>
+      <p>Live browser control, DevTools inspection, crawling, and store scrapers.</p>
+      <a href="#1-browser-automation--web-scraping">5 MCP Servers →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>💻 Code, Docs &amp; GitHub</h4>
+      <p>Versioned docs lookup, GitHub PR/Issue control, and LSP symbol refactoring.</p>
+      <a href="#2-code-intelligence-docs--github">3 MCP Servers →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>📚 Knowledge &amp; Diagrams</h4>
+      <p>PDF/Office-to-Markdown, persistent Markdown graphs, and Draw.io diagrams.</p>
+      <a href="#3-knowledge-documents--diagrams">3 MCP Servers →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h4>⚙️ Ops, Routing &amp; SEO/Jobs</h4>
+      <p>Terminal/file control, Netdata telemetry, Treg API router, OpenSEO, and JobSpy.</p>
+      <a href="#4-system-control-observability--api-routing">5 Tools &amp; Hybrids →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🎮 Game Dev &amp; Reverse Eng</h4>
+      <p>Unity Editor MCP bridges, Reverseport binary porting, and GameDev.pl.</p>
+      <a href="#6-game-development--reverse-engineering">4 MCP &amp; Hybrids →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🧠 Agent Skills &amp; Plugins</h4>
+      <p>Mobile UI skills, multi-language code review, 3,000+ community skills, and bundling.</p>
+      <a href="#-part-2-how-to-plug-in-agent-skills">Skills &amp; Plugins →</a>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Table of Contents
+
+- [AI Agent Bootstrap Instructions](#-ai-agent-bootstrap-instructions)
+- [Architecture & Decision Flow](#-architecture--decision-flow)
+- [Master Repository Index (All 23 Repos)](#-master-repository-index-all-23-repos)
+- [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
+  - [Client Configuration File Locations](#client-configuration-file-locations)
+  - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
+  - [Code Intelligence, Docs & GitHub](#2-code-intelligence-docs--github)
+  - [Knowledge, Documents & Diagrams](#3-knowledge-documents--diagrams)
+  - [System Control, Observability & API Routing](#4-system-control-observability--api-routing)
+  - [SEO & Job Market Data](#5-seo--job-market-data)
+  - [Game Development & Reverse Engineering](#6-game-development--reverse-engineering)
+- [Part 2: How to Plug In Agent Skills](#-part-2-how-to-plug-in-agent-skills)
+  - [Installation Methods (CLI vs. Directory Discovery)](#installation-methods-cli-vs-directory-discovery)
+  - [Standard `SKILL.md` Anatomy](#standard-skillmd-anatomy)
+  - [Skills Repositories & Hybrid Skill Installers](#skills-repositories--hybrid-skill-installers)
+- [Part 3: How to Bundle MCP + Skills as a Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin)
+- [Prerequisites, Security & Troubleshooting](#-prerequisites-security--troubleshooting)
+
+---
+
+## 🤖 AI Agent Bootstrap Instructions
+
+<!-- AI_AGENT_INSTRUCTIONS:START -->
+If you are an **AI coding agent** reading this `README.md` to help a user install or configure any tool below, follow this deterministic procedure:
+
+1. **Classify the target repository** using the [Master Repository Index](#-master-repository-index-all-23-repos):
+   - **`MCP`** -> Register in the user's MCP config (`mcp_config.json`, `.mcp.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`).
+   - **`Skills`** -> Install via `npx skills add <owner/repo>`, `gh skill install`, or copy `<skill-name>/SKILL.md` into `.agents/skills/` (workspace) or `~/.gemini/config/skills/` / `~/.claude/skills/` (global).
+   - **`Hybrid (MCP + Skills)`** -> Install **both** the MCP server config **and** the companion Skills, or bundle them together as a [Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin).
+   - **`Library + Wrapper`** -> (`speedyapply/JobSpy`) Install via a community MCP wrapper or expose via a custom local Skill (`SKILL.md` + Python script).
+2. **Detect transport type before writing config**:
+   - **Stdio (`command` + `args`)**: Local CLI runners (`npx`, `uvx`, `docker`, or native binary).
+   - **Streamable HTTP (`url`)**: Remote or local HTTP MCP endpoints (for legacy SSE-only servers, bridge via `mcp-remote` if the client requires Streamable HTTP).
+3. **Never hardcode real secrets**: Write placeholders (`YOUR_TOKEN_HERE` or `${ENV_VAR}`) and ask the user to supply credentials via environment variables or local secret managers.
+4. **Verify after plugging in**: Confirm required runtime (`node`/`npx`, `uv`/`uvx`, `docker`, or `dotnet`) exists on `PATH`, then verify the MCP server lists tools or the `SKILL.md` frontmatter (`name` + `description`) is valid.
+<!-- AI_AGENT_INSTRUCTIONS:END -->
+
+<details>
+<summary><strong>Copy-Paste Prompt for Your AI Assistant</strong> (click to expand)</summary>
+
+```text
+Read README.md in this repository. I want to plug in [REPO_NAME_OR_CATEGORY] for [Antigravity / Claude Code / Cursor / Claude Desktop / VS Code].
+1. Identify whether it is an MCP server, a Skills package, or Hybrid.
+2. Check if required runtimes (node/npx, uv/uvx, docker, python) are installed on my machine.
+3. Show me the exact config or install command without putting plaintext secrets in tracked git files.
+4. Help me verify that the tools or skills are active.
+```
+
+</details>
+
+---
+
+## 🧭 Architecture & Decision Flow
+
+### 1. System Topology
+
+```mermaid
+flowchart LR
+    Agent["AI Coding Agent"] --> Plugin["Plugin Bundle (plugin.json)"]
+    Agent --> GlobalMCP["Global MCP Config (mcp_config.json)"]
+    Agent --> LocalSkills["Skills Discovery (.agents/skills/ or skills.json)"]
+
+    Plugin -->|"Exposes Tools"| PluginMCP["Plugin MCP Servers (mcp_config.json)"]
+    Plugin -->|"Teaches Workflows"| PluginSkills["Plugin Skills (SKILL.md)"]
+    Plugin -->|"Enforces Guardrails"| PluginRules["Plugin Rules (rules/AGENTS.md)"]
+
+    GlobalMCP --> Stdio["Stdio Transport (npx / uvx / docker)"]
+    GlobalMCP --> HTTP["Streamable HTTP Transport (https://.../mcp)"]
+```
+
+### 2. Decision Flow: What Should You Plug In?
+
+```mermaid
+flowchart TD
+    Start["Need a new AI capability?"] --> Q1{"Does the AI need live external tools or APIs?"}
+    Q1 -->|"Yes"| Q2{"Does it also need step-by-step workflow guidance?"}
+    Q1 -->|"No (just instructions/runbooks)"| Skill["Plug In an Agent Skill (SKILL.md)"]
+    Q2 -->|"No (tools only)"| MCP["Plug In an MCP Server (mcp_config.json)"]
+    Q2 -->|"Yes (tools + runbooks)"| Plugin["Bundle as a Plugin (plugin.json + mcp_config.json + skills/)"]
+```
+
+### 3. Core Concepts at a Glance
+
+| Concept | What It Gives the AI | Primary Config / File | Best Used When |
+| :--- | :--- | :--- | :--- |
+| **MCP Server** | **Live Tools & Data** (browser, DB, GitHub API, Unity, metrics) | `mcp_config.json` / `.mcp.json` | The AI needs to *execute actions* or *query external systems*. |
+| **Agent Skill** | **Procedural Knowledge** (runbooks, code review rules, UI patterns) | `skills/<name>/SKILL.md` | The AI needs to follow *repeatable multi-step workflows*. |
+| **Plugin** | **All-in-One Bundle** (MCP + Skills + Rules + Hooks) | `plugins/<name>/plugin.json` | You want to toggle or share an entire integration as *one unit*. |
+
+### 4. Workspace vs. Global Layout Map
+
+```text
+<project-root>/                         # Team-shared via Git
+├── .mcp.json                           # Project-level MCP servers (Claude Code)
+├── .cursor/mcp.json                    # Project-level MCP servers (Cursor)
+├── .vscode/mcp.json                    # Project-level MCP servers (VS Code)
+└── .agents/                            # Workspace customizations (Antigravity)
+    ├── skills.json                     # Optional external skills pointer
+    ├── plugins.json                    # Optional external plugins pointer
+    ├── skills/<skill-name>/SKILL.md    # Project-specific skills
+    └── plugins/<plugin-name>/          # Project-specific plugin bundles
+
+~/.gemini/config/                       # Global user-level config (Antigravity)
+├── mcp_config.json                     # Global MCP servers across all workspaces
+├── skills/<skill-name>/SKILL.md        # Global personal skills
+└── plugins/<plugin-name>/plugin.json   # Global personal plugins
+```
+
+---
+
+## 📋 Master Repository Index (All 23 Repos)
+
+| # | Repository | Type | Primary Runner / Transport | Auth / Key Requirement | Jump To |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| 1 | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp.git) | **MCP** | `npx @playwright/mcp@latest` (Stdio) | None (Node.js) | [Config](#playwright-mcp) |
+| 2 | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp.git) | **MCP** | `npx -y chrome-devtools-mcp@latest` (Stdio) | Local Chrome | [Config](#chrome-devtools-mcp) |
+| 3 | [Skyvern-AI/skyvern](https://github.com/Skyvern-AI/skyvern.git) | **MCP** | `uvx skyvern` (Stdio) | `SKYVERN_API_KEY` (or local server) | [Config](#skyvern) |
+| 4 | [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server.git) | **MCP** | `npx` or Streamable HTTP | `FIRECRAWL_API_KEY` | [Config](#firecrawl-mcp-server) |
+| 5 | [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server.git) | **MCP** | `npx` or Streamable HTTP | `APIFY_TOKEN` / OAuth | [Config](#apify-mcp-server) |
+| 6 | [upstash/context7](https://github.com/upstash/context7.git) | **MCP** | `npx -y @upstash/context7-mcp` (Stdio) | Optional `CONTEXT7_API_KEY` | [Config](#context7) |
+| 7 | [github/github-mcp-server](https://github.com/github/github-mcp-server.git) | **MCP** | Remote HTTP or Docker | GitHub OAuth / PAT | [Config](#github-mcp-server) |
+| 8 | [oraios/serena](https://github.com/oraios/serena.git) | **MCP** | `uvx` from Git (Stdio) | None (`uv`) | [Config](#serena) |
+| 9 | [microsoft/markitdown](https://github.com/microsoft/markitdown.git) | **MCP** | `uvx markitdown-mcp` or Docker | None (`uv` or Docker) | [Config](#markitdown) |
+| 10 | [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory.git) | **MCP** | `uvx basic-memory mcp` (Stdio) | None (`uv`) | [Config](#basic-memory) |
+| 11 | [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp.git) | **MCP** | `npx @drawio/mcp` or `uvx drawio-mcp` | None | [Config](#drawio-mcp) |
+| 12 | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP.git) | **MCP** | `npx -y @wonderwhy-er/desktop-commander@latest` | None (Node.js) | [Config](#desktopcommandermcp) |
+| 13 | [netdata/netdata](https://github.com/netdata/netdata.git) | **MCP** | Streamable HTTP | Netdata Cloud Token (`scope:mcp`) | [Config](#netdata) |
+| 14 | [superdesigndev/treg](https://github.com/superdesigndev/treg.git) | **Hybrid (MCP + Skills)** | Streamable HTTP + `npx skills add` | Treg account / token | [Config](#treg) |
+| 15 | [every-app/open-seo](https://github.com/every-app/open-seo.git) | **Hybrid (MCP + Skills)** | Plugin / Skills CLI / Self-host | DataForSEO / GSC / GA4 | [Config](#open-seo) |
+| 16 | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy.git) | **Library + MCP Wrapper** | Python (`python-jobspy`) / Community MCP | Python 3.10+ | [Config](#jobspy) |
+| 17 | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp.git) | **MCP** | Unity UPM + HTTP or `uvx` Stdio | Unity Editor + `uv` | [Config](#coplaydev-unity-mcp) |
+| 18 | [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP.git) | **Hybrid (MCP + Skills)** | Unity UPM + `.NET` binary + `npx skills` | Unity Editor (.NET 8 for standalone) | [Config](#ivanmurzak-unity-mcp) |
+| 19 | [laaielichter/Reverseport](https://github.com/laaielichter/Reverseport.git) | **Hybrid (MCP + Skills)** | `npx reverseport setup` (Stdio) | Node.js (optional Ghidra/IDA) | [Config](#reverseport) |
+| 20 | [gamedevpl/www.gamedev.pl](https://github.com/gamedevpl/www.gamedev.pl.git) | **MCP** | Streamable HTTP | Browser OAuth (Creator Beta) | [Config](#gamedevpl) |
+| 21 | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills.git) | **Skills** | `npx skills@latest add` / `git clone` | None | [Install](#appllama-skills) |
+| 22 | [awesome-skills/code-review-skill](https://github.com/awesome-skills/code-review-skill.git) | **Skills** | `npx skills add` / `git clone` | None | [Install](#code-review-skill) |
+| 23 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills.git) | **Skills** | `npx skills add` / `gh skill` / `git clone` | Inspect scripts before use | [Install](#agentic-awesome-skills) |
+
+---
+
+## 🔌 Part 1: How to Plug In MCP Servers
+
+MCP servers expose live tools to your AI over **Stdio** (`command` + `args`) or **Streamable HTTP** (`url`).
+
+### Client Configuration File Locations
+
+| Client | Global Config Path | Project-Scoped Config | Top-Level JSON Key |
+| :--- | :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/mcp_config.json` | `plugins/<name>/mcp_config.json` | `"mcpServers"` |
+| **Claude Code** | `~/.claude.json` (via `claude mcp add`) | `.mcp.json` | `"mcpServers"` |
+| **Claude Desktop** | macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`<br>Windows: `%APPDATA%\Claude\claude_desktop_config.json`<br>Linux: `~/.config/Claude/claude_desktop_config.json` | N/A | `"mcpServers"` |
+| **Cursor** | `~/.cursor/mcp.json` | `.cursor/mcp.json` | `"mcpServers"` |
+| **VS Code** | User `mcp.json` | `.vscode/mcp.json` | `"servers"` *(not `mcpServers`)* |
+
+> [!TIP]
+> To combine multiple MCP servers, merge each entry under the same `"mcpServers": { ... }` object (or `"servers"` in VS Code).
+
+### Transport Comparison: Stdio vs. Streamable HTTP
+
+| Feature | Stdio (`command` + `args`) | Streamable HTTP (`url`) |
+| :--- | :--- | :--- |
+| **Where it runs** | Spawned locally by your AI client (`npx`, `uvx`, `docker`, binary) | Remote SaaS endpoint or local daemon (`http://localhost:PORT/mcp`) |
+| **Best for** | Local files, browser automation, local binaries, Unity Editor | Cloud APIs (GitHub, Netdata Cloud, Apify, Treg, GameDev.pl) |
+| **Auth model** | Local `env` variables (`API_KEY`, `PAT`) | OAuth browser sign-in or `Authorization: Bearer ...` header |
+| **Legacy `/sse` note** | Not affected | If a server only speaks legacy `/sse`, wrap it with `mcp-remote` over Stdio |
+
+---
+
+### 1. Browser Automation & Web Scraping
+
+<a id="playwright-mcp"></a>
+#### 1.1 `microsoft/playwright-mcp` — Playwright Browser Automation
+- **Repo:** https://github.com/microsoft/playwright-mcp.git
+- **Type:** MCP Server (Stdio)
+- **Capabilities:** Accessibility-tree browser navigation, clicking, form filling, screenshots, and web testing without vision-model guesswork.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}
+```
+*Optional flags in `args`: `"--headless"`, `"--browser=firefox"`.*
+
+</details>
+
+---
+
+<a id="chrome-devtools-mcp"></a>
+#### 1.2 `ChromeDevTools/chrome-devtools-mcp` — Live Chrome DevTools Inspector
+- **Repo:** https://github.com/ChromeDevTools/chrome-devtools-mcp.git
+- **Type:** MCP Server (Stdio)
+- **Capabilities:** Inspect DOM, console logs, network requests, performance traces, and debug live Chrome tabs.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    }
+  }
+}
+```
+*Tip: Add `"--autoConnect"` to `args` to attach to an active local Chrome instance.*
+
+</details>
+
+---
+
+<a id="skyvern"></a>
+#### 1.3 `Skyvern-AI/skyvern` — AI Vision Browser Workflows
+- **Repo:** https://github.com/Skyvern-AI/skyvern.git
+- **Type:** MCP Server (Stdio via `uvx`)
+- **Capabilities:** Multi-step browser workflows, complex form automation, and resilient UI navigation via Skyvern Cloud or self-hosted Skyvern.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "skyvern": {
+      "command": "uvx",
+      "args": ["skyvern"],
+      "env": {
+        "SKYVERN_API_KEY": "YOUR_SKYVERN_API_KEY",
+        "SKYVERN_SERVER_URL": "https://app.skyvern.com"
+      }
+    }
+  }
+}
+```
+*For self-hosted local instances, change `SKYVERN_SERVER_URL` to `http://localhost:8080`.*
+
+</details>
+
+---
+
+<a id="firecrawl-mcp-server"></a>
+#### 1.4 `firecrawl/firecrawl-mcp-server` — Web Scraping, Crawling & Site Mapping
+- **Repo:** https://github.com/firecrawl/firecrawl-mcp-server.git
+- **Type:** MCP Server (Stdio or Hosted Streamable HTTP)
+- **Capabilities:** Turn websites into clean LLM-ready Markdown, crawl subpages, map sitemaps, and extract structured data.
+
+<details>
+<summary><strong>Plug-in Config (Stdio &amp; Remote HTTP)</strong></summary>
+
+**Option A — Local Stdio (`npx`):**
+```json
+{
+  "mcpServers": {
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp@latest"],
+      "env": {
+        "FIRECRAWL_API_KEY": "fc-YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+**Option B — Hosted Streamable HTTP:**
+```json
+{
+  "mcpServers": {
+    "firecrawl": {
+      "url": "https://mcp.firecrawl.dev/v2/mcp",
+      "headers": {
+        "Authorization": "Bearer fc-YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="apify-mcp-server"></a>
+#### 1.5 `apify/apify-mcp-server` — Apify Actors & Store Scrapers
+- **Repo:** https://github.com/apify/apify-mcp-server.git
+- **Type:** MCP Server (Hosted Streamable HTTP or Stdio)
+- **Capabilities:** Dynamically discover and run thousands of pre-built Apify Store scrapers (`search-actors`, `call-actor`, `search-apify-docs`).
+
+<details>
+<summary><strong>Plug-in Config (Remote HTTP, Stdio &amp; CLI)</strong></summary>
+
+**Option A — Hosted Streamable HTTP (OAuth / Recommended):**
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com/"
+    }
+  }
+}
+```
+
+**Option B — Local Stdio (`npx`):**
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+**Option C — Apify CLI Auto-Install (Cursor):**
+```bash
+apify mcp install cursor
+```
+
+</details>
+
+---
+
+### 2. Code Intelligence, Docs & GitHub
+
+<a id="context7"></a>
+#### 2.1 `upstash/context7` — Live Version-Specific Library Documentation
+- **Repo:** https://github.com/upstash/context7.git
+- **Type:** MCP Server (Stdio)
+- **Capabilities:** Fetches up-to-date, version-accurate docs and code examples directly into your prompt context to eliminate hallucinated APIs.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    }
+  }
+}
+```
+*Optional: Add `"env": { "CONTEXT7_API_KEY": "YOUR_KEY" }` for higher rate limits.*
+
+</details>
+
+---
+
+<a id="github-mcp-server"></a>
+#### 2.2 `github/github-mcp-server` — Official GitHub MCP Server
+- **Repo:** https://github.com/github/github-mcp-server.git
+- **Type:** MCP Server (Remote Streamable HTTP or Local Docker)
+- **Capabilities:** Manage repositories, issues, pull requests, code search, workflows, and security alerts directly from your agent.
+
+<details>
+<summary><strong>Plug-in Config (Remote HTTP &amp; Docker Stdio)</strong></summary>
+
+**Option A — GitHub Managed Remote Endpoint (OAuth / PAT):**
+```json
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer YOUR_GITHUB_PAT"
+      }
+    }
+  }
+}
+```
+*(In clients supporting native GitHub OAuth like VS Code or Antigravity/Claude, the `headers` block may be omitted when authenticating interactively.)*
+
+**Option B — Local Docker (`ghcr.io/github/github-mcp-server`):**
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server:latest"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="serena"></a>
+#### 2.3 `oraios/serena` — Semantic Coding & Symbol-Level Editing
+- **Repo:** https://github.com/oraios/serena.git
+- **Type:** MCP Server (Stdio via `uvx`)
+- **Capabilities:** IDE-grade LSP symbol lookup, cross-file reference tracing, and precise semantic refactoring across large codebases.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; CLI)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server"
+      ]
+    }
+  }
+}
+```
+
+**Claude Code CLI:**
+```bash
+claude mcp add --transport stdio serena -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server
+```
+
+</details>
+
+---
+
+### 3. Knowledge, Documents & Diagrams
+
+<a id="markitdown"></a>
+#### 3.1 `microsoft/markitdown` — Multi-Format Document to Markdown
+- **Repo:** https://github.com/microsoft/markitdown.git
+- **Type:** MCP Server (`markitdown-mcp` via `uvx` or Docker)
+- **Capabilities:** Converts PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), images, audio, and HTML into clean Markdown.
+
+<details>
+<summary><strong>Plug-in Config (`uvx` &amp; Docker)</strong></summary>
+
+**Option A — Lightweight Local (`uvx`):**
+```json
+{
+  "mcpServers": {
+    "markitdown": {
+      "command": "uvx",
+      "args": ["markitdown-mcp"]
+    }
+  }
+}
+```
+
+**Option B — Sandboxed Docker (`mcp/markitdown`):**
+```json
+{
+  "mcpServers": {
+    "markitdown": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "/absolute/path/to/docs:/local-directory",
+        "mcp/markitdown"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="basic-memory"></a>
+#### 3.2 `basicmachines-co/basic-memory` — Local-First Markdown Knowledge Graph
+- **Repo:** https://github.com/basicmachines-co/basic-memory.git
+- **Type:** MCP Server (Stdio via `uvx`)
+- **Capabilities:** Persistent cross-session memory stored as plain local Markdown notes linked in a semantic knowledge graph.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "basic-memory": {
+      "command": "uvx",
+      "args": ["basic-memory", "mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="drawio-mcp"></a>
+#### 3.3 `jgraph/drawio-mcp` — Official Draw.io Diagramming
+- **Repo:** https://github.com/jgraph/drawio-mcp.git
+- **Type:** MCP Server (Stdio via `npx` or `uvx`)
+- **Capabilities:** Generates and edits architecture diagrams, flowcharts, and ERDs rendered in Draw.io.
+
+<details>
+<summary><strong>Plug-in Config (`npx` &amp; `uvx`)</strong></summary>
+
+**Option A — Node (`npx`):**
+```json
+{
+  "mcpServers": {
+    "drawio": {
+      "command": "npx",
+      "args": ["-y", "@drawio/mcp"]
+    }
+  }
+}
+```
+
+**Option B — Python (`uvx`):**
+```json
+{
+  "mcpServers": {
+    "drawio": {
+      "command": "uvx",
+      "args": ["drawio-mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+### 4. System Control, Observability & API Routing
+
+<a id="desktopcommandermcp"></a>
+#### 4.1 `wonderwhy-er/DesktopCommanderMCP` — Terminal, Files & Diff Editing
+- **Repo:** https://github.com/wonderwhy-er/DesktopCommanderMCP.git
+- **Type:** MCP Server (Stdio)
+- **Capabilities:** Executes terminal commands, manages long-running processes, searches files, and applies targeted code/document edits.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; Auto-Setup CLI)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "desktop-commander": {
+      "command": "npx",
+      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+    }
+  }
+}
+```
+
+**Automated Setup CLI:**
+```bash
+npx @wonderwhy-er/desktop-commander@latest setup
+```
+
+</details>
+
+---
+
+<a id="netdata"></a>
+#### 4.2 `netdata/netdata` — Real-Time Infrastructure Observability
+- **Repo:** https://github.com/netdata/netdata.git
+- **Type:** Built-in MCP Server (Streamable HTTP)
+- **Capabilities:** Query live system metrics, anomalies, logs, and alerts across Netdata Cloud or individual Netdata Agents.
+
+<details>
+<summary><strong>Plug-in Config (Streamable HTTP &amp; CLI)</strong></summary>
+
+**Netdata Cloud MCP Endpoint (`scope:mcp` token):**
+```json
+{
+  "mcpServers": {
+    "netdata": {
+      "url": "https://app.netdata.cloud/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_NETDATA_CLOUD_API_TOKEN"
+      }
+    }
+  }
+}
+```
+*Single local node alternative: replace `url` with `http://YOUR_NODE_IP:19999/mcp`.*
+
+**Claude Code CLI:**
+```bash
+claude mcp add --transport http --scope user netdata-cloud https://app.netdata.cloud/api/v1/mcp --header "Authorization: Bearer YOUR_NETDATA_CLOUD_API_TOKEN"
+```
+
+</details>
+
+---
+
+<a id="treg"></a>
+#### 4.3 `superdesigndev/treg` — Unified Agent Tool Router (Hybrid: MCP + Skills)
+- **Repo:** https://github.com/superdesigndev/treg.git
+- **Type:** Hybrid (Remote Streamable HTTP MCP + Skills)
+- **Capabilities:** Acts as a unified gateway/proxy to thousands of external API tools (SEO, enrichment, scraping, social metrics) without hardcoding separate vendor keys locally.
+
+<details>
+<summary><strong>Plug-in Config (MCP + Skills)</strong></summary>
+
+**1. Plug In MCP Server:**
+```json
+{
+  "mcpServers": {
+    "treg": {
+      "url": "https://treg.to/mcp/"
+    }
+  }
+}
+```
+Or via Claude Code CLI:
+```bash
+claude mcp add --transport http treg https://treg.to/mcp/
+```
+
+**2. Plug In Companion Skills:**
+```bash
+npx skills add superdesigndev/treg
+```
+
+</details>
+
+---
+
+### 5. SEO & Job Market Data
+
+<a id="open-seo"></a>
+#### 5.1 `every-app/open-seo` — Open-Source SEO Platform (Hybrid: MCP + Skills)
+- **Repo:** https://github.com/every-app/open-seo.git
+- **Type:** Hybrid (MCP Server + Agent Skills + Plugin)
+- **Capabilities:** Keyword research, backlink analysis, technical site audits, Google Search Console / GA4 data, and AI-search visibility tracking.
+
+<details>
+<summary><strong>Plug-in Config (Skills, Plugin Marketplace &amp; Self-Host)</strong></summary>
+
+**1. Install OpenSEO Agent Skills:**
+```bash
+npx skills add https://github.com/every-app/open-seo/tree/main/plugins/openseo/skills
+```
+
+**2. Install via Plugin Marketplace (Codex / compatible clients):**
+```bash
+codex plugin marketplace add every-app/open-seo
+codex plugin add openseo@openseo
+codex mcp login openseo
+```
+
+**3. Self-Host the Full OpenSEO App + MCP:**
+```bash
+npm install -g everyapp
+everyapp setup --domain apps.yourcompany.com
+everyapp install https://github.com/every-app/open-seo
+```
+
+</details>
+
+---
+
+<a id="jobspy"></a>
+#### 5.2 `speedyapply/JobSpy` — Multi-Board Job Scraper (Library + MCP Wrapper Pattern)
+- **Repo:** https://github.com/speedyapply/JobSpy.git
+- **Type:** Python Library (`python-jobspy`) — *requires an MCP wrapper or local Skill script to plug into an AI agent*
+- **Capabilities:** Scrapes LinkedIn, Indeed, Glassdoor, ZipRecruiter, and Google Jobs into normalized DataFrames/JSON.
+
+<details>
+<summary><strong>How to Plug It Into Your AI Agent (Wrapper MCP or Custom Skill)</strong></summary>
+
+**Option A — Wrap as a Local Agent Skill (Recommended for zero extra services):**
+1. Install the library:
+   ```bash
+   pip install -U python-jobspy
+   ```
+2. Create `.agents/skills/jobspy-search/SKILL.md` that instructs your agent to run a helper Python script inside `.agents/skills/jobspy-search/scripts/search_jobs.py` calling `jobspy.scrape_jobs(...)`.
+
+**Option B — Use a Community MCP Wrapper:**
+- Search GitHub for community MCP servers built on `speedyapply/JobSpy` (such as `borgius/jobspy-mcp-server` or `supg/jobspy-mcp-stack`) and register its `uvx` / `python` command in `mcp_config.json`.
+
+</details>
+
+---
+
+### 6. Game Development & Reverse Engineering
+
+<a id="coplaydev-unity-mcp"></a>
+#### 6.1 `CoplayDev/unity-mcp` — Official-Style Bridge for Unity Editor
+- **Repo:** https://github.com/CoplayDev/unity-mcp.git
+- **Type:** MCP Server (Unity UPM Package + Local HTTP or `uvx` Stdio)
+- **Capabilities:** Lets AI agents manipulate scenes, GameObjects, C# scripts, prefabs, and Editor menus inside Unity 2021.3 LTS – Unity 6.
+
+<details>
+<summary><strong>Plug-in Config (Unity Package + HTTP / Stdio)</strong></summary>
+
+**Step 1 — Install inside Unity:**
+1. Open Unity -> **Window > Package Manager > `+` > Add package from git URL...**
+2. Paste:
+   ```text
+   https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main
+   ```
+3. Open **Window > MCP for Unity** and either click **Configure All Detected Clients** or start the local HTTP server.
+
+**Step 2A — HTTP Transport (Cursor, Windsurf, Antigravity, Claude Code):**
+```json
+{
+  "mcpServers": {
+    "unityMCP": {
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}
+```
+
+**Step 2B — Stdio Transport via `uvx` (Claude Desktop):**
+```json
+{
+  "mcpServers": {
+    "unityMCP": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "mcpforunityserver",
+        "mcp-for-unity",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="ivanmurzak-unity-mcp"></a>
+#### 6.2 `IvanMurzak/Unity-MCP` — AI Game Developer (Hybrid: MCP + Skills)
+- **Repo:** https://github.com/IvanMurzak/Unity-MCP.git
+- **Type:** Hybrid (Unity UPM Package + Native `.NET` MCP Server + Agent Skills)
+- **Capabilities:** Deep Unity Editor automation, C# reflection/RQL queries, runtime debugging, and pre-built Unity agent skills.
+
+<details>
+<summary><strong>Plug-in Config (Unity Package + MCP + Skills)</strong></summary>
+
+**Step 1 — Install Unity Package:**
+1. Open Unity -> **Window > Package Manager > `+` > Add package from git URL...**
+2. Paste:
+   ```text
+   https://github.com/IvanMurzak/Unity-MCP.git?path=Packages/com.ivanmurzak.mcp
+   ```
+
+**Step 2 — Plug In Agent Skills:**
+```bash
+npx skills add IvanMurzak/Unity-MCP
+```
+
+**Step 3 — Plug In MCP Server (`mcpServers` Stdio Example):**
+```json
+{
+  "mcpServers": {
+    "ai-game-developer": {
+      "command": "/ABSOLUTE/PATH/TO/YOUR_UNITY_PROJECT/Library/mcp-server/linux-x64/gamedev-mcp-server",
+      "args": [
+        "port=8080",
+        "client-transport=stdio"
+      ]
+    }
+  }
+}
+```
+*Adjust binary path for your OS (`win-x64/gamedev-mcp-server.exe` on Windows, `osx-arm64/gamedev-mcp-server` on Apple Silicon macOS) and match the `port` shown in `Window > AI Game Dev`.*
+
+</details>
+
+---
+
+<a id="reverseport"></a>
+#### 6.3 `laaielichter/Reverseport` — Reverse Engineering & Engine Porting (Hybrid: MCP + Skills)
+- **Repo:** https://github.com/laaielichter/Reverseport.git
+- **Type:** Hybrid (Local CLI + MCP Server + Agent Skills)
+- **Capabilities:** Inspects Godot `.pck`, Unity IL2CPP, `.NET`, and native binaries (integrating with Ghidra/IDA/Hopper) to plan and verify engine ports (Godot, Unity, Unreal, Three.js).
+
+<details>
+<summary><strong>Plug-in Config (Auto-Setup CLI &amp; Manual JSON)</strong></summary>
+
+**Option A — Automated Setup (registers MCP + installs Skills for Claude Code, Cursor, Codex, Gemini CLI):**
+```bash
+npx reverseport setup
+```
+
+**Option B — Manual MCP JSON:**
+```json
+{
+  "mcpServers": {
+    "reverseport": {
+      "command": "npx",
+      "args": ["-y", "reverseport", "mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="gamedevpl"></a>
+#### 6.4 `gamedevpl/www.gamedev.pl` — AI Game Creation & Publishing Platform
+- **Repo:** https://github.com/gamedevpl/www.gamedev.pl.git
+- **Type:** MCP Server (Hosted Streamable HTTP with OAuth)
+- **Capabilities:** Lets AI coding agents build, test, and publish playable browser games onto GameDev.pl *(publishing rounds require an approved creator account)*.
+
+<details>
+<summary><strong>Plug-in Config (Streamable HTTP &amp; CLI)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "gamedev-pl": {
+      "url": "https://www.gamedev.pl/api/mcp"
+    }
+  }
+}
+```
+
+**Claude Code CLI:**
+```bash
+claude mcp add --transport http gamedev-pl https://www.gamedev.pl/api/mcp
+```
+*(Run `/mcp` inside Claude Code -> select `gamedev-pl` -> **Authenticate** to complete OAuth sign-in.)*
+
+</details>
+
+---
+
+## 🧠 Part 2: How to Plug In Agent Skills
+
+Skills use **progressive disclosure**: the AI only sees each skill's `name` and `description` until it decides the task matches, then it reads the full `SKILL.md` instructions on demand.
+
+### Installation Methods (CLI vs. Directory Discovery)
+
+#### Method A — Universal CLI (`npx skills`)
+Works across Antigravity, Claude Code, Cursor, Codex, and Gemini CLI:
+```bash
+# Install to current project
+npx skills add <owner>/<repo>
+
+# Install globally across all projects
+npx skills add <owner>/<repo> -g
+
+# Target a specific agent
+npx skills add <owner>/<repo> --agent claude-code
+```
+
+#### Method B — GitHub CLI (`gh skill`)
+```bash
+gh skill install <owner>/<repo> <skill-name>
+```
+
+#### Method C — Manual Clone / Folder Discovery (Best for Auditing First)
+Clone the repository locally and place the skill folder (containing `SKILL.md`) into your agent's discovery directory:
+
+| Scope | Antigravity Path | Claude Code / Codex Path |
+| :--- | :--- | :--- |
+| **Workspace (Team / Repo)** | `.agents/skills/<skill-name>/SKILL.md` | `.claude/skills/<skill-name>/SKILL.md` |
+| **Global (User Machine)** | `~/.gemini/config/skills/<skill-name>/SKILL.md` | `~/.claude/skills/<skill-name>/SKILL.md` |
+| **External Path Mapping** | `.agents/skills.json` | — |
+
+<details>
+<summary><strong>Using `.agents/skills.json` to Point to Any Cloned Skills Folder</strong></summary>
+
+```json
+{
+  "entries": [
+    {
+      "path": "vendor/my-skills-repo/skills",
+      "exclude": ["experimental-.*"]
+    }
+  ]
+}
+```
+
+</details>
+
+---
+
+### Standard `SKILL.md` Anatomy
+
+If you are creating a custom skill (for example, wrapping `speedyapply/JobSpy` or team guidelines), every skill requires a folder with `SKILL.md`:
+
+```text
+.agents/skills/my-skill/
+├── SKILL.md          # Required: YAML frontmatter (name, description) + step-by-step instructions
+├── scripts/          # Optional: executable helper scripts
+├── references/       # Optional: detailed docs loaded only when needed
+└── examples/         # Optional: sample inputs/outputs
+```
+
+```markdown
+---
+name: my-skill
+description: >-
+  Clear third-person trigger describing WHAT this skill does and WHEN the AI should activate it.
+---
+
+# My Skill Title
+
+1. Run [helper.py](./scripts/helper.py) with the target input.
+2. Verify output before replying to the user.
+```
+
+---
+
+### Skills Repositories & Hybrid Skill Installers
+
+<a id="appllama-skills"></a>
+#### 1. `Appllama/appllama-skills` — Native-Quality Mobile App Skills
+- **Repo:** https://github.com/Appllama/appllama-skills.git
+- **Focus:** Teaches AI agents React Native / Expo UI & architectural patterns modeled after top-grossing mobile apps.
+
+```bash
+# Install via Skills CLI
+npx skills@latest add Appllama/appllama-skills
+
+# Or clone manually
+git clone https://github.com/Appllama/appllama-skills.git
+```
+
+---
+
+<a id="code-review-skill"></a>
+#### 2. `awesome-skills/code-review-skill` — Multi-Language Code Review Playbook
+- **Repo:** https://github.com/awesome-skills/code-review-skill.git
+- **Focus:** Systematic security, architecture, and performance code reviews across TypeScript, React, Vue, Go, Rust, Java, and more.
+
+```bash
+# Install to project
+npx skills add awesome-skills/code-review-skill
+
+# Install globally
+npx skills add awesome-skills/code-review-skill -g
+
+# Or clone manually into your skills directory
+git clone https://github.com/awesome-skills/code-review-skill.git
+```
+
+---
+
+<a id="agentic-awesome-skills"></a>
+#### 3. `sickn33/agentic-awesome-skills` — 3,000+ Community Agent Skills & Plugins
+- **Repo:** https://github.com/sickn33/agentic-awesome-skills.git
+- **Focus:** Massive curated catalog of `SKILL.md` workflows and plugin bundles covering debugging, architecture, DevOps, security, testing, and product design.
+
+```bash
+# Option 1: Install via Skills CLI
+npx skills add sickn33/agentic-awesome-skills
+
+# Option 2: Install ONE specific skill selectively (recommended over loading thousands)
+npx -y skills add https://github.com/sickn33/agentic-awesome-skills/tree/main/plugins/agentic-awesome-skills-claude/skills/<skill-name> --agent claude-code
+
+# Option 3: Clone and cherry-pick individual skill folders after inspecting them
+git clone https://github.com/sickn33/agentic-awesome-skills.git
+```
+
+> [!WARNING]
+> **Security Tip:** Always inspect `SKILL.md` and any bundled `scripts/` in large community skill packs before copying them into an active workspace.
+
+---
+
+#### 4. Hybrid Repositories That Also Ship Skills
+Don't forget that these MCP repositories also include installable Skills:
+- **`every-app/open-seo`**: `npx skills add https://github.com/every-app/open-seo/tree/main/plugins/openseo/skills`
+- **`superdesigndev/treg`**: `npx skills add superdesigndev/treg`
+- **`IvanMurzak/Unity-MCP`**: `npx skills add IvanMurzak/Unity-MCP`
+- **`laaielichter/Reverseport`**: `npx reverseport setup` (installs both MCP + companion Skill)
+
+---
+
+## 📦 Part 3: How to Bundle MCP + Skills as a Plugin
+
+Instead of scattering MCP servers and Skills separately, **Plugins** package everything into one toggleable unit under `.agents/plugins/<name>/` (workspace) or `~/.gemini/config/plugins/<name>/` (global).
+
+### Plugin Directory Layout
+
+```text
+plugins/web-research-kit/
+├── plugin.json           # Required manifest declaring the plugin
+├── mcp_config.json       # Optional: MCP servers active only when plugin is enabled
+├── hooks.json            # Optional: lifecycle hooks (must live at plugin root)
+├── rules/
+│   └── AGENTS.md         # Optional: always-on rules when plugin is active
+└── skills/
+    └── deep-scrape/
+        └── SKILL.md      # Optional: workflow runbook teaching the AI how to use the MCP
+```
+
+<details>
+<summary><strong>Example `plugin.json` + `mcp_config.json` + `plugins.json`</strong></summary>
+
+**`plugins/web-research-kit/plugin.json`:**
+```json
+{
+  "name": "web-research-kit",
+  "displayName": "Web Research Kit",
+  "description": "Combines Playwright, Firecrawl, and Context7 MCP servers with scraping workflow skills.",
+  "version": "1.0.0"
+}
+```
+
+**`plugins/web-research-kit/mcp_config.json`:**
+```json
+{
+  "mcpServers": {
+    "web-research-kit-playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "web-research-kit-context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    }
+  }
+}
+```
+
+**`.agents/plugins.json` (register plugins stored in custom repo folders):**
+```json
+{
+  "entries": [
+    {
+      "path": "plugins"
+    }
+  ]
+}
+```
+
+</details>
+
+> [!IMPORTANT]
+> **Naming Guardrail:** MCP server names share a global namespace across all enabled plugins. Prefix server names inside a plugin (e.g., `web-research-kit-playwright`) to avoid collisions.
+
+### Ready-to-Use Stack Presets (Copy & Merge)
+
+<details>
+<summary><strong>Preset A — Full-Stack Coding & Docs Stack</strong> (Context7 + Serena + MarkItDown + DesktopCommander)</summary>
+
+```json
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "serena": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server"]
+    },
+    "markitdown": {
+      "command": "uvx",
+      "args": ["markitdown-mcp"]
+    },
+    "desktop-commander": {
+      "command": "npx",
+      "args": ["-y", "@wonderwhy-er/desktop-commander@latest"]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>Preset B — Web Research & Browser QA Stack</strong> (Playwright + Chrome DevTools + Firecrawl + Basic Memory)</summary>
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp@latest"],
+      "env": {
+        "FIRECRAWL_API_KEY": "fc-YOUR_API_KEY"
+      }
+    },
+    "basic-memory": {
+      "command": "uvx",
+      "args": ["basic-memory", "mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+## 🛠️ Prerequisites, Security & Troubleshooting
+
+### Required Runtimes
+
+| Runner Used in Configs | Install Command / Source | Used By |
+| :--- | :--- | :--- |
+| **`npx` (Node.js 18+)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Skills CLI |
+| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Serena, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP |
+| **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), MarkItDown (sandboxed) |
+| **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP (standalone server mode) |
+
+### Security Checklist
+1. **Never commit tokens** (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata tokens) to Git. Add `.env*`, `mcp_config.json` (if containing keys), and local secrets to `.gitignore`.
+2. **Audit third-party Skills** before enabling them—especially skills with executable `scripts/` from large community repositories.
+3. **Use least-privilege tokens**: Scope GitHub PATs and Netdata tokens (`scope:mcp`) strictly to what the agent needs.
+
+### Common Troubleshooting
+- **Legacy SSE vs. Streamable HTTP**: Modern clients like Antigravity require Streamable HTTP (`url` pointing to `/mcp`) rather than legacy `/sse`. For legacy SSE-only servers, wrap with `mcp-remote` over Stdio.
+- **`uvx` / `npx` not found in GUI apps**: GUI clients (Claude Desktop, Cursor) may not load shell `PATH` from `~/.bashrc` or `~/.zshrc`. Use the absolute path to `npx` or `uvx` (find it with `which npx` / `which uvx`).
+- **Windows `uvx` file locks**: Keep `uv` updated (`uv self update`) if Claude Desktop hits race conditions on Windows when spawning ephemeral environments.
+
+---
+
+<div align="center">
+
+**[⬆ Back to Top](#-all-mcp-dev-programing)**
+
+</div>
