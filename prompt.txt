@@ -3,7 +3,7 @@ AI AUTO-INSTALL PROMPTS FOR ALL-MCP-DEV-PROGRAMING
 ================================================================================
 Instructions for User:
 - Want ZERO editing? Copy and paste PROMPT 0 directly to your AI assistant.
-- Want custom picks? Copy PROMPT 1, 2, 3, or 4 and fill in the [BRACKETS].
+- Want custom picks? Copy PROMPT 1, 2, 3, 4, or 5 and fill in the [BRACKETS].
 ================================================================================
 
 
@@ -23,8 +23,9 @@ Do the following automatically:
    - basicmachines-co/basic-memory
    - jgraph/drawio-mcp
    - wonderwhy-er/DesktopCommanderMCP
+   - modelcontextprotocol/servers (fetch, memory, sequential-thinking, time)
 3. Install `awesome-skills/code-review-skill` into my active client's skills directory (or via `npx skills add awesome-skills/code-review-skill`) after inspecting SKILL.md.
-4. Validate the final JSON config and SKILL.md frontmatter, confirm everything is ready, and ask me at the end if I also want to add any API-key servers (GitHub, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, or `Appllama/appllama-skills` / `sickn33/agentic-awesome-skills`.
+4. Validate the final JSON config and SKILL.md frontmatter, confirm everything is ready, and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`), API-key servers (GitHub, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, `Appllama/appllama-skills` / `sickn33/agentic-awesome-skills`, or MCP SDKs/Inspector.
 
 
 --------------------------------------------------------------------------------
@@ -55,6 +56,8 @@ Choose one preset (keep only the one you want):
 - Preset B: Web Research & Browser QA Stack (playwright-mcp + chrome-devtools-mcp + firecrawl-mcp-server + basic-memory)
 - Preset C: Game Dev Stack (CoplayDev/unity-mcp or IvanMurzak/Unity-MCP + Reverseport + gamedev.pl)
 - Preset D: Growth, Ops & Data Stack (open-seo + treg + netdata + JobSpy)
+- Preset E: Cloud & Official MCP Reference Stack (googleapis/gcloud-mcp + awslabs/mcp + modelcontextprotocol/servers)
+- Preset F: MCP Builder & Debugger Toolkit (typescript-sdk / python-sdk / csharp-sdk + modelcontextprotocol/inspector)
 
 Requirements:
 1. Auto-detect my OS, client config file, and installed runtimes.
@@ -93,30 +96,53 @@ Requirements:
 3. Validate all JSON files and SKILL.md frontmatter, never hardcode plaintext secrets, and verify required runtimes exist.
 
 
+--------------------------------------------------------------------------------
+PROMPT 5 — BUILD OR DEBUG A CUSTOM MCP SERVER (SDKs + INSPECTOR)
+--------------------------------------------------------------------------------
+Read Part 4 of README.md in this repository and help me scaffold or debug an MCP server.
+
+Mode: [Build New MCP Server / Debug Existing MCP Server]
+Target Language SDK (if building): [TypeScript (typescript-sdk) / Python (python-sdk) / C# (csharp-sdk)]
+Target Server Command (if debugging): [e.g., node dist/index.js OR uvx my-mcp-server]
+
+Requirements:
+1. Do NOT add the SDK or MCP Inspector into `mcpServers` config—install the chosen SDK into my project (`npm`, `uv`/`pip`, or `dotnet`) and follow `modelcontextprotocol/modelcontextprotocol` spec rules.
+2. When ready to test, run `npx @modelcontextprotocol/inspector --cli <command> --method tools/list` (or launch the Web UI) and report all discovered tools, resources, and any schema/transport errors.
+
+
 ================================================================================
-QUICK INDEX OF ALL 23 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
+QUICK INDEX OF ALL 32 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 ================================================================================
-1.  microsoft/playwright-mcp            (MCP - Browser Automation)
-2.  ChromeDevTools/chrome-devtools-mcp  (MCP - Chrome DevTools Inspector)
-3.  Skyvern-AI/skyvern                  (MCP - AI Vision Browser Workflows)
-4.  firecrawl/firecrawl-mcp-server      (MCP - Web Scraping & Crawling)
-5.  apify/apify-mcp-server              (MCP - Apify Store Actors)
-6.  upstash/context7                    (MCP - Live Library Docs)
-7.  github/github-mcp-server            (MCP - GitHub Repos, Issues & PRs)
-8.  oraios/serena                       (MCP - Semantic LSP Code Editing)
-9.  microsoft/markitdown                (MCP - File-to-Markdown Converter)
-10. basicmachines-co/basic-memory       (MCP - Markdown Knowledge Graph)
-11. jgraph/drawio-mcp                   (MCP - Draw.io Diagrams)
-12. wonderwhy-er/DesktopCommanderMCP    (MCP - Terminal & File Control)
-13. netdata/netdata                     (MCP - Infrastructure Telemetry)
-14. superdesigndev/treg                 (Hybrid: MCP + Skills - API Router)
-15. every-app/open-seo                  (Hybrid: MCP + Skills - SEO Suite)
-16. speedyapply/JobSpy                  (Library + MCP/Skill - Job Scraper)
-17. CoplayDev/unity-mcp                 (MCP - Unity Editor Bridge)
-18. IvanMurzak/Unity-MCP                (Hybrid: MCP + Skills - Unity AI Dev)
-19. laaielichter/Reverseport            (Hybrid: MCP + Skills - Engine Porting)
-20. gamedevpl/www.gamedev.pl            (MCP - Browser Game Platform)
-21. Appllama/appllama-skills            (Skills - React Native / Expo UI)
-22. awesome-skills/code-review-skill    (Skills - Multi-Language Code Review)
-23. sickn33/agentic-awesome-skills      (Skills - 3,000+ Community Skills)
+1.  microsoft/playwright-mcp                  (MCP - Browser Automation)
+2.  ChromeDevTools/chrome-devtools-mcp        (MCP - Chrome DevTools Inspector)
+3.  Skyvern-AI/skyvern                        (MCP - AI Vision Browser Workflows)
+4.  firecrawl/firecrawl-mcp-server            (MCP - Web Scraping & Crawling)
+5.  apify/apify-mcp-server                    (MCP - Apify Store Actors)
+6.  upstash/context7                          (MCP - Live Library Docs)
+7.  github/github-mcp-server                  (MCP - GitHub Repos, Issues & PRs)
+8.  oraios/serena                             (MCP - Semantic LSP Code Editing)
+9.  microsoft/markitdown                      (MCP - File-to-Markdown Converter)
+10. basicmachines-co/basic-memory             (MCP - Markdown Knowledge Graph)
+11. jgraph/drawio-mcp                         (MCP - Draw.io Diagrams)
+12. wonderwhy-er/DesktopCommanderMCP          (MCP - Terminal & File Control)
+13. netdata/netdata                           (MCP - Infrastructure Telemetry)
+14. superdesigndev/treg                       (Hybrid: MCP + Skills - API Router)
+15. every-app/open-seo                        (Hybrid: MCP + Skills - SEO Suite)
+16. speedyapply/JobSpy                        (Library + MCP/Skill - Job Scraper)
+17. CoplayDev/unity-mcp                       (MCP - Unity Editor Bridge)
+18. IvanMurzak/Unity-MCP                      (Hybrid: MCP + Skills - Unity AI Dev)
+19. laaielichter/Reverseport                  (Hybrid: MCP + Skills - Engine Porting)
+20. gamedevpl/www.gamedev.pl                  (MCP - Browser Game Platform)
+21. Appllama/appllama-skills                  (Skills - React Native / Expo UI)
+22. awesome-skills/code-review-skill          (Skills - Multi-Language Code Review)
+23. sickn33/agentic-awesome-skills            (Skills - 3,000+ Community Skills)
+24. googleapis/gcloud-mcp                     (MCP - Google Cloud CLI Server)
+25. google/mcp                                (MCP Hub - Google Cloud & OSS Catalog)
+26. awslabs/mcp                               (MCP Suite - AWS Labs MCP Servers)
+27. modelcontextprotocol/servers              (MCP Suite - 7 Official Reference Servers)
+28. modelcontextprotocol/inspector            (MCP DevTool - Visual & CLI Debugger)
+29. modelcontextprotocol/typescript-sdk       (MCP SDK - TypeScript / JavaScript)
+30. modelcontextprotocol/python-sdk           (MCP SDK - Python / FastMCP)
+31. modelcontextprotocol/csharp-sdk           (MCP SDK - C# / .NET)
+32. modelcontextprotocol/modelcontextprotocol (MCP Spec - Core Protocol & Schemas)
 ================================================================================

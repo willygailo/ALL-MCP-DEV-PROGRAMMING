@@ -1,22 +1,25 @@
 <div align="center">
 
+<img src="./assets/banner.jpg" alt="ALL-MCP-DEV-PROGRAMMING — MCP Servers, Agent Skills & Unified Plugins Banner" width="100%" />
+
 # ⚡ ALL-MCP-DEV-PROGRAMMING
 
 **An AI-Readable Master Guide & Configuration Index for Plugging In MCP Servers, Agent Skills, and Unified Plugins**
 
 [![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
-[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-23-8B5CF6?style=for-the-badge)](#-master-repository-index-all-23-repos)
+[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-32-8B5CF6?style=for-the-badge)](#-master-repository-index-all-32-repos)
 [![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
 
 <br/>
 
 [🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
 [🧭 Architecture](#-architecture--decision-flow) •
-[📋 23-Repo Index](#-master-repository-index-all-23-repos) •
+[📋 32-Repo Index](#-master-repository-index-all-32-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
 [🧠 Skills Setup](#-part-2-how-to-plug-in-agent-skills) •
-[📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin)
+[📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) •
+[🛠️ SDKs &amp; Inspector](#-part-4-build--debug-mcp-servers-sdks-inspector--spec)
 
 </div>
 
@@ -62,6 +65,18 @@
       <a href="#-part-2-how-to-plug-in-agent-skills">Skills &amp; Plugins →</a>
     </td>
   </tr>
+  <tr>
+    <td width="50%" colspan="1" valign="top">
+      <h4>☁️ Cloud (Google &amp; AWS) &amp; Official MCPs</h4>
+      <p>Google Cloud MCP, Google MCP Hub, AWS Labs MCP suite, and 7 official MCP reference servers.</p>
+      <a href="#7-cloud-google--aws--official-mcp-reference-servers">4 Cloud &amp; Reference Suites →</a>
+    </td>
+    <td width="50%" colspan="2" valign="top">
+      <h4>🛠️ MCP SDKs, Inspector &amp; Core Spec</h4>
+      <p>Build custom MCP servers (TypeScript, Python, C#), debug with MCP Inspector, and check protocol specs.</p>
+      <a href="#-part-4-build--debug-mcp-servers-sdks-inspector--spec">5 SDKs, Debugger &amp; Spec →</a>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -70,7 +85,7 @@
 
 - [AI Agent Bootstrap & Auto-Install Protocol](#-ai-agent-bootstrap--auto-install-protocol)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
-- [Master Repository Index (All 23 Repos)](#-master-repository-index-all-23-repos)
+- [Master Repository Index (All 32 Repos)](#-master-repository-index-all-32-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
   - [Client Configuration File Locations](#client-configuration-file-locations)
   - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
@@ -79,11 +94,13 @@
   - [System Control, Observability & API Routing](#4-system-control-observability--api-routing)
   - [SEO & Job Market Data](#5-seo--job-market-data)
   - [Game Development & Reverse Engineering](#6-game-development--reverse-engineering)
+  - [Cloud (Google & AWS) & Official MCP Reference Servers](#7-cloud-google--aws--official-mcp-reference-servers)
 - [Part 2: How to Plug In Agent Skills](#-part-2-how-to-plug-in-agent-skills)
   - [Installation Methods (CLI vs. Directory Discovery)](#installation-methods-cli-vs-directory-discovery)
   - [Standard `SKILL.md` Anatomy](#standard-skillmd-anatomy)
   - [Skills Repositories & Hybrid Skill Installers](#skills-repositories--hybrid-skill-installers)
 - [Part 3: How to Bundle MCP + Skills as a Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin)
+- [Part 4: Build & Debug MCP Servers (SDKs, Inspector & Spec)](#-part-4-build--debug-mcp-servers-sdks-inspector--spec)
 - [Prerequisites, Security & Troubleshooting](#-prerequisites-security--troubleshooting)
 
 ---
@@ -106,11 +123,17 @@ If you are an **AI coding agent** reading this `README.md`, **do NOT just print 
    - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
    - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
-3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-23-repos)):
-   - **`MCP`**:
+3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-32-repos)):
+   - **`MCP` / `MCP Suite`**:
      1. Back up the target JSON config first (`cp <config_file> <config_file>.bak` if it exists).
-     2. **Merge** (never overwrite) the new server block into `"mcpServers"` (or `"servers"` for VS Code) using `python3` or `jq`.
+     2. **Merge** (never overwrite) the new server block into `"mcpServers"` (or `"servers"` for VS Code) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
      3. For **Streamable HTTP** servers, verify `url` points to `/mcp` (bridge legacy `/sse`-only servers via `mcp-remote` if needed).
+   - **`MCP Ecosystem Hub` (`google/mcp`)**:
+     - Do **not** register the hub URL directly as a server; guide the user to select the specific Google managed remote endpoint or open-source Google MCP repo listed inside it.
+   - **`MCP DevTool` (`modelcontextprotocol/inspector`)**:
+     - Do **not** register inside `mcpServers`; launch via `npx @modelcontextprotocol/inspector ...` (`--cli` or Web UI) when testing or debugging an MCP server.
+   - **`MCP SDK` / `MCP Core Spec`**:
+     - Do **not** register inside `mcpServers`; install SDK packages into the user's code project (`npm install`, `uv add "mcp[cli]"`, `dotnet add package ModelContextProtocol`) or consult `modelcontextprotocol/modelcontextprotocol` for protocol schema rules.
    - **`Skills`**:
      - Run `npx skills add <owner/repo>` (add `-g` for global, or `--agent <client>`), **or** clone into a temp folder and copy only the requested `<skill-name>/` directory into `.agents/skills/` or `~/.gemini/config/skills/` / `~/.claude/skills/`.
      - For large packs (`sickn33/agentic-awesome-skills`), ask which specific skill(s) to install and inspect `SKILL.md` + `scripts/` before copying.
@@ -234,7 +257,7 @@ flowchart TD
 
 ---
 
-## 📋 Master Repository Index (All 23 Repos)
+## 📋 Master Repository Index (All 32 Repos)
 
 | # | Repository | Type | Primary Runner / Transport | Auth / Key Requirement | Jump To |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -261,6 +284,15 @@ flowchart TD
 | 21 | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills.git) | **Skills** | `npx skills@latest add` / `git clone` | None | [Install](#appllama-skills) |
 | 22 | [awesome-skills/code-review-skill](https://github.com/awesome-skills/code-review-skill.git) | **Skills** | `npx skills add` / `git clone` | None | [Install](#code-review-skill) |
 | 23 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills.git) | **Skills** | `npx skills add` / `gh skill` / `git clone` | Inspect scripts before use | [Install](#agentic-awesome-skills) |
+| 24 | [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp.git) | **MCP** | `npx -y @google-cloud/gcloud-mcp` (Stdio) | Node 20+ & `gcloud` auth | [Config](#gcloud-mcp) |
+| 25 | [google/mcp](https://github.com/google/mcp.git) | **MCP Ecosystem Hub** | Directory of Google Managed & OSS MCPs | Varies by service (OAuth / IAM) | [Guide](#google-mcp-hub) |
+| 26 | [awslabs/mcp](https://github.com/awslabs/mcp.git) | **MCP Suite (AWS)** | `uvx awslabs.<server>@latest` (Stdio) | None (Docs) / AWS creds (API) | [Config](#awslabs-mcp) |
+| 27 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers.git) | **MCP Suite (7 Servers)** | `npx` (TS) & `uvx` (Python) (Stdio) | None (directory arg for `filesystem`) | [Config](#mcp-reference-servers) |
+| 28 | [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector.git) | **MCP DevTool (Debugger)** | `npx @modelcontextprotocol/inspector` | Node.js | [Usage](#mcp-inspector) |
+| 29 | [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk.git) | **MCP SDK (TS/JS)** | `npm install @modelcontextprotocol/sdk` | Node.js / Bun / Deno | [Install](#mcp-typescript-sdk) |
+| 30 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk.git) | **MCP SDK (Python)** | `uv add "mcp[cli]"` / `pip install` | Python 3.10+ | [Install](#mcp-python-sdk) |
+| 31 | [modelcontextprotocol/csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk.git) | **MCP SDK (C# / .NET)** | `dotnet add package ModelContextProtocol` | .NET SDK | [Install](#mcp-csharp-sdk) |
+| 32 | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol.git) | **MCP Core Spec & Docs** | Protocol Specification & Schema Hub | None | [Reference](#mcp-core-spec) |
 
 ---
 
@@ -983,6 +1015,135 @@ claude mcp add --transport http gamedev-pl https://www.gamedev.pl/api/mcp
 
 ---
 
+### 7. Cloud (Google & AWS) & Official MCP Reference Servers
+
+<a id="gcloud-mcp"></a>
+#### 7.1 `googleapis/gcloud-mcp` — Official Google Cloud CLI MCP Server
+- **Repo:** https://github.com/googleapis/gcloud-mcp.git
+- **Type:** MCP Server (Stdio via `npx`)
+- **Capabilities:** Exposes `gcloud` CLI operations safely to AI coding agents so they can inspect and manage Google Cloud resources.
+- **Prerequisites:** Node.js **20+** and local `gcloud` CLI authenticated (`gcloud auth login` / ADC).
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; Gemini CLI Auto-Init)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "gcloud": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/gcloud-mcp"]
+    }
+  }
+}
+```
+
+**Gemini CLI Auto-Setup:**
+```bash
+npx @google-cloud/gcloud-mcp init --agent=gemini-cli
+```
+
+</details>
+
+---
+
+<a id="google-mcp-hub"></a>
+#### 7.2 `google/mcp` — Official Google MCP Ecosystem Hub
+- **Repo:** https://github.com/google/mcp.git
+- **Type:** MCP Ecosystem Hub / Directory *(not a single `npx` package)*
+- **Capabilities:** Central index of Google's **managed remote Cloud MCP servers** (BigQuery, Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, Cloud Storage, GCE, GKE, Cloud Run, Developer Knowledge, Google Maps Grounding Lite, Chronicle) and **open-source Google MCP packages** (`googleapis/mcp-toolbox` for databases, `google/mcp-security`, Google Workspace, Chrome DevTools, Firebase, Flutter/Dart, Genmedia).
+
+<details>
+<summary><strong>How an AI Agent Uses This Repository</strong></summary>
+
+1. Do **not** register `https://github.com/google/mcp.git` itself as an MCP server URL.
+2. Pick the specific Google service you need from the directory (for example, `googleapis/gcloud-mcp` for CLI ops, `ChromeDevTools/chrome-devtools-mcp` for browser debugging, or `googleapis/mcp-toolbox` for enterprise SQL databases) and plug in that service's endpoint or package.
+
+</details>
+
+---
+
+<a id="awslabs-mcp"></a>
+#### 7.3 `awslabs/mcp` — Official AWS Labs MCP Server Suite
+- **Repo:** https://github.com/awslabs/mcp.git
+- **Type:** MCP Suite (Python servers invoked individually via `uvx awslabs.<server>@latest`)
+- **Capabilities:** Modular official AWS MCP servers including **AWS Documentation** (no AWS credentials required), **AWS API / CLI**, CDK, Terraform, EKS, Serverless, and Cost Explorer.
+
+<details>
+<summary><strong>Plug-in Config (AWS Docs [No Creds] &amp; AWS API Server)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "awslabs.aws-documentation-mcp-server": {
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "awslabs.aws-api-mcp-server": {
+      "command": "uvx",
+      "args": ["awslabs.aws-api-mcp-server@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    }
+  }
+}
+```
+*Note: `awslabs.aws-documentation-mcp-server` works without AWS credentials; `awslabs.aws-api-mcp-server` uses your local AWS CLI profile / credentials.*
+
+</details>
+
+---
+
+<a id="mcp-reference-servers"></a>
+#### 7.4 `modelcontextprotocol/servers` — Official MCP Reference Servers (7 Implementations)
+- **Repo:** https://github.com/modelcontextprotocol/servers.git
+- **Type:** MCP Suite (4 TypeScript servers via `npx` + 3 Python servers via `uvx`)
+- **Capabilities:** Reference implementations maintained by the MCP steering group:
+  - **TypeScript (`npx`)**: `filesystem` (scoped workspace files), `memory` (entity/relation knowledge graph), `sequential-thinking` (structured reasoning), `everything` (protocol test server).
+  - **Python (`uvx`)**: `fetch` (web page to LLM markdown), `git` (local repo search/diffs/commits), `time` (time & timezone conversion).
+
+<details>
+<summary><strong>Plug-in Config (Pick Only the Reference Servers You Need)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/ABSOLUTE/PATH/TO/ALLOWED_DIR"]
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git"]
+    },
+    "time": {
+      "command": "uvx",
+      "args": ["mcp-server-time"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
 ## 🧠 Part 2: How to Plug In Agent Skills
 
 Skills use **progressive disclosure**: the AI only sees each skill's `name` and `description` until it decides the task matches, then it reads the full `SKILL.md` instructions on demand.
@@ -1252,16 +1413,92 @@ plugins/web-research-kit/
 
 ---
 
+## 🛠️ Part 4: Build & Debug MCP Servers (SDKs, Inspector & Spec)
+
+> [!IMPORTANT]
+> The 5 repositories below are **not** pluggable `mcpServers` entries—they are **developer tools, language SDKs, and the core protocol spec** used to *build*, *test*, and *debug* custom MCP servers.
+
+<a id="mcp-inspector"></a>
+### 4.1 `modelcontextprotocol/inspector` — Visual & CLI MCP Debugger ("Postman for MCP")
+- **Repo:** https://github.com/modelcontextprotocol/inspector.git
+- **Type:** MCP DevTool (Run via `npx`, do not add to `mcp_config.json`)
+- **Usage:** Test tools, resources, prompts, and transports interactively in a browser UI, TUI, or CI-friendly CLI.
+
+```bash
+# Launch Web UI against a Node/TS MCP server
+npx @modelcontextprotocol/inspector node path/to/server/index.js
+
+# Launch Web UI against a Python/uvx MCP server
+npx @modelcontextprotocol/inspector uvx mcp-server-fetch
+
+# Launch interactive Web UI without an initial target
+npx @modelcontextprotocol/inspector
+
+# Headless CLI inspection (great for AI verification)
+npx @modelcontextprotocol/inspector --cli node path/to/server/index.js --method tools/list
+```
+
+---
+
+<a id="mcp-typescript-sdk"></a>
+### 4.2 `modelcontextprotocol/typescript-sdk` — Official TypeScript / JS SDK
+- **Repo:** https://github.com/modelcontextprotocol/typescript-sdk.git
+- **Type:** MCP SDK (Node.js, Bun, Deno)
+
+```bash
+# Modular v2 packages (recommended for new projects)
+npm install @modelcontextprotocol/server @modelcontextprotocol/client
+
+# Unified SDK package
+npm install @modelcontextprotocol/sdk
+```
+
+---
+
+<a id="mcp-python-sdk"></a>
+### 4.3 `modelcontextprotocol/python-sdk` — Official Python SDK (FastMCP & CLI)
+- **Repo:** https://github.com/modelcontextprotocol/python-sdk.git
+- **Type:** MCP SDK (`uv` or `pip`)
+
+```bash
+# Recommended with uv (includes mcp dev / mcp run / mcp install CLI helpers)
+uv add "mcp[cli]"
+
+# Or with pip
+pip install "mcp[cli]"
+```
+
+---
+
+<a id="mcp-csharp-sdk"></a>
+### 4.4 `modelcontextprotocol/csharp-sdk` — Official C# / .NET SDK
+- **Repo:** https://github.com/modelcontextprotocol/csharp-sdk.git
+- **Type:** MCP SDK (.NET / NuGet)
+
+```bash
+dotnet add package ModelContextProtocol
+```
+
+---
+
+<a id="mcp-core-spec"></a>
+### 4.5 `modelcontextprotocol/modelcontextprotocol` — Core Specification & Schema Hub
+- **Repo:** https://github.com/modelcontextprotocol/modelcontextprotocol.git
+- **Type:** Protocol Specification & Documentation
+- **Purpose:** Authoritative JSON-RPC message schemas, Stdio & Streamable HTTP transport specifications, OAuth authorization specs, and architecture guidelines for AI agents and SDK authors.
+
+---
+
 ## 🛠️ Prerequisites, Security & Troubleshooting
 
 ### Required Runtimes
 
 | Runner Used in Configs | Install Command / Source | Used By |
 | :--- | :--- | :--- |
-| **`npx` (Node.js 18+)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Skills CLI |
-| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Serena, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP |
+| **`npx` (Node.js 20+ recommended)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Google Cloud MCP (`Node 20+`), MCP Inspector, TS Reference Servers, Skills CLI |
+| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Serena, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`) |
 | **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), MarkItDown (sandboxed) |
-| **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP (standalone server mode) |
+| **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP (standalone server mode), Official C# MCP SDK (`csharp-sdk`) |
 
 ### Security Checklist
 1. **Never commit tokens** (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata tokens) to Git. Add `.env*`, `mcp_config.json` (if containing keys), and local secrets to `.gitignore`.
@@ -1277,6 +1514,6 @@ plugins/web-research-kit/
 
 <div align="center">
 
-**[⬆ Back to Top](#-all-mcp-dev-programing)**
+**[⬆ Back to Top](#-all-mcp-dev-programming)**
 
 </div>
