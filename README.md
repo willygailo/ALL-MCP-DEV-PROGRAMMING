@@ -8,7 +8,7 @@
 
 [![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
-[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-48-8B5CF6?style=for-the-badge)](#-master-repository-index-all-48-repos)
+[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-63-8B5CF6?style=for-the-badge)](#-master-repository-index-all-63-repos)
 [![Plugins & Skills](https://img.shields.io/badge/Local%20Ecosystem-38%20Plugins%20%7C%20796%20Skills-EC4899?style=for-the-badge)](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 [![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
 
@@ -16,7 +16,7 @@
 
 [🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
 [🧭 Architecture](#-architecture--decision-flow) •
-[📋 48-Repo Index](#-master-repository-index-all-48-repos) •
+[📋 63-Repo Index](#-master-repository-index-all-63-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
 [🧠 Skills Setup](#-part-2-how-to-plug-in-agent-skills) •
 [📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) •
@@ -57,9 +57,9 @@
       <a href="#4-system-control-observability--api-routing">5 Tools &amp; Hybrids →</a>
     </td>
     <td width="33%" valign="top">
-      <h4>🎮 Game Dev &amp; Reverse Eng</h4>
-      <p>Unity Editor MCP bridges, Reverseport binary porting, and GameDev.pl.</p>
-      <a href="#6-game-development--reverse-engineering">4 MCP &amp; Hybrids →</a>
+      <h4>🎮 Game Dev &amp; Engines</h4>
+      <p>Unity, Godot, GameMaker, Reverseport, and GameDev.pl MCP integrations.</p>
+      <a href="#6-game-development--reverse-engineering">9 GameDev &amp; Engine MCPs →</a>
     </td>
     <td width="33%" valign="top">
       <h4>🧠 Agent Skills &amp; Plugins</h4>
@@ -68,12 +68,24 @@
     </td>
   </tr>
   <tr>
-    <td width="50%" colspan="1" valign="top">
+    <td width="33%" valign="top">
       <h4>☁️ Cloud (Google &amp; AWS) &amp; Official MCPs</h4>
       <p>Google Cloud MCP, Google MCP Hub, AWS Labs MCP suite, and 7 official MCP reference servers.</p>
       <a href="#7-cloud-google--aws--official-mcp-reference-servers">4 Cloud &amp; Reference Suites →</a>
     </td>
-    <td width="50%" colspan="2" valign="top">
+    <td width="33%" valign="top">
+      <h4>🛡️ Security &amp; Reverse Engineering</h4>
+      <p>HexStrike AI, Frida MCP, REA, Revula, and Decompile for isolated binary &amp; pentest workflows.</p>
+      <a href="#8-cybersecurity-pentesting--reverse-engineering">5 Security &amp; RE MCPs →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>📐 CAD, Data &amp; Context Eng</h4>
+      <p>FreeCAD, AutoCAD, Trino SQL, Engineering Tools, and Context Engineering MCP.</p>
+      <a href="#9-cad-engineering-data--context-engineering">5 CAD &amp; Data MCPs →</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="100%" colspan="3" valign="top">
       <h4>🛠️ MCP SDKs, Inspector &amp; Core Spec</h4>
       <p>Build custom MCP servers (TypeScript, Python, C#), debug with MCP Inspector, and check protocol specs.</p>
       <a href="#-part-4-build--debug-mcp-servers-sdks-inspector--spec">5 SDKs, Debugger &amp; Spec →</a>
@@ -87,7 +99,7 @@
 
 - [AI Agent Bootstrap & Auto-Install Protocol](#-ai-agent-bootstrap--auto-install-protocol)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
-- [Master Repository Index (All 48 Repos)](#-master-repository-index-all-48-repos)
+- [Master Repository Index (All 63 Repos)](#-master-repository-index-all-63-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
   - [Client Configuration File Locations](#client-configuration-file-locations)
   - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
@@ -97,6 +109,8 @@
   - [SEO & Job Market Data](#5-seo--job-market-data)
   - [Game Development & Reverse Engineering](#6-game-development--reverse-engineering)
   - [Cloud (Google & AWS) & Official MCP Reference Servers](#7-cloud-google--aws--official-mcp-reference-servers)
+  - [Cybersecurity, Pentesting & Reverse Engineering](#8-cybersecurity-pentesting--reverse-engineering)
+  - [CAD, Engineering, Data & Context Engineering](#9-cad-engineering-data--context-engineering)
 - [Part 2: How to Plug In Agent Skills](#-part-2-how-to-plug-in-agent-skills)
   - [Installation Methods (CLI vs. Directory Discovery)](#installation-methods-cli-vs-directory-discovery)
   - [Standard `SKILL.md` Anatomy](#standard-skillmd-anatomy)
@@ -126,7 +140,7 @@ If you are an **AI coding agent** reading this `README.md`, **do NOT just print 
    - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
    - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
-3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-48-repos)):
+3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-63-repos)):
    - **`MCP` / `MCP Suite`**:
      1. Back up the target JSON config first (`cp <config_file> <config_file>.bak` if it exists).
      2. **Merge** (never overwrite) the new server block into `"mcpServers"` (or `"servers"` for VS Code) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
@@ -264,7 +278,7 @@ flowchart TD
 
 ---
 
-## 📋 Master Repository Index (All 48 Repos)
+## 📋 Master Repository Index (All 63 Repos)
 
 | # | Repository | Type | Primary Runner / Transport | Auth / Key Requirement | Jump To |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -316,6 +330,21 @@ flowchart TD
 | 46 | [invideoio/skills](https://github.com/invideoio/skills.git) | **Plugin (MCP + 11 Skills)** | `https://mcp.invideo.io/mcp/antigravity` + `npx skills` | InVideo OAuth | [Catalog](#installed-plugins-catalog) |
 | 47 | [klingai-dev/antigravity-plugin](https://github.com/klingai-dev/antigravity-plugin.git) | **Plugin (MCP + 3 Skills)** | `https://kling.ai/mcp/plugin` + Plugin | Kling AI OAuth | [Catalog](#installed-plugins-catalog) |
 | 48 | [microsoft/azure-skills](https://github.com/microsoft/azure-skills.git) | **Skills (27 Azure Skills)** | `npx skills add microsoft/azure-skills` | Azure CLI (optional) | [Catalog](#user-skills-library) |
+| 49 | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai.git) | **MCP (Security)** | Python backend (`:8888`) + `hexstrike_mcp.py` | Python venv + security tools | [Config](#hexstrike-ai) |
+| 50 | [dnakov/frida-mcp](https://github.com/dnakov/frida-mcp.git) | **MCP (Security / RE)** | `pip install frida-mcp` -> `frida-mcp` | Python + Frida | [Config](#frida-mcp) |
+| 51 | [morluto/rea](https://github.com/morluto/rea.git) | **MCP (Reverse Eng)** | `npx rea-agents setup` / `npx -y rea-agents` | Node.js | [Config](#rea-mcp) |
+| 52 | [president-xd/revula](https://github.com/president-xd/revula.git) | **MCP (Reverse Eng)** | Docker (`revula:latest`) or `python -m revula.server` | Docker or Python | [Config](#revula) |
+| 53 | [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile.git) | **MCP (Reverse Eng)** | `npx -y decompile@latest` or `install.sh`/`.ps1` | Node.js | [Config](#decompile-mcp) |
+| 54 | [IvanMurzak/GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server.git) | **MCP (Game Dev)** | `gamedev-mcp-server` binary (Stdio) | Unity / Unreal / Godot plugin | [Config](#gamedev-mcp-server) |
+| 55 | [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp.git) | **MCP (Godot)** | `npx @coding-solo/godot-mcp` (Stdio) | Node.js 18+ & Godot | [Config](#godot-mcp) |
+| 56 | [Sharks820/godot-mcp-ultimate](https://github.com/Sharks820/godot-mcp-ultimate.git) | **MCP (Godot 4.x)** | Local build -> `node dist/index.js` | Node.js & Godot 4.x | [Config](#godot-mcp-ultimate) |
+| 57 | [CoderGamester/mcp-unity](https://github.com/CoderGamester/mcp-unity.git) | **MCP (Unity)** | Unity UPM git URL + Editor setup | Node.js 18+ & Unity | [Config](#mcp-unity) |
+| 58 | [darkw3bb/GameMaker-MCP-Server](https://github.com/darkw3bb/GameMaker-MCP-Server.git) | **MCP (GameMaker)** | Local build -> `node dist/index.js` | Node.js & GameMaker | [Config](#gamemaker-mcp-server) |
+| 59 | [shahradzomorrodi/mcp-engineering-tools](https://github.com/shahradzomorrodi/mcp-engineering-tools.git) | **MCP (Engineering)** | `npx -y shahradzomorrodi/mcp-engineering-tools` | Node.js | [Config](#mcp-engineering-tools) |
+| 60 | [Dataring-engineering/mcp-server-trino](https://github.com/Dataring-engineering/mcp-server-trino.git) | **MCP (Data / SQL)** | `uv --directory ... run mcp_server_trino` | `uv` & Trino credentials (`TRINO_*`) | [Config](#mcp-server-trino) |
+| 61 | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp.git) | **MCP (CAD)** | FreeCAD `FreeCADMCP` Mod + `uvx freecad-mcp` | FreeCAD & `uv` | [Config](#freecad-mcp) |
+| 62 | [U-C4N/Autocad-MCP](https://github.com/U-C4N/Autocad-MCP.git) | **MCP (CAD)** | `uvx --from "autocad-mcp-pro[com,pdf,office]" autocad-mcp` | `uv` (AutoCAD COM or `ezdxf`) | [Config](#autocad-mcp) |
+| 63 | [bralca/context-engineering-mcp](https://github.com/bralca/context-engineering-mcp.git) | **MCP (Context Eng)** | Streamable HTTP `https://contextengineering.ai/mcp` | Bearer access key | [Config](#context-engineering-mcp) |
 
 ---
 
@@ -1038,6 +1067,155 @@ claude mcp add --transport http gamedev-pl https://www.gamedev.pl/api/mcp
 
 ---
 
+<a id="gamedev-mcp-server"></a>
+#### 6.5 `IvanMurzak/GameDev-MCP-Server` — Engine-Agnostic GameDev Host (Unity / Unreal / Godot)
+- **Repo:** https://github.com/IvanMurzak/GameDev-MCP-Server.git
+- **Type:** MCP Server (Engine-agnostic `.NET` host `gamedev-mcp-server`)
+- **Capabilities:** Companion host connecting Claude Code, Cursor, or Windsurf to game engines (Unity, Unreal, Godot) over Stdio or HTTP.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "ai-game-developer": {
+      "command": "/ABSOLUTE/PATH/TO/PROJECT/Library/mcp-server/linux-x64/gamedev-mcp-server",
+      "args": [
+        "port=8080",
+        "client-transport=stdio"
+      ]
+    }
+  }
+}
+```
+*(Swap `linux-x64` for `win-x64/gamedev-mcp-server.exe` on Windows or `osx-arm64/gamedev-mcp-server` on Apple Silicon macOS, and match the active engine port.)*
+
+</details>
+
+---
+
+<a id="godot-mcp"></a>
+#### 6.6 `Coding-Solo/godot-mcp` — Godot Editor & Debug Bridge
+- **Repo:** https://github.com/Coding-Solo/godot-mcp.git
+- **Type:** MCP Server (Stdio via `npx`)
+- **Capabilities:** Launches the Godot Editor, runs projects in debug mode, captures console output/errors, and manages scenes and nodes.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; Claude Code CLI)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "godot": {
+      "command": "npx",
+      "args": ["@coding-solo/godot-mcp"],
+      "env": {
+        "GODOT_PATH": "/path/to/godot",
+        "DEBUG": "true"
+      }
+    }
+  }
+}
+```
+
+**Claude Code CLI:**
+```bash
+claude mcp add godot -e GODOT_PATH=/path/to/godot -e DEBUG=true -- npx @coding-solo/godot-mcp
+```
+
+</details>
+
+---
+
+<a id="godot-mcp-ultimate"></a>
+#### 6.7 `Sharks820/godot-mcp-ultimate` — Godot 4.x Deep Intelligence Suite
+- **Repo:** https://github.com/Sharks820/godot-mcp-ultimate.git
+- **Type:** MCP Server (Local Node.js build over Stdio)
+- **Capabilities:** Advanced Godot 4.x assistant with 47+ tools (semantic analysis, linting, testing, code generation templates) and specialized sub-agents.
+
+<details>
+<summary><strong>Plug-in Config (Build + JSON)</strong></summary>
+
+**Step 1 — Clone & Build:**
+```bash
+git clone https://github.com/Sharks820/godot-mcp-ultimate.git
+cd godot-mcp-ultimate
+npm install && npm run build
+```
+
+**Step 2 — Add to `mcpServers`:**
+```json
+{
+  "mcpServers": {
+    "godot-ultimate": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/godot-mcp-ultimate/dist/index.js"],
+      "env": {
+        "GODOT_PROJECT_PATH": "/ABSOLUTE/PATH/TO/YOUR_GODOT_PROJECT"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="mcp-unity"></a>
+#### 6.8 `CoderGamester/mcp-unity` — Node/C# Bridge for Unity Editor
+- **Repo:** https://github.com/CoderGamester/mcp-unity.git
+- **Type:** MCP Server (Unity UPM Package + Node.js 18+ bridge)
+- **Capabilities:** Lets AI clients manipulate Unity Editor scenes, scripts, assets, and packages directly from `Tools > MCP Unity > Server Window`.
+
+<details>
+<summary><strong>Plug-in Setup (Unity Package Manager + Editor Auto-Config)</strong></summary>
+
+1. Ensure **Node.js 18+** is installed.
+2. In Unity: **Window > Package Manager > `+` > Add package from git URL...**
+   ```text
+   https://github.com/CoderGamester/mcp-unity.git
+   ```
+3. Open **Tools > MCP Unity > Server Window** and click **Configure** next to your target AI client (writes global config or project `.mcp.json`).
+
+</details>
+
+---
+
+<a id="gamemaker-mcp-server"></a>
+#### 6.9 `darkw3bb/GameMaker-MCP-Server` — GameMaker Project & GML MCP
+- **Repo:** https://github.com/darkw3bb/GameMaker-MCP-Server.git
+- **Type:** MCP Server (Local Node.js build over Stdio)
+- **Capabilities:** Creates and edits GameMaker (`.yyp` and `.yy`) projects, objects, and scripts (`create_project`, `add_script`, `add_object`).
+
+<details>
+<summary><strong>Plug-in Config (Build + JSON)</strong></summary>
+
+**Step 1 — Clone & Build:**
+```bash
+git clone https://github.com/darkw3bb/GameMaker-MCP-Server.git
+cd GameMaker-MCP-Server
+npm install && npm run build
+```
+
+**Step 2 — Add to `mcpServers`:**
+```json
+{
+  "mcpServers": {
+    "gamemaker": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/GameMaker-MCP-Server/dist/index.js"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
 ### 7. Cloud (Google & AWS) & Official MCP Reference Servers
 
 <a id="gcloud-mcp"></a>
@@ -1158,6 +1336,343 @@ npx @google-cloud/gcloud-mcp init --agent=gemini-cli
     "time": {
       "command": "uvx",
       "args": ["mcp-server-time"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+### 8. Cybersecurity, Pentesting & Reverse Engineering
+
+> [!WARNING]
+> Only run offensive security, dynamic instrumentation, and binary decompilation MCP servers inside isolated sandboxes/VMs and strictly against systems or binaries you are authorized to analyze.
+
+<a id="hexstrike-ai"></a>
+#### 8.1 `0x4m4/hexstrike-ai` — Automated Pentesting & Security Suite (150+ Tools)
+- **Repo:** https://github.com/0x4m4/hexstrike-ai.git
+- **Type:** MCP Server (Python Backend on `:8888` + Stdio MCP Bridge)
+- **Capabilities:** Connects AI assistants to 150+ security reconnaissance and testing utilities via a local Python server.
+
+<details>
+<summary><strong>Plug-in Config (Backend Server + JSON)</strong></summary>
+
+**Step 1 — Install & Start Backend:**
+```bash
+git clone https://github.com/0x4m4/hexstrike-ai.git
+cd hexstrike-ai
+python3 -m venv hexstrike-env
+source hexstrike-env/bin/activate
+pip3 install -r requirements.txt
+python3 hexstrike_server.py --port 8888
+```
+
+**Step 2 — Add to `mcpServers`:**
+```json
+{
+  "mcpServers": {
+    "hexstrike-ai": {
+      "command": "python3",
+      "args": [
+        "/ABSOLUTE/PATH/TO/hexstrike-ai/hexstrike_mcp.py",
+        "--server",
+        "http://localhost:8888"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="frida-mcp"></a>
+#### 8.2 `dnakov/frida-mcp` — Frida Dynamic Instrumentation MCP
+- **Repo:** https://github.com/dnakov/frida-mcp.git
+- **Type:** MCP Server (Python CLI over Stdio)
+- **Capabilities:** Exposes Frida hooking, memory inspection, and runtime instrumentation for mobile and desktop binaries.
+
+<details>
+<summary><strong>Plug-in Config (pip + JSON)</strong></summary>
+
+```bash
+pip install frida-mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "frida": {
+      "command": "frida-mcp"
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="rea-mcp"></a>
+#### 8.3 `morluto/rea` — Reverse Engineer Anything (REA)
+- **Repo:** https://github.com/morluto/rea.git
+- **Type:** MCP Server (Stdio via `npx`)
+- **Capabilities:** Reverse-engineering CLI and MCP server helping agents inspect binaries, applications, and runtime behavior.
+
+<details>
+<summary><strong>Plug-in Config (Auto-Setup CLI &amp; JSON)</strong></summary>
+
+**Automated Setup:**
+```bash
+npx rea-agents setup
+```
+
+**Manual JSON:**
+```json
+{
+  "mcpServers": {
+    "rea": {
+      "command": "npx",
+      "args": ["-y", "rea-agents"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="revula"></a>
+#### 8.4 `president-xd/revula` — Production Reverse Engineering & ROP Suite
+- **Repo:** https://github.com/president-xd/revula.git
+- **Type:** MCP Server (Docker Container or Local Python Module)
+- **Capabilities:** Sandboxed reverse engineering with ROP chain helpers and Android/native binary parsing tools.
+
+<details>
+<summary><strong>Plug-in Config (Docker &amp; Python JSON)</strong></summary>
+
+**Option A — Isolated Docker Container (Recommended):**
+```bash
+git clone https://github.com/president-xd/revula.git
+cd revula
+docker build -t revula:latest .
+```
+
+```json
+{
+  "mcpServers": {
+    "revula": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "revula:latest"]
+    }
+  }
+}
+```
+
+**Option B — Local Python Environment:**
+```json
+{
+  "mcpServers": {
+    "revula": {
+      "command": "python3",
+      "args": ["-m", "revula.server"],
+      "env": {
+        "PYTHONPATH": "/ABSOLUTE/PATH/TO/revula"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="decompile-mcp"></a>
+#### 8.5 `1llu50ry/Decompile` — Binary Analysis & Decompilation MCP
+- **Repo:** https://github.com/1llu50ry/Decompile.git
+- **Type:** MCP Server (Stdio via `npx` or installer script)
+- **Capabilities:** Binary decompilation, game/software reverse engineering, and indexed analysis workflows.
+
+<details>
+<summary><strong>Plug-in Config (Auto-Setup CLI &amp; JSON)</strong></summary>
+
+**Automated Setup:**
+```bash
+npx -y decompile@latest setup -i --npx
+```
+
+**Manual JSON:**
+```json
+{
+  "mcpServers": {
+    "decompile": {
+      "command": "npx",
+      "args": ["-y", "decompile@latest"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+### 9. CAD, Engineering, Data & Context Engineering
+
+<a id="mcp-engineering-tools"></a>
+#### 9.1 `shahradzomorrodi/mcp-engineering-tools` — Mechanical Engineering Calculations
+- **Repo:** https://github.com/shahradzomorrodi/mcp-engineering-tools.git
+- **Type:** MCP Server (TypeScript / Node.js via `npx`)
+- **Capabilities:** Material property lookups, beam structural analysis, engineering unit conversions, and least-squares curve fitting.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "engineering-tools": {
+      "command": "npx",
+      "args": ["-y", "shahradzomorrodi/mcp-engineering-tools"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="mcp-server-trino"></a>
+#### 9.2 `Dataring-engineering/mcp-server-trino` — Trino Distributed SQL Engine MCP
+- **Repo:** https://github.com/Dataring-engineering/mcp-server-trino.git
+- **Type:** MCP Server (Local Python project via `uv`)
+- **Capabilities:** Exposes Trino catalogs, schemas, and tables as MCP resources and executes distributed SQL queries.
+
+<details>
+<summary><strong>Plug-in Config (Clone + JSON)</strong></summary>
+
+```bash
+git clone https://github.com/Dataring-engineering/mcp-server-trino.git
+```
+
+```json
+{
+  "mcpServers": {
+    "trino": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/mcp-server-trino",
+        "run",
+        "mcp_server_trino"
+      ],
+      "env": {
+        "TRINO_HOST": "YOUR_TRINO_HOST",
+        "TRINO_PORT": "8080",
+        "TRINO_USER": "YOUR_TRINO_USER",
+        "TRINO_PASSWORD": "YOUR_TRINO_PASSWORD",
+        "TRINO_CATALOG": "YOUR_CATALOG",
+        "TRINO_SCHEMA": "YOUR_SCHEMA"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="freecad-mcp"></a>
+#### 9.3 `neka-nat/freecad-mcp` — FreeCAD 3D Parametric Modeling MCP
+- **Repo:** https://github.com/neka-nat/freecad-mcp.git
+- **Type:** MCP Server (FreeCAD Addon + `uvx` Stdio)
+- **Capabilities:** Controls FreeCAD workbenches, creates/modifies 3D CAD models, and optionally returns text-only feedback (`--only-text-feedback`).
+
+<details>
+<summary><strong>Plug-in Config (FreeCAD Addon + JSON)</strong></summary>
+
+**Step 1 — Install the FreeCAD Addon:**
+1. Clone `https://github.com/neka-nat/freecad-mcp.git` and copy `addon/FreeCADMCP` into your FreeCAD `Mod/` directory (`~/.FreeCAD/Mod/` or `~/.local/share/FreeCAD/Mod/` on Linux, `%APPDATA%\FreeCAD\Mod\` on Windows, `~/Library/Application Support/FreeCAD/Mod/` on macOS).
+2. Restart FreeCAD -> open the **MCP Addon** workbench -> click **Start RPC Server**.
+
+**Step 2 — Add to `mcpServers`:**
+```json
+{
+  "mcpServers": {
+    "freecad": {
+      "command": "uvx",
+      "args": ["freecad-mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="autocad-mcp"></a>
+#### 9.4 `U-C4N/Autocad-MCP` — AutoCAD & DXF/DWG Automation (240+ Tools)
+- **Repo:** https://github.com/U-C4N/Autocad-MCP.git
+- **Type:** MCP Server (Python via `uvx` or Claude Plugin)
+- **Capabilities:** 240+ tools to draw, edit, and read DWG/DXF files via live AutoCAD COM (Windows) or headless `ezdxf`.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; Claude Code Plugin)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "autocad-mcp": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "autocad-mcp-pro[com,pdf,office]",
+        "autocad-mcp"
+      ],
+      "env": {
+        "AUTOCAD_MCP_BACKEND": "auto",
+        "AUTOCAD_MCP_DISCOVERY": "search"
+      }
+    }
+  }
+}
+```
+
+**Claude Code Plugin CLI:**
+```bash
+claude plugin marketplace add U-C4N/Autocad-MCP
+claude plugin install autocad-mcp-pro@autocad-mcp
+```
+
+</details>
+
+---
+
+<a id="context-engineering-mcp"></a>
+#### 9.5 `bralca/context-engineering-mcp` — Codebase Analysis & PRP Generation
+- **Repo:** https://github.com/bralca/context-engineering-mcp.git
+- **Type:** MCP Server (Hosted Streamable HTTP)
+- **Capabilities:** Analyzes codebases to reduce context loss and token usage and generates structured Product Requirements Prompts (PRPs).
+
+<details>
+<summary><strong>Plug-in Config (Streamable HTTP JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "context-engineer": {
+      "url": "https://contextengineering.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_CONTEXT_ENGINEERING_ACCESS_KEY"
+      }
     }
   }
 }
@@ -1660,15 +2175,17 @@ Install open-source skill packs like `microsoft/azure-skills` (27 skills) via `n
 
 | Runner Used in Configs | Install Command / Source | Used By |
 | :--- | :--- | :--- |
-| **`npx` (Node.js 20+ recommended)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Google Cloud MCP (`Node 20+`), MCP Inspector, TS Reference Servers, Skills CLI |
-| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Serena, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`) |
-| **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), MarkItDown (sandboxed) |
-| **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP (standalone server mode), Official C# MCP SDK (`csharp-sdk`) |
+| **`npx` (Node.js 20+ recommended)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Google Cloud MCP (`Node 20+`), MCP Inspector, TS Reference Servers, Godot MCP, GameMaker MCP, MCP Unity, REA, Decompile, Engineering Tools, Skills CLI |
+| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Serena, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`), Trino MCP, FreeCAD MCP, AutoCAD MCP |
+| **Python 3 / `pip` venv** | https://www.python.org/ | HexStrike AI, Frida MCP, Revula (non-Docker), JobSpy |
+| **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), MarkItDown (sandboxed), Revula (isolated) |
+| **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP / GameDev-MCP-Server (standalone), Official C# MCP SDK (`csharp-sdk`) |
 
 ### Security Checklist
-1. **Never commit tokens** (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata tokens) to Git. Add `.env*`, `mcp_config.json` (if containing keys), and local secrets to `.gitignore`.
-2. **Audit third-party Skills** before enabling them—especially skills with executable `scripts/` from large community repositories.
-3. **Use least-privilege tokens**: Scope GitHub PATs and Netdata tokens (`scope:mcp`) strictly to what the agent needs.
+1. **Never commit tokens** (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, `TRINO_PASSWORD`, Context Engineering keys, Netdata tokens) to Git. Add `.env*`, `mcp_config.json` (if containing keys), and local secrets to `.gitignore`.
+2. **Isolate security & binary tools**: Run `hexstrike-ai`, `frida-mcp`, `revula`, `rea`, and `Decompile` inside isolated VMs/containers and only on authorized targets.
+3. **Audit third-party Skills** before enabling them—especially skills with executable `scripts/` from large community repositories.
+4. **Use least-privilege tokens**: Scope GitHub PATs and Netdata tokens (`scope:mcp`) strictly to what the agent needs.
 
 ### Common Troubleshooting
 - **Legacy SSE vs. Streamable HTTP**: Modern clients like Antigravity require Streamable HTTP (`url` pointing to `/mcp`) rather than legacy `/sse`. For legacy SSE-only servers, wrap with `mcp-remote` over Stdio.

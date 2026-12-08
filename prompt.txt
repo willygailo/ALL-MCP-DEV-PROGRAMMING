@@ -55,10 +55,12 @@ Read README.md in this repository and auto-install the preset stack below using 
 Choose one preset (keep only the one you want):
 - Preset A: Full-Stack Coding & Docs Stack (context7 + serena + markitdown + DesktopCommanderMCP)
 - Preset B: Web Research & Browser QA Stack (playwright-mcp + chrome-devtools-mcp + firecrawl-mcp-server + basic-memory)
-- Preset C: Game Dev Stack (CoplayDev/unity-mcp or IvanMurzak/Unity-MCP + Reverseport + gamedev.pl)
+- Preset C: Game Dev Stack (CoplayDev/unity-mcp or IvanMurzak/Unity-MCP or CoderGamester/mcp-unity + GameDev-MCP-Server + godot-mcp + godot-mcp-ultimate + GameMaker-MCP-Server + Reverseport + gamedev.pl)
 - Preset D: Growth, Ops & Data Stack (open-seo + treg + netdata + JobSpy)
 - Preset E: Cloud & Official MCP Reference Stack (googleapis/gcloud-mcp + awslabs/mcp + modelcontextprotocol/servers)
 - Preset F: MCP Builder & Debugger Toolkit (typescript-sdk / python-sdk / csharp-sdk + modelcontextprotocol/inspector)
+- Preset G: Security & Reverse Engineering Stack (hexstrike-ai + frida-mcp + rea + revula + Decompile — run in isolated VM/container only)
+- Preset H: CAD, Engineering & Data Stack (freecad-mcp + Autocad-MCP + mcp-engineering-tools + mcp-server-trino + context-engineering-mcp)
 
 Requirements:
 1. Auto-detect my OS, client config file, and installed runtimes.
@@ -120,8 +122,8 @@ Execute these steps automatically:
 1. Inventory what is already installed on my machine (`~/.gemini/config/plugins/`, `~/.agents/skills/`, `~/.gemini/config/mcp_config.json`, `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, or Claude Desktop) so existing working entries are preserved and never duplicated.
 2. Check runtimes (`node`, `npx`, `uv`, `uvx`, `docker`, `gh`, `dotnet`) and ask once before installing any missing runtime.
 3. Back up my active MCP config file, then safely MERGE all free / no-key MCP servers (`context7`, `playwright-mcp`, `chrome-devtools-mcp`, `serena`, `markitdown`, `basic-memory`, `drawio-mcp`, `DesktopCommanderMCP`, `fetch`, `memory`, `sequential-thinking`, `time`, `awslabs.aws-documentation-mcp-server`).
-4. Auto-install the open-source GitHub Plugin & Skill packs from the 48-Repo Index (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `google-gemini/gemini-skills`, `google/skills`, `GoogleChrome/modern-web-guidance`, `microsoft/azure-skills`, `awesome-skills/code-review-skill`, `Appllama/appllama-skills`) into my client's plugins/skills directories (or via `npx skills add` / Antigravity `search_marketplace`).
-5. For OAuth-gated or API-key plugins & MCPs (`canva`, `figma`, `anydo`, `granola`, `invideo`, `kling-ai`, `cloudflare`, `vercel`, `github`, `firecrawl`, `apify`, `skyvern`, `netdata`, `gcloud-mcp`, `gamedev.pl`), surface clickable Marketplace `<plugin-card>` install/sign-in prompts or ask me once for tokens—never hardcode plaintext secrets in tracked files.
+4. Auto-install the open-source GitHub Plugin & Skill packs from the 63-Repo Index (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `google-gemini/gemini-skills`, `google/skills`, `GoogleChrome/modern-web-guidance`, `microsoft/azure-skills`, `awesome-skills/code-review-skill`, `Appllama/appllama-skills`) into my client's plugins/skills directories (or via `npx skills add` / Antigravity `search_marketplace`).
+5. For OAuth-gated, API-key, or specialized desktop/security tools (`canva`, `figma`, `anydo`, `granola`, `invideo`, `kling-ai`, `cloudflare`, `vercel`, `github`, `firecrawl`, `apify`, `skyvern`, `netdata`, `gcloud-mcp`, `gamedev.pl`, `context-engineering-mcp`, `mcp-server-trino`, or Presets C/G/H), surface clickable Marketplace `<plugin-card>` install/sign-in prompts or ask me before configuring—never hardcode plaintext secrets in tracked files.
 6. Validate every modified JSON file and SKILL.md frontmatter, then give me a clean checklist of: (a) newly installed MCPs/Plugins/Skills, (b) already-installed skipped items, and (c) any items waiting for OAuth sign-in or an API key.
 
 
@@ -139,7 +141,7 @@ Requirements:
 
 
 ================================================================================
-QUICK INDEX OF ALL 48 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
+QUICK INDEX OF ALL 63 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 ================================================================================
 1.  microsoft/playwright-mcp                  (MCP - Browser Automation)
 2.  ChromeDevTools/chrome-devtools-mcp        (MCP - Chrome DevTools Inspector)
@@ -189,4 +191,19 @@ QUICK INDEX OF ALL 48 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 46. invideoio/skills                          (Plugin - InVideo MCP + 11 Skills)
 47. klingai-dev/antigravity-plugin            (Plugin - Kling AI MCP + 3 Skills)
 48. microsoft/azure-skills                    (Skills - 27 Microsoft Azure Skills)
+49. 0x4m4/hexstrike-ai                        (MCP - 150+ Pentesting Tools)
+50. dnakov/frida-mcp                          (MCP - Frida Dynamic Instrumentation)
+51. morluto/rea                               (MCP - Reverse Engineer Anything)
+52. president-xd/revula                       (MCP - Reverse Engineering & ROP Suite)
+53. 1llu50ry/Decompile                        (MCP - Binary Decompilation & Analysis)
+54. IvanMurzak/GameDev-MCP-Server             (MCP - Engine-Agnostic GameDev Host)
+55. Coding-Solo/godot-mcp                     (MCP - Godot Editor & Debug Bridge)
+56. Sharks820/godot-mcp-ultimate              (MCP - Godot 4.x Intelligence Suite)
+57. CoderGamester/mcp-unity                   (MCP - Unity Node/C# Editor Bridge)
+58. darkw3bb/GameMaker-MCP-Server             (MCP - GameMaker Project & GML MCP)
+59. shahradzomorrodi/mcp-engineering-tools    (MCP - Mechanical Engineering Tools)
+60. Dataring-engineering/mcp-server-trino     (MCP - Trino Distributed SQL Engine)
+61. neka-nat/freecad-mcp                      (MCP - FreeCAD 3D Modeling MCP)
+62. U-C4N/Autocad-MCP                         (MCP - AutoCAD DWG/DXF 240+ Tools)
+63. bralca/context-engineering-mcp            (MCP - Codebase Context & PRP Gen)
 ================================================================================
