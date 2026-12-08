@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ ALL-MCP-DEV-PROGRAMING
+# ⚡ ALL-MCP-DEV-PROGRAMMING
 
 **An AI-Readable Master Guide & Configuration Index for Plugging In MCP Servers, Agent Skills, and Unified Plugins**
 
