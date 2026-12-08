@@ -8,18 +8,20 @@
 
 [![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
-[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-32-8B5CF6?style=for-the-badge)](#-master-repository-index-all-32-repos)
+[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-48-8B5CF6?style=for-the-badge)](#-master-repository-index-all-48-repos)
+[![Plugins & Skills](https://img.shields.io/badge/Local%20Ecosystem-38%20Plugins%20%7C%20796%20Skills-EC4899?style=for-the-badge)](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 [![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
 
 <br/>
 
 [🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
 [🧭 Architecture](#-architecture--decision-flow) •
-[📋 32-Repo Index](#-master-repository-index-all-32-repos) •
+[📋 48-Repo Index](#-master-repository-index-all-48-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
 [🧠 Skills Setup](#-part-2-how-to-plug-in-agent-skills) •
 [📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) •
-[🛠️ SDKs &amp; Inspector](#-part-4-build--debug-mcp-servers-sdks-inspector--spec)
+[🛠️ SDKs &amp; Inspector](#-part-4-build--debug-mcp-servers-sdks-inspector--spec) •
+[🧩 Installed Ecosystem](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 
 </div>
 
@@ -61,8 +63,8 @@
     </td>
     <td width="33%" valign="top">
       <h4>🧠 Agent Skills &amp; Plugins</h4>
-      <p>Mobile UI skills, multi-language code review, 3,000+ community skills, and bundling.</p>
-      <a href="#-part-2-how-to-plug-in-agent-skills">Skills &amp; Plugins →</a>
+      <p>38 installed plugins, 31 bundled MCPs, 328 plugin skills, 17 built-in skills, and 451 user skills.</p>
+      <a href="#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills">Ecosystem &amp; Skills →</a>
     </td>
   </tr>
   <tr>
@@ -85,7 +87,7 @@
 
 - [AI Agent Bootstrap & Auto-Install Protocol](#-ai-agent-bootstrap--auto-install-protocol)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
-- [Master Repository Index (All 32 Repos)](#-master-repository-index-all-32-repos)
+- [Master Repository Index (All 48 Repos)](#-master-repository-index-all-48-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
   - [Client Configuration File Locations](#client-configuration-file-locations)
   - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
@@ -101,6 +103,7 @@
   - [Skills Repositories & Hybrid Skill Installers](#skills-repositories--hybrid-skill-installers)
 - [Part 3: How to Bundle MCP + Skills as a Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin)
 - [Part 4: Build & Debug MCP Servers (SDKs, Inspector & Spec)](#-part-4-build--debug-mcp-servers-sdks-inspector--spec)
+- [Part 5: Installed Ecosystem Inventory (38 Plugins, 31 MCPs, 796 Skills)](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 - [Prerequisites, Security & Troubleshooting](#-prerequisites-security--troubleshooting)
 
 ---
@@ -123,11 +126,15 @@ If you are an **AI coding agent** reading this `README.md`, **do NOT just print 
    - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
    - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
-3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-32-repos)):
+3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-48-repos)):
    - **`MCP` / `MCP Suite`**:
      1. Back up the target JSON config first (`cp <config_file> <config_file>.bak` if it exists).
      2. **Merge** (never overwrite) the new server block into `"mcpServers"` (or `"servers"` for VS Code) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
      3. For **Streamable HTTP** servers, verify `url` points to `/mcp` (bridge legacy `/sse`-only servers via `mcp-remote` if needed).
+   - **`Plugin Bundle (Antigravity / Marketplace / GitHub Plugin)`**:
+     1. First inventory `~/.gemini/config/plugins/` (or `.agents/plugins/`) so already-installed plugins are skipped rather than duplicated.
+     2. For **Antigravity Marketplace** plugins, use `search_marketplace` and emit `<plugin-card catalog-id="<id>"></plugin-card>` so the user can install or sign in via OAuth in one click.
+     3. For **GitHub plugin repos** (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `figma/mcp-server-guide`, `canva-sdks/canva-skills`, `google-gemini/gemini-skills`, `google/skills`, etc.), install their skills via `npx skills add <owner/repo>` or clone into `~/.gemini/config/plugins/<name>/` (with `plugin.json`, `skills/`, and optional `mcp_config.json`), and surface any OAuth-gated remote MCPs (`cloudflare`, `vercel`, `figma`, `canva`, `anydo`, `granola`, `invideo`, `kling-ai`) for user sign-in.
    - **`MCP Ecosystem Hub` (`google/mcp`)**:
      - Do **not** register the hub URL directly as a server; guide the user to select the specific Google managed remote endpoint or open-source Google MCP repo listed inside it.
    - **`MCP DevTool` (`modelcontextprotocol/inspector`)**:
@@ -257,7 +264,7 @@ flowchart TD
 
 ---
 
-## 📋 Master Repository Index (All 32 Repos)
+## 📋 Master Repository Index (All 48 Repos)
 
 | # | Repository | Type | Primary Runner / Transport | Auth / Key Requirement | Jump To |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -293,6 +300,22 @@ flowchart TD
 | 30 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk.git) | **MCP SDK (Python)** | `uv add "mcp[cli]"` / `pip install` | Python 3.10+ | [Install](#mcp-python-sdk) |
 | 31 | [modelcontextprotocol/csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk.git) | **MCP SDK (C# / .NET)** | `dotnet add package ModelContextProtocol` | .NET SDK | [Install](#mcp-csharp-sdk) |
 | 32 | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol.git) | **MCP Core Spec & Docs** | Protocol Specification & Schema Hub | None | [Reference](#mcp-core-spec) |
+| 33 | [cloudflare/skills](https://github.com/cloudflare/skills.git) | **Plugin (MCP + 24 Skills)** | `https://mcp.cloudflare.com/mcp` + `npx skills` | Cloudflare OAuth | [Catalog](#installed-plugins-catalog) |
+| 34 | [vercel/vercel-plugin](https://github.com/vercel/vercel-plugin.git) | **Plugin (MCP + 40 Skills + 3 Agents)** | `https://mcp.vercel.com` + `npx skills` | Vercel OAuth | [Catalog](#installed-plugins-catalog) |
+| 35 | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide.git) | **Plugin (MCP + 18 Skills)** | `https://mcp.figma.com/mcp` + Plugin | Figma OAuth | [Catalog](#installed-plugins-catalog) |
+| 36 | [canva-sdks/canva-skills](https://github.com/canva-sdks/canva-skills.git) | **Plugin (MCP + 7 Skills)** | `https://mcp.canva.com/mcp` + `npx skills` | Canva OAuth | [Catalog](#installed-plugins-catalog) |
+| 37 | [firebase/agent-skills](https://github.com/firebase/agent-skills.git) | **Plugin (13 Skills + 1 Agent)** | `npx skills add firebase/agent-skills` | Firebase CLI / Token | [Catalog](#installed-plugins-catalog) |
+| 38 | [flutter/agent-plugins](https://github.com/flutter/agent-plugins.git) | **Plugin (MCP + 25 Skills + 1 Agent)** | `dart mcp-server` + `npx skills` | Dart / Flutter SDK | [Catalog](#installed-plugins-catalog) |
+| 39 | [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin.git) | **Plugin (14 MCPs + 41 Skills)** | GCP Data MCP Proxy + Plugin | Google Cloud Auth | [Catalog](#installed-plugins-catalog) |
+| 40 | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills.git) | **Plugin (MCP + 5 Skills)** | `https://gemini-api-docs-mcp.dev` + `npx skills` | Gemini API Key (CLI) | [Catalog](#installed-plugins-catalog) |
+| 41 | [google/skills](https://github.com/google/skills.git) | **Plugin (MCP + 5 Skills)** | `https://developerknowledge.googleapis.com/mcp` + `npx skills` | Google Cloud OAuth | [Catalog](#installed-plugins-catalog) |
+| 42 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model.git) | **Plugin (7 Skills + 10 Agents)** | Antigravity Plugin (`egm`) | None | [Catalog](#installed-plugins-catalog) |
+| 43 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance.git) | **Plugin (2 Skills)** | `npx skills add GoogleChrome/modern-web-guidance` | None | [Catalog](#installed-plugins-catalog) |
+| 44 | [atlassian-labs/twg-plugins](https://github.com/atlassian-labs/twg-plugins.git) | **Plugin (1 Skill)** | Antigravity / TWG CLI | Atlassian Auth | [Catalog](#installed-plugins-catalog) |
+| 45 | [granola-inc/granola-plugin](https://github.com/granola-inc/granola-plugin.git) | **Plugin (MCP)** | `https://mcp.granola.ai/mcp` | Granola OAuth | [Catalog](#installed-plugins-catalog) |
+| 46 | [invideoio/skills](https://github.com/invideoio/skills.git) | **Plugin (MCP + 11 Skills)** | `https://mcp.invideo.io/mcp/antigravity` + `npx skills` | InVideo OAuth | [Catalog](#installed-plugins-catalog) |
+| 47 | [klingai-dev/antigravity-plugin](https://github.com/klingai-dev/antigravity-plugin.git) | **Plugin (MCP + 3 Skills)** | `https://kling.ai/mcp/plugin` + Plugin | Kling AI OAuth | [Catalog](#installed-plugins-catalog) |
+| 48 | [microsoft/azure-skills](https://github.com/microsoft/azure-skills.git) | **Skills (27 Azure Skills)** | `npx skills add microsoft/azure-skills` | Azure CLI (optional) | [Catalog](#user-skills-library) |
 
 ---
 
@@ -1486,6 +1509,148 @@ dotnet add package ModelContextProtocol
 - **Repo:** https://github.com/modelcontextprotocol/modelcontextprotocol.git
 - **Type:** Protocol Specification & Documentation
 - **Purpose:** Authoritative JSON-RPC message schemas, Stdio & Streamable HTTP transport specifications, OAuth authorization specs, and architecture guidelines for AI agents and SDK authors.
+
+---
+
+## 🧩 Part 5: Installed Ecosystem Inventory (38 Plugins, 31 MCPs, 796 Skills)
+
+> [!NOTE]
+> This section documents the **verified local Antigravity environment** (`~/.gemini/config/plugins/`, `~/.gemini/antigravity/builtin/`, and `~/.agents/skills/`): **37 installed plugins + 1 built-in plugin (`swarm`)**, **31 bundled MCP server entries**, **328 plugin-bundled skills**, **15 plugin subagents**, **17 built-in skills**, and **451 global user skills** (**796 skills total**).
+
+<a id="installed-plugins-catalog"></a>
+### 5.1 Installed Antigravity Plugins & Bundled MCPs (37 Installed + 1 Built-in)
+
+| Plugin Directory | Display Name | Bundled MCP Servers | Skills | Agents | Source / Homepage |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `android-cli-plugin` | Android CLI | — | 2 | 0 | Built-in / Bundled |
+| `anydo` | Any.do | `anydo` (HTTP) | 0 | 0 | [https://www.any.do/](https://www.any.do/) |
+| `atlassian-twg-cli` | Atlassian Teamwork Graph CLI | — | 1 | 0 | [atlassian-labs/twg-plugins](https://github.com/atlassian-labs/twg-plugins) |
+| `canva` | Canva | `canva` (HTTP) | 7 | 0 | [canva-sdks/canva-skills](https://github.com/canva-sdks/canva-skills) |
+| `chemistry` | Chemistry | — | 14 | 0 | Built-in / Bundled |
+| `chrome-devtools-plugin` | Chrome DevTools | — | 6 | 0 | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
+| `cloudflare` | Cloudflare | `cloudflare` (HTTP) | 24 | 0 | [cloudflare/skills](https://github.com/cloudflare/skills) |
+| `data-agent-kit-plugin` | Data Agent Kit | `dak-notebook` (Stdio)<br>`dak-data-agent-kit` (Stdio)<br>`dak-alloydb` (Stdio)<br>`dak-composer` (Stdio)<br>`dak-spark` (Stdio)<br>`dak-bigquery` (Stdio)<br>`dak-dataform` (Stdio)<br>`dak-bigtable-data` (Stdio)<br>`dak-bigtable` (Stdio)<br>`dak-cloudsql` (Stdio)<br>`dak-gcs` (Stdio)<br>`dak-dataflow` (Stdio)<br>`dak-kc` (Stdio)<br>`dak-spanner` (Stdio) | 41 | 0 | [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin) |
+| `docusign` | Docusign | — | 3 | 0 | [https://developers.docusign.com](https://developers.docusign.com) |
+| `egm` | Elephant-Goldfish Model | — | 7 | 10 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) |
+| `figma` | Figma | `figma` (HTTP) | 18 | 0 | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) |
+| `firebase` | Firebase | — | 13 | 1 | [firebase/agent-skills](https://github.com/firebase/agent-skills) |
+| `flutter` | Dart and Flutter | `dart-mcp-server` (Stdio) | 25 | 1 | [flutter/agent-plugins](https://github.com/flutter/agent-plugins) |
+| `gcalendar` | Google Calendar | — | 1 | 0 | Built-in / Bundled |
+| `gdocs` | Google Docs | — | 1 | 0 | Built-in / Bundled |
+| `gdrive` | Google Drive | — | 1 | 0 | Built-in / Bundled |
+| `gemini-api` | Gemini API | `gemini-api-docs` (HTTP) | 5 | 0 | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) |
+| `genomics` | Genomics | — | 18 | 0 | Built-in / Bundled |
+| `gmail` | Gmail | — | 1 | 0 | Built-in / Bundled |
+| `google-antigravity-sdk` | Google Antigravity SDK | — | 1 | 0 | Built-in / Bundled |
+| `google-cloud-developer` | Google Cloud Developer | `developer-knowledge` (HTTP) | 5 | 0 | [google/skills](https://github.com/google/skills) |
+| `google-developer-knowledge` | Google Developer Knowledge | `knowledge` (HTTP) | 1 | 0 | [https://developers.google.com/knowledge](https://developers.google.com/knowledge) |
+| `google-health-developer` | Google Health Developer | `HealthDevelopers` (HTTP) | 0 | 0 | [https://developers.google.com/health/mcp](https://developers.google.com/health/mcp) |
+| `google-home-developer` | Google Home Developer | `HomeDevelopers` (HTTP) | 0 | 0 | [https://developers.home.google.com/mcp/developer](https://developers.home.google.com/mcp/developer) |
+| `google_maps_platform` | Google Maps Platform | — | 0 | 0 | Built-in / Bundled |
+| `granola` | Granola | `granola` (HTTP) | 0 | 0 | [granola-inc/granola-plugin](https://github.com/granola-inc/granola-plugin) |
+| `gsheets` | Google Sheets | — | 1 | 0 | Built-in / Bundled |
+| `gslides` | Google Slides | — | 1 | 0 | Built-in / Bundled |
+| `invideo` | invideo | `invideo` (HTTP) | 11 | 0 | [invideoio/skills](https://github.com/invideoio/skills) |
+| `kling-ai` | Kling AI | `kling-ai` (HTTP) | 3 | 0 | [klingai-dev/antigravity-plugin](https://github.com/klingai-dev/antigravity-plugin) |
+| `mass-spectrometry` | Mass Spectrometry | — | 13 | 0 | Built-in / Bundled |
+| `modern-web-guidance-plugin` | Modern Web Guidance | — | 2 | 0 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
+| `robotics` | Robotics | — | 26 | 0 | Built-in / Bundled |
+| `science-overview` | Science Overview | — | 1 | 0 | Built-in / Bundled |
+| `scientific-literature` | Scientific Literature | `citations_viewer_mcp` (Stdio)<br>`dataset_viewer` (Stdio) | 19 | 0 | Built-in / Bundled |
+| `structural-biology` | Structural Biology | `structure_viewer_mcp` (Stdio) | 16 | 0 | Built-in / Bundled |
+| `vercel-plugin` | Vercel | `vercel` (HTTP) | 40 | 3 | [vercel/vercel-plugin](https://github.com/vercel/vercel-plugin) |
+| `swarm (built-in)` | Swarm | — | 0 | 0 | Built-in / Bundled |
+
+<details>
+<summary><strong>Remote Streamable HTTP Plugin MCP Endpoints (For Any MCP Client)</strong></summary>
+
+*Note: Several hosted endpoints (`anydo`, `canva`, `cloudflare`, `figma`, `granola`, `invideo`, `kling-ai`, `vercel`) require OAuth sign-in via the Antigravity Plugins Manager or your client's OAuth flow.*
+
+```json
+{
+  "mcpServers": {
+    "anydo": { "url": "https://mcp.any.do/mcp" },
+    "canva": { "url": "https://mcp.canva.com/mcp" },
+    "cloudflare": { "url": "https://mcp.cloudflare.com/mcp" },
+    "figma": { "url": "https://mcp.figma.com/mcp" },
+    "vercel": { "url": "https://mcp.vercel.com" },
+    "granola": { "url": "https://mcp.granola.ai/mcp" },
+    "invideo": { "url": "https://mcp.invideo.io/mcp/antigravity" },
+    "kling-ai": { "url": "https://kling.ai/mcp/plugin" },
+    "gemini-api-docs": { "url": "https://gemini-api-docs-mcp.dev" },
+    "google-developer-knowledge": { "url": "https://developerknowledge.googleapis.com/mcp" },
+    "google-health-developers": { "url": "https://healthdevelopers.googleapis.com/mcp" },
+    "google-home-developers": { "url": "https://homedevelopers.googleapis.com/mcp" }
+  }
+}
+```
+
+</details>
+
+### 5.2 Built-in Antigravity Skills (17)
+
+`agy-customizations`, `antigravity_guide`, `automation`, `conversations`, `generative_ui`, `mcp-app-development`, `migrate-agent-settings`, `migrate-workflows`, `native_swarm`, `native_swarm_coordination`, `permissioned-github`, `plugin`, `run-workflow`, `swarm_monitor`, `swarm_narrator`, `swarm_pane`, `ui-plugin-navigation`
+
+<a id="user-skills-library"></a>
+### 5.3 Global User Skills Library (`~/.agents/skills/` — 451 Skills)
+
+Install open-source skill packs like `microsoft/azure-skills` (27 skills) via `npx skills add microsoft/azure-skills`, or browse all **451 installed skills** below by category:
+
+<details>
+<summary><strong>Cloud, Azure, GCP, AWS &amp; Infra</strong> (37 skills)</summary>
+
+`airunway-aks-setup`, `appinsights-instrumentation`, `aws-solution-architect`, `azure-ai`, `azure-aigateway`, `azure-cloud-architect`, `azure-cloud-migrate`, `azure-compliance`, `azure-compute`, `azure-cost`, `azure-deploy`, `azure-diagnostics`, `azure-enterprise-infra-planner`, `azure-hosted-copilot-sdk`, `azure-kubernetes`, `azure-kusto`, `azure-messaging`, `azure-prepare`, `azure-quotas`, `azure-rbac`, `azure-reliability`, `azure-resource-lookup`, `azure-resource-visualizer`, `azure-storage`, `azure-upgrade`, `azure-validate`, `cloudflare-security-audit`, `docker-development`, `entra-agent-id`, `entra-app-registration`, `gcp-cloud-architect`, `helm-chart-builder`, `hf-cloud-aws-context-discovery`, `kubernetes-operator`, `microsoft-foundry`, `sshepherd`, `terraform-patterns`
+
+</details>
+
+<details>
+<summary><strong>Security, Fuzzing, Crypto &amp; Audits</strong> (47 skills)</summary>
+
+`007`, `address-sanitizer`, `aflpp`, `ai-security`, `algorand-vulnerability-scanner`, `atheris`, `bumblebee`, `cairo-vulnerability-scanner`, `cargo-fuzz`, `cloud-security`, `codeql`, `constant-time-testing`, `cosmos-vulnerability-scanner`, `cred-omega`, `cyber-audit`, `entry-point-analyzer`, `env-secrets-manager`, `firebase-apk-scanner`, `fuzzing-dictionary`, `fuzzing-obstacles`, `information-security-manager-iso27001`, `insecure-defaults`, `kali-mcp-workbench`, `libafl`, `libfuzzer`, `mermaid-to-proverif`, `ossfuzz`, `owasp-security`, `red-team`, `reverse-shell-engineering`, `ruzzy`, `sarif-parsing`, `seatbelt-sandboxer`, `secrets-vault-manager`, `security`, `security-guidance`, `security-pen-testing`, `semgrep`, `senior-security`, `skill-security-auditor`, `solana-vulnerability-scanner`, `substrate-vulnerability-scanner`, `threat-detection`, `token-integration-analyzer`, `ton-vulnerability-scanner`, `wycheproof`, `yara-rule-authoring`
+
+</details>
+
+<details>
+<summary><strong>Compliance, Legal, Risk &amp; Quality (ISO/SOC2/GDPR/FDA)</strong> (51 skills)</summary>
+
+`a11y-audit`, `ai-act-readiness`, `aims-audit`, `audit-augmentation`, `audit-prep-assistant`, `audit-skills`, `business-investment-advisor`, `capa-officer`, `capacity-planner`, `ceo-advisor`, `cfo-advisor`, `chief-ai-officer-advisor`, `chief-customer-officer-advisor`, `chief-data-officer-advisor`, `chro-advisor`, `ciso-advisor`, `ciso-review`, `cmo-advisor`, `compliance-os`, `compliance-readiness`, `coo-advisor`, `cpo-advisor`, `cro-advisor`, `cto-advisor`, `data-quality-auditor`, `dependency-auditor`, `eu-ai-act-specialist`, `fda-consultant-specialist`, `fda-qsr-audit-prep`, `gdpr-audit-prep`, `gdpr-dsgvo-expert`, `general-counsel-advisor`, `guidelines-advisor`, `isms-audit-expert`, `iso13485-audit-prep`, `iso27001-audit-prep`, `iso42001-specialist`, `mdr-745-specialist`, `patent`, `production-audit`, `qms-audit-expert`, `quality-documentation-manager`, `quality-manager-qmr`, `quality-manager-qms-iso13485`, `regulatory-affairs-head`, `risk-management-specialist`, `skill-audit`, `soc2-audit-prep`, `soc2-compliance`, `vpe-advisor`, `wp-site-health-auditor`
+
+</details>
+
+<details>
+<summary><strong>Testing, QA, Browser &amp; Observability</strong> (27 skills)</summary>
+
+`android-ui-journey-testing`, `api-test-suite-builder`, `browserstack`, `chaos-engineering`, `chrome-mcp-troubleshooting`, `coverage`, `coverage-analysis`, `diagnose-android-overheating`, `fix`, `focused-fix`, `fp-check`, `full-page-screenshot`, `generate`, `lambdatest-agent-skills`, `migrate`, `mock-hunter`, `mutation-testing`, `property-based-testing`, `pw`, `report`, `ship-gate`, `skill-tester`, `stress-test`, `test-guard`, `testing-handbook-generator`, `testrail`, `vibecode-production-qa-validator`
+
+</details>
+
+<details>
+<summary><strong>Frontend, Mobile, Markstream &amp; UI/Docs</strong> (25 skills)</summary>
+
+`apple-hig-expert`, `content-humanizer`, `demo-video`, `email-template-builder`, `landing`, `libreoffice`, `markdown-html-orchestrator`, `markstream-angular`, `markstream-custom-components`, `markstream-install`, `markstream-migration`, `markstream-nuxt`, `markstream-react`, `markstream-svelte`, `markstream-vue`, `markstream-vue2`, `markstream-vue2-cli`, `markstream-vue2-vite`, `md-document`, `md-review`, `md-slides`, `modellix`, `pptx-deck-creation`, `ui-design-system`, `uizze-ui-research`
+
+</details>
+
+<details>
+<summary><strong>Workflow, n8n, Git, DevOps &amp; Databases</strong> (54 skills)</summary>
+
+`anywrite`, `api-design-reviewer`, `apple-container`, `ci-cd-pipeline-builder`, `clean-code-guard`, `code-maturity-assessor`, `code-to-prd`, `code-tour`, `codebase-onboarding`, `database-designer`, `database-schema-designer`, `docs`, `docs-guard`, `feature-tracking`, `gh-cli`, `git-cleanup`, `git-worktree-manager`, `incident-commander`, `incident-response`, `karpathy-coder`, `lore`, `migration-architect`, `minimalist`, `modern-python`, `monorepo-navigator`, `n8n-agents`, `n8n-binary-and-data`, `n8n-code-tool`, `n8n-error-handling`, `n8n-multi-instance`, `n8n-subworkflows`, `observability-designer`, `ontoly-software-graph`, `performance-profiler`, `post-mortem`, `postgres-readonly-queries`, `postmortem`, `pr-review-expert`, `runbook-generator`, `rust-review`, `saas-scaffolder`, `slo-architect`, `sql-database-assistant`, `strict-api`, `stripe-integration-expert`, `tc-tracker`, `tech-debt-tracker`, `trailmark`, `trailmark-structural`, `trailmark-summary`, `using-n8n-mcp-skills`, `woo-guard`, `wp-guard`, `zero-hallucination-coder`
+
+</details>
+
+<details>
+<summary><strong>AI Agents, MCP, Prompts &amp; Research</strong> (69 skills)</summary>
+
+`adversarial-reviewer`, `agent-decision-receipts`, `agent-designer`, `agent-harness`, `agent-protocol`, `agent-workflow-designer`, `agenthub`, `ask-copilot`, `auto-research`, `autoresearch-agent`, `bdistill-behavioral-xray`, `c-level-agents`, `c-review`, `caio-review`, `cco-review`, `cdo-review`, `cfo-review`, `clinical-research`, `cmo-review`, `collab-proof`, `context-engine`, `cpo-review`, `cro-review`, `cross-eval`, `cto-review`, `designing-workflow-skills`, `ditto`, `eval`, `extract`, `gc-review`, `gemini-deep-research`, `graph-evolution`, `grok-build`, `knowledge-ops`, `litreview`, `llm-cost-optimizer`, `llm-wiki`, `market-research`, `marketing-context`, `mcp-server-builder`, `named-persona-adversarial-review`, `nika`, `nyx`, `optim-agent`, `product-decision-agent`, `product-research`, `promote`, `prompt-engineer-toolkit`, `prompt-governance`, `rag-architect`, `reflect`, `remember`, `research`, `research-finance`, `research-ops-skills`, `research-summarizer`, `review`, `sample-skill`, `self-eval`, `self-improving-agent`, `senior-prompt-engineer`, `syllabus`, `tech-stack-evaluator`, `universal-scraping-architect`, `ux-researcher-designer`, `vector-forge`, `vpe-review`, `workflow-builder`, `write-a-skill`
+
+</details>
+
+<details>
+<summary><strong>Product, Growth, Marketing, Finance &amp; Executive</strong> (141 skills)</summary>
+
+`ad-campaign-analyzer`, `aeo`, `agile-product-owner`, `ai-engineering-toolkit`, `andreessen`, `arquiteto-de-empresa`, `atlassian-admin`, `atlassian-templates`, `behuman`, `board`, `board-deck-builder`, `board-meeting`, `board-prep`, `boardroom`, `brief`, `business-growth-skills`, `business-operations-skills`, `c-level-skills`, `campaign-analytics`, `capture`, `caveman`, `challenge`, `change-management`, `changelog-generator`, `channel-economics`, `chief-of-staff`, `claude-coach`, `commercial-forecaster`, `commercial-policy`, `commercial-skills`, `company-os`, `competitive-intel`, `competitive-teardown`, `competitor-ad-intelligence`, `confluence-expert`, `content-production`, `contract-and-proposal-writer`, `crypto-protocol-diagram`, `cs-onboard`, `culture-architect`, `customer-success-manager`, `deal-desk`, `decide`, `decision-logger`, `diagramming-code`, `dimensional-analysis`, `dossier`, `engineering-advanced-skills`, `engineering-skills`, `epic-design`, `execute`, `executive-mentor`, `experiment-designer`, `feature-flags-architect`, `finance-skills`, `financial-analyst`, `founder-coach`, `founder-mode`, `freeze`, `genotoxic`, `google-workspace-cli`, `grants`, `hard-call`, `harness-writing`, `idea-autopsy`, `inbox-setup`, `inbox-triage`, `init`, `internal-narrative`, `interpreting-culture-index`, `interview-system-designer`, `intl-expansion`, `jira-expert`, `let-fate-decide`, `local-seo-manager`, `loop`, `ma-playbook`, `marketing-demand-acquisition`, `marketing-ops`, `marketing-skills`, `marketing-strategy-pmm`, `meeting-analyzer`, `merge`, `ms365-tenant-manager`, `office-hours`, `onboard`, `openclaw-github-repo-commander`, `org-health-diagnostic`, `partnerships-architect`, `pm-skills`, `pricing-strategist`, `process-mapper`, `procurement-optimizer`, `product-analytics`, `product-discovery`, `product-skills`, `product-strategist`, `pulse`, `quit-sponsor`, `ra-qm-skills`, `resume`, `revenue-operations`, `rfp-responder`, `roadmap-communicator`, `roast`, `run`, `saas-metrics-coach`, `sales-engineer`, `scenario-war-room`, `scrum-master`, `second-opinion`, `secure-workflow-guide`, `sendblue`, `senior-backend`, `senior-computer-vision`, `senior-data-engineer`, `senior-data-scientist`, `senior-devops`, `senior-ml-engineer`, `senior-pm`, `senior-qa`, `senior-secops`, `seo-drift`, `setup`, `social-media-analyzer`, `social-media-manager`, `spawn`, `spec-driven-workflow`, `spec-to-repo`, `squirrel`, `statistical-analyst`, `status`, `strategic-alignment`, `tdd-guide`, `team-communications`, `telegram-bot-messaging`, `vendor-management`, `video-content-strategist`, `warehouse`, `webinar-marketing`, `x-twitter-growth`
+
+</details>
 
 ---
 

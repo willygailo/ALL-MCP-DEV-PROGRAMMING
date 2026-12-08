@@ -2,8 +2,9 @@
 AI AUTO-INSTALL PROMPTS FOR ALL-MCP-DEV-PROGRAMING
 ================================================================================
 Instructions for User:
-- Want ZERO editing? Copy and paste PROMPT 0 directly to your AI assistant.
-- Want custom picks? Copy PROMPT 1, 2, 3, 4, or 5 and fill in the [BRACKETS].
+- Want ZERO editing (fast free MCPs + Code Review skill)? Paste PROMPT 0.
+- Want ZERO editing (auto-install ALL Plugins + MCPs + Skills)? Paste PROMPT 6.
+- Want custom picks? Copy PROMPT 1, 2, 3, 4, 5, or 7 and fill in [BRACKETS].
 ================================================================================
 
 
@@ -25,7 +26,7 @@ Do the following automatically:
    - wonderwhy-er/DesktopCommanderMCP
    - modelcontextprotocol/servers (fetch, memory, sequential-thinking, time)
 3. Install `awesome-skills/code-review-skill` into my active client's skills directory (or via `npx skills add awesome-skills/code-review-skill`) after inspecting SKILL.md.
-4. Validate the final JSON config and SKILL.md frontmatter, confirm everything is ready, and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`), API-key servers (GitHub, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, `Appllama/appllama-skills` / `sickn33/agentic-awesome-skills`, or MCP SDKs/Inspector.
+4. Validate the final JSON config and SKILL.md frontmatter, confirm everything is ready, and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`), API-key servers (GitHub, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, `Appllama/appllama-skills` / `sickn33/agentic-awesome-skills`, or full Plugin bundles via PROMPT 6.
 
 
 --------------------------------------------------------------------------------
@@ -110,8 +111,35 @@ Requirements:
 2. When ready to test, run `npx @modelcontextprotocol/inspector --cli <command> --method tools/list` (or launch the Web UI) and report all discovered tools, resources, and any schema/transport errors.
 
 
+--------------------------------------------------------------------------------
+PROMPT 6 — ZERO-EDIT FULL ECOSYSTEM AUTO-INSTALL (ALL PLUGINS + MCPs + SKILLS)
+--------------------------------------------------------------------------------
+Read README.md (including Part 5: Installed Ecosystem Inventory and the AI Agent Bootstrap & Auto-Install Protocol) and automatically install and configure ALL missing Plugins, MCP servers, and Skills for my active AI client without requiring manual config edits from me.
+
+Execute these steps automatically:
+1. Inventory what is already installed on my machine (`~/.gemini/config/plugins/`, `~/.agents/skills/`, `~/.gemini/config/mcp_config.json`, `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, or Claude Desktop) so existing working entries are preserved and never duplicated.
+2. Check runtimes (`node`, `npx`, `uv`, `uvx`, `docker`, `gh`, `dotnet`) and ask once before installing any missing runtime.
+3. Back up my active MCP config file, then safely MERGE all free / no-key MCP servers (`context7`, `playwright-mcp`, `chrome-devtools-mcp`, `serena`, `markitdown`, `basic-memory`, `drawio-mcp`, `DesktopCommanderMCP`, `fetch`, `memory`, `sequential-thinking`, `time`, `awslabs.aws-documentation-mcp-server`).
+4. Auto-install the open-source GitHub Plugin & Skill packs from the 48-Repo Index (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `google-gemini/gemini-skills`, `google/skills`, `GoogleChrome/modern-web-guidance`, `microsoft/azure-skills`, `awesome-skills/code-review-skill`, `Appllama/appllama-skills`) into my client's plugins/skills directories (or via `npx skills add` / Antigravity `search_marketplace`).
+5. For OAuth-gated or API-key plugins & MCPs (`canva`, `figma`, `anydo`, `granola`, `invideo`, `kling-ai`, `cloudflare`, `vercel`, `github`, `firecrawl`, `apify`, `skyvern`, `netdata`, `gcloud-mcp`, `gamedev.pl`), surface clickable Marketplace `<plugin-card>` install/sign-in prompts or ask me once for tokens—never hardcode plaintext secrets in tracked files.
+6. Validate every modified JSON file and SKILL.md frontmatter, then give me a clean checklist of: (a) newly installed MCPs/Plugins/Skills, (b) already-installed skipped items, and (c) any items waiting for OAuth sign-in or an API key.
+
+
+--------------------------------------------------------------------------------
+PROMPT 7 — SYNC / REPLICATE MY INSTALLED PLUGINS & SKILLS TO A NEW ENVIRONMENT
+--------------------------------------------------------------------------------
+Read Part 5 of README.md and scan my current environment (`~/.gemini/config/plugins/`, `~/.agents/skills/`, `~/.agents/.skill-lock.json`, and active MCP config files).
+
+Target Scope: [Export Reproducible Setup Script (No Secrets) / Install Into Workspace `.agents/` / Mirror To Claude Code or Cursor]
+
+Requirements:
+1. Inventory all installed plugins, MCP server endpoints/commands, and skill packs while stripping/redacting ALL tokens, cookies, and private credentials.
+2. Generate a clean, idempotent install script or `.agents/plugins.json` + `.agents/skills.json` + `mcp_config.example.json` bundle (or execute the sync directly into the target client).
+3. Validate every generated JSON and SKILL.md file before finishing.
+
+
 ================================================================================
-QUICK INDEX OF ALL 32 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
+QUICK INDEX OF ALL 48 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 ================================================================================
 1.  microsoft/playwright-mcp                  (MCP - Browser Automation)
 2.  ChromeDevTools/chrome-devtools-mcp        (MCP - Chrome DevTools Inspector)
@@ -145,4 +173,20 @@ QUICK INDEX OF ALL 32 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 30. modelcontextprotocol/python-sdk           (MCP SDK - Python / FastMCP)
 31. modelcontextprotocol/csharp-sdk           (MCP SDK - C# / .NET)
 32. modelcontextprotocol/modelcontextprotocol (MCP Spec - Core Protocol & Schemas)
+33. cloudflare/skills                         (Plugin - Cloudflare MCP + 24 Skills)
+34. vercel/vercel-plugin                      (Plugin - Vercel MCP + 40 Skills + 3 Agents)
+35. figma/mcp-server-guide                    (Plugin - Figma MCP + 18 Skills)
+36. canva-sdks/canva-skills                   (Plugin - Canva MCP + 7 Skills)
+37. firebase/agent-skills                     (Plugin - Firebase 13 Skills + 1 Agent)
+38. flutter/agent-plugins                     (Plugin - Dart MCP + 25 Skills + 1 Agent)
+39. GoogleCloudPlatform/data-agent-kit-plugin (Plugin - 14 GCP Data MCPs + 41 Skills)
+40. google-gemini/gemini-skills               (Plugin - Gemini API Docs MCP + 5 Skills)
+41. google/skills                             (Plugin - Google Cloud Dev MCP + 5 Skills)
+42. google/elephant-goldfish-model            (Plugin - EGM 7 Skills + 10 Agents)
+43. GoogleChrome/modern-web-guidance          (Plugin - Modern Web & Extensions 2 Skills)
+44. atlassian-labs/twg-plugins                (Plugin - Atlassian Teamwork Graph Skill)
+45. granola-inc/granola-plugin                (Plugin - Granola MCP)
+46. invideoio/skills                          (Plugin - InVideo MCP + 11 Skills)
+47. klingai-dev/antigravity-plugin            (Plugin - Kling AI MCP + 3 Skills)
+48. microsoft/azure-skills                    (Skills - 27 Microsoft Azure Skills)
 ================================================================================
