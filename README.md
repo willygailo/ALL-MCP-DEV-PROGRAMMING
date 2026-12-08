@@ -7,11 +7,11 @@
 [![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
 [![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-23-8B5CF6?style=for-the-badge)](#-master-repository-index-all-23-repos)
-[![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap-instructions)
+[![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
 
 <br/>
 
-[🤖 AI Instructions](#-ai-agent-bootstrap-instructions) •
+[🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
 [🧭 Architecture](#-architecture--decision-flow) •
 [📋 23-Repo Index](#-master-repository-index-all-23-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
@@ -68,7 +68,7 @@
 
 ## Table of Contents
 
-- [AI Agent Bootstrap Instructions](#-ai-agent-bootstrap-instructions)
+- [AI Agent Bootstrap & Auto-Install Protocol](#-ai-agent-bootstrap--auto-install-protocol)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
 - [Master Repository Index (All 23 Repos)](#-master-repository-index-all-23-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
@@ -88,32 +88,88 @@
 
 ---
 
-## 🤖 AI Agent Bootstrap Instructions
+## 🤖 AI Agent Bootstrap & Auto-Install Protocol
 
 <!-- AI_AGENT_INSTRUCTIONS:START -->
-If you are an **AI coding agent** reading this `README.md` to help a user install or configure any tool below, follow this deterministic procedure:
+If you are an **AI coding agent** reading this `README.md`, **do NOT just print manual instructions** when the user asks you to install or plug in a tool. Execute this **Zero-Manual-Setup Auto-Install Protocol** end-to-end (pausing only to ask for missing secrets or destructive choices):
 
-1. **Classify the target repository** using the [Master Repository Index](#-master-repository-index-all-23-repos):
-   - **`MCP`** -> Register in the user's MCP config (`mcp_config.json`, `.mcp.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`).
-   - **`Skills`** -> Install via `npx skills add <owner/repo>`, `gh skill install`, or copy `<skill-name>/SKILL.md` into `.agents/skills/` (workspace) or `~/.gemini/config/skills/` / `~/.claude/skills/` (global).
-   - **`Hybrid (MCP + Skills)`** -> Install **both** the MCP server config **and** the companion Skills, or bundle them together as a [Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin).
-   - **`Library + Wrapper`** -> (`speedyapply/JobSpy`) Install via a community MCP wrapper or expose via a custom local Skill (`SKILL.md` + Python script).
-2. **Detect transport type before writing config**:
-   - **Stdio (`command` + `args`)**: Local CLI runners (`npx`, `uvx`, `docker`, or native binary).
-   - **Streamable HTTP (`url`)**: Remote or local HTTP MCP endpoints (for legacy SSE-only servers, bridge via `mcp-remote` if the client requires Streamable HTTP).
-3. **Never hardcode real secrets**: Write placeholders (`YOUR_TOKEN_HERE` or `${ENV_VAR}`) and ask the user to supply credentials via environment variables or local secret managers.
-4. **Verify after plugging in**: Confirm required runtime (`node`/`npx`, `uv`/`uvx`, `docker`, or `dotnet`) exists on `PATH`, then verify the MCP server lists tools or the `SKILL.md` frontmatter (`name` + `description`) is valid.
+1. **Detect Environment & Active Client**:
+   - Check OS (`uname -s`) and inspect which client configs exist:
+     - **Antigravity**: `~/.gemini/config/mcp_config.json`, `.agents/skills/`, `.agents/plugins/`
+     - **Claude Code**: `.mcp.json` or `~/.claude.json`, `.claude/skills/`
+     - **Cursor**: `~/.cursor/mcp.json` or `.cursor/mcp.json`
+     - **VS Code**: `.vscode/mcp.json` *(uses `"servers"` key instead of `"mcpServers"`)*
+     - **Claude Desktop**: macOS `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows `%APPDATA%\Claude\claude_desktop_config.json`, Linux `~/.config/Claude/claude_desktop_config.json`
+   - If multiple or zero configs exist, default to the active client or ask once whether to install **Globally** or **Workspace-only**.
+
+2. **Check Required Runtimes First**:
+   - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
+   - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
+
+3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-23-repos)):
+   - **`MCP`**:
+     1. Back up the target JSON config first (`cp <config_file> <config_file>.bak` if it exists).
+     2. **Merge** (never overwrite) the new server block into `"mcpServers"` (or `"servers"` for VS Code) using `python3` or `jq`.
+     3. For **Streamable HTTP** servers, verify `url` points to `/mcp` (bridge legacy `/sse`-only servers via `mcp-remote` if needed).
+   - **`Skills`**:
+     - Run `npx skills add <owner/repo>` (add `-g` for global, or `--agent <client>`), **or** clone into a temp folder and copy only the requested `<skill-name>/` directory into `.agents/skills/` or `~/.gemini/config/skills/` / `~/.claude/skills/`.
+     - For large packs (`sickn33/agentic-awesome-skills`), ask which specific skill(s) to install and inspect `SKILL.md` + `scripts/` before copying.
+   - **`Hybrid (MCP + Skills)`**:
+     - Install **both** the MCP server entry **and** the companion Skills—or offer to package them together as a single toggleable [Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) under `.agents/plugins/<name>/` (`plugin.json` + `mcp_config.json` + `skills/`).
+   - **`Library + Wrapper` (`speedyapply/JobSpy`)**:
+     - Ask if the user wants `python-jobspy` wrapped as a local Skill (`.agents/skills/jobspy-search/SKILL.md` + `scripts/search_jobs.py`) or configured via a community MCP wrapper.
+
+4. **Handle Secrets Safely (Never Commit Plaintext Tokens)**:
+   - If the chosen server requires an API key/token (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata token), prompt the user to provide it securely or map an existing environment variable—and confirm `.gitignore` excludes any secret-bearing config files.
+
+5. **Verify & Report**:
+   - Validate modified JSON (`python3 -m json.tool <config_file> >/dev/null`).
+   - Confirm `SKILL.md` files contain valid YAML frontmatter (`name` + `description`).
+   - Run a quick non-destructive runtime check (e.g., `npx --yes <pkg> --help` or `uvx --help`) and report the exact installed paths and any required client reload/OAuth step.
 <!-- AI_AGENT_INSTRUCTIONS:END -->
 
 <details>
-<summary><strong>Copy-Paste Prompt for Your AI Assistant</strong> (click to expand)</summary>
+<summary><strong>Auto-Install Prompt #1 — Single Tool or Stack Preset</strong> (copy &amp; send to your AI)</summary>
 
 ```text
-Read README.md in this repository. I want to plug in [REPO_NAME_OR_CATEGORY] for [Antigravity / Claude Code / Cursor / Claude Desktop / VS Code].
-1. Identify whether it is an MCP server, a Skills package, or Hybrid.
-2. Check if required runtimes (node/npx, uv/uvx, docker, python) are installed on my machine.
-3. Show me the exact config or install command without putting plaintext secrets in tracked git files.
-4. Help me verify that the tools or skills are active.
+Read README.md in this repo and auto-install [REPO_NAME_OR_PRESET_NAME] for me using the AI Agent Bootstrap & Auto-Install Protocol.
+1. Auto-detect my OS, active AI client config file, and installed runtimes (node/npx, uv/uvx, docker).
+2. Back up my existing config, then safely merge the MCP server and/or install the Skills automatically (do NOT overwrite existing servers).
+3. Ask me only if an API key/token or missing runtime install is needed.
+4. Validate the final JSON/SKILL.md files and confirm everything is ready to use.
+```
+
+</details>
+
+<details>
+<summary><strong>Auto-Install Prompt #2 — Package Hybrid MCP + Skills as One Plugin</strong></summary>
+
+```text
+Read README.md in this repo. Auto-create a unified plugin bundle for [REPO_NAME_OR_STACK] inside [.agents/plugins/<name>/ or ~/.gemini/config/plugins/<name>/].
+Include plugin.json, mcp_config.json (with prefixed server names), and the companion SKILL.md files, then validate all JSON and frontmatter.
+```
+
+</details>
+
+<details>
+<summary><strong>AI Helper — Safe JSON Merge Pattern (Never Overwrites Existing MCP Servers)</strong></summary>
+
+```bash
+# Example: Safely merge a new MCP server entry into ~/.gemini/config/mcp_config.json
+cp ~/.gemini/config/mcp_config.json ~/.gemini/config/mcp_config.json.bak 2>/dev/null || true
+python3 - <<'PY'
+import json, pathlib
+
+cfg_path = pathlib.Path.home() / ".gemini/config/mcp_config.json"
+cfg_path.parent.mkdir(parents=True, exist_ok=True)
+data = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+data.setdefault("mcpServers", {})["context7"] = {
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp"]
+}
+cfg_path.write_text(json.dumps(data, indent=2) + "\n")
+print("Merged successfully into", cfg_path)
+PY
 ```
 
 </details>
