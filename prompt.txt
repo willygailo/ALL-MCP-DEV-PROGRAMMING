@@ -1,0 +1,122 @@
+================================================================================
+AI AUTO-INSTALL PROMPTS FOR ALL-MCP-DEV-PROGRAMING
+================================================================================
+Instructions for User:
+- Want ZERO editing? Copy and paste PROMPT 0 directly to your AI assistant.
+- Want custom picks? Copy PROMPT 1, 2, 3, or 4 and fill in the [BRACKETS].
+================================================================================
+
+
+--------------------------------------------------------------------------------
+PROMPT 0 — ZERO-EDIT PASTE (AUTO-INSTALL ALL FREE / NO-KEY MCPs + SKILLS)
+--------------------------------------------------------------------------------
+Read README.md in this repository and follow the "AI Agent Bootstrap & Auto-Install Protocol" end-to-end without asking me to edit config files manually.
+
+Do the following automatically:
+1. Auto-detect my OS, active AI client config file (Antigravity, Claude Code, Cursor, Claude Desktop, or VS Code), and installed runtimes (`node`, `npx`, `uv`, `uvx`). If `uvx` or another runtime is missing, ask me once to confirm installing it.
+2. Back up my existing MCP config file, then safely MERGE (never overwrite) all free / no-API-key MCP servers from README.md:
+   - upstash/context7
+   - microsoft/playwright-mcp
+   - ChromeDevTools/chrome-devtools-mcp
+   - oraios/serena
+   - microsoft/markitdown
+   - basicmachines-co/basic-memory
+   - jgraph/drawio-mcp
+   - wonderwhy-er/DesktopCommanderMCP
+3. Install `awesome-skills/code-review-skill` into my active client's skills directory (or via `npx skills add awesome-skills/code-review-skill`) after inspecting SKILL.md.
+4. Validate the final JSON config and SKILL.md frontmatter, confirm everything is ready, and ask me at the end if I also want to add any API-key servers (GitHub, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, or `Appllama/appllama-skills` / `sickn33/agentic-awesome-skills`.
+
+
+--------------------------------------------------------------------------------
+PROMPT 1 — FULL AUTO-INSTALL (SINGLE REPO OR MULTIPLE REPOS)
+--------------------------------------------------------------------------------
+Read README.md in this repository and follow the "AI Agent Bootstrap & Auto-Install Protocol" end-to-end.
+
+Target(s) to plug in: [PASTE_REPO_NAME_OR_NUMBERS_FROM_README, e.g., context7, playwright-mcp, code-review-skill]
+Target AI Client (optional, auto-detect if blank): [Antigravity / Claude Code / Cursor / Claude Desktop / VS Code]
+Scope: [Global / Workspace-only]
+
+Execute these steps automatically:
+1. Classify each target from the Master Repository Index (MCP, Skills, Hybrid, or Library + Wrapper).
+2. Check my OS, existing client config files, and required runtimes (node, npx, uv, uvx, docker, gh, dotnet). If a runtime is missing, ask me before installing it.
+3. Back up any existing MCP config file first, then safely MERGE the new server entries into mcpServers (or "servers" for VS Code) without overwriting my existing servers.
+4. For Skills or Hybrid repos, install the Skills via `npx skills add` or copy only the requested SKILL.md folders after inspecting them.
+5. Never put real API keys or tokens in tracked git files. Ask me only for required tokens or map them to environment variables.
+6. Validate all JSON files and SKILL.md frontmatter, run a quick runtime check, and report the exact paths installed plus any OAuth/reload step needed.
+
+
+--------------------------------------------------------------------------------
+PROMPT 2 — AUTO-INSTALL BY STACK PRESET (FASTEST SETUP)
+--------------------------------------------------------------------------------
+Read README.md in this repository and auto-install the preset stack below using the "AI Agent Bootstrap & Auto-Install Protocol".
+
+Choose one preset (keep only the one you want):
+- Preset A: Full-Stack Coding & Docs Stack (context7 + serena + markitdown + DesktopCommanderMCP)
+- Preset B: Web Research & Browser QA Stack (playwright-mcp + chrome-devtools-mcp + firecrawl-mcp-server + basic-memory)
+- Preset C: Game Dev Stack (CoplayDev/unity-mcp or IvanMurzak/Unity-MCP + Reverseport + gamedev.pl)
+- Preset D: Growth, Ops & Data Stack (open-seo + treg + netdata + JobSpy)
+
+Requirements:
+1. Auto-detect my OS, client config file, and installed runtimes.
+2. Back up my existing config and safely merge all selected MCP servers without overwriting existing ones.
+3. Install any companion Skills for Hybrid repos in the chosen preset.
+4. Ask me only if an API key or missing runtime is needed, then validate all JSON configs and report the final status.
+
+
+--------------------------------------------------------------------------------
+PROMPT 3 — AUTO-INSTALL AGENT SKILLS ONLY (WITH SECURITY AUDIT)
+--------------------------------------------------------------------------------
+Read Part 2 of README.md in this repository and install the following Skills for my AI client:
+
+Selected Skills Repo(s): [Appllama/appllama-skills / awesome-skills/code-review-skill / sickn33/agentic-awesome-skills]
+Specific Skill Name(s) (if selective, especially for agentic-awesome-skills): [e.g., all / code-review / specific-skill-name]
+Target Scope: [Workspace (.agents/skills/ or .claude/skills/) / Global (~/.gemini/config/skills/ or ~/.claude/skills/)]
+
+Requirements:
+1. Inspect SKILL.md and any scripts/ before copying or enabling third-party skills.
+2. Install using `npx skills add` (or clone and copy only the approved skill folders, or configure `.agents/skills.json`).
+3. Verify each installed SKILL.md has valid YAML frontmatter (`name` and `description`) and list the installed skill paths.
+
+
+--------------------------------------------------------------------------------
+PROMPT 4 — AUTO-BUNDLE MCP + SKILLS INTO ONE UNIFIED PLUGIN
+--------------------------------------------------------------------------------
+Read Part 3 of README.md in this repository and package the selected tool(s) as a single toggleable Plugin bundle.
+
+Repo(s) / Tools to bundle: [e.g., every-app/open-seo, superdesigndev/treg, IvanMurzak/Unity-MCP, or custom combo]
+Plugin Name (lowercase kebab-case): [e.g., web-research-kit]
+Target Location: [.agents/plugins/<name>/ (Workspace) OR ~/.gemini/config/plugins/<name>/ (Global)]
+
+Requirements:
+1. Create `plugin.json`, `mcp_config.json` (prefixing MCP server names with the plugin name to avoid collisions), `skills/<skill>/SKILL.md`, and `rules/AGENTS.md` if helpful.
+2. If storing plugins in a custom workspace folder, register it in `.agents/plugins.json`.
+3. Validate all JSON files and SKILL.md frontmatter, never hardcode plaintext secrets, and verify required runtimes exist.
+
+
+================================================================================
+QUICK INDEX OF ALL 23 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
+================================================================================
+1.  microsoft/playwright-mcp            (MCP - Browser Automation)
+2.  ChromeDevTools/chrome-devtools-mcp  (MCP - Chrome DevTools Inspector)
+3.  Skyvern-AI/skyvern                  (MCP - AI Vision Browser Workflows)
+4.  firecrawl/firecrawl-mcp-server      (MCP - Web Scraping & Crawling)
+5.  apify/apify-mcp-server              (MCP - Apify Store Actors)
+6.  upstash/context7                    (MCP - Live Library Docs)
+7.  github/github-mcp-server            (MCP - GitHub Repos, Issues & PRs)
+8.  oraios/serena                       (MCP - Semantic LSP Code Editing)
+9.  microsoft/markitdown                (MCP - File-to-Markdown Converter)
+10. basicmachines-co/basic-memory       (MCP - Markdown Knowledge Graph)
+11. jgraph/drawio-mcp                   (MCP - Draw.io Diagrams)
+12. wonderwhy-er/DesktopCommanderMCP    (MCP - Terminal & File Control)
+13. netdata/netdata                     (MCP - Infrastructure Telemetry)
+14. superdesigndev/treg                 (Hybrid: MCP + Skills - API Router)
+15. every-app/open-seo                  (Hybrid: MCP + Skills - SEO Suite)
+16. speedyapply/JobSpy                  (Library + MCP/Skill - Job Scraper)
+17. CoplayDev/unity-mcp                 (MCP - Unity Editor Bridge)
+18. IvanMurzak/Unity-MCP                (Hybrid: MCP + Skills - Unity AI Dev)
+19. laaielichter/Reverseport            (Hybrid: MCP + Skills - Engine Porting)
+20. gamedevpl/www.gamedev.pl            (MCP - Browser Game Platform)
+21. Appllama/appllama-skills            (Skills - React Native / Expo UI)
+22. awesome-skills/code-review-skill    (Skills - Multi-Language Code Review)
+23. sickn33/agentic-awesome-skills      (Skills - 3,000+ Community Skills)
+================================================================================
