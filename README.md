@@ -8,7 +8,7 @@
 
 [![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
-[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-63-8B5CF6?style=for-the-badge)](#-master-repository-index-all-63-repos)
+[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-62-8B5CF6?style=for-the-badge)](#-master-repository-index-all-62-repos)
 [![Plugins & Skills](https://img.shields.io/badge/Local%20Ecosystem-38%20Plugins%20%7C%20796%20Skills-EC4899?style=for-the-badge)](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 [![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
 
@@ -16,7 +16,7 @@
 
 [🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
 [🧭 Architecture](#-architecture--decision-flow) •
-[📋 63-Repo Index](#-master-repository-index-all-63-repos) •
+[📋 62-Repo Index](#-master-repository-index-all-62-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
 [🧠 Skills Setup](#-part-2-how-to-plug-in-agent-skills) •
 [📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) •
@@ -41,8 +41,8 @@
     </td>
     <td width="33%" valign="top">
       <h4>💻 Code, Docs &amp; GitHub</h4>
-      <p>Versioned docs lookup, GitHub PR/Issue control, and LSP symbol refactoring.</p>
-      <a href="#2-code-intelligence-docs--github">3 MCP Servers →</a>
+      <p>Versioned library docs lookup and GitHub PR, Issue, and workflow control.</p>
+      <a href="#2-code-intelligence-docs--github">2 MCP Servers →</a>
     </td>
     <td width="33%" valign="top">
       <h4>📚 Knowledge &amp; Diagrams</h4>
@@ -101,7 +101,7 @@
   - [Step 0: Mandatory Platform Selection Gate (Ask First)](#step-0-mandatory-platform-selection-gate-ask-first)
   - [Platform-Native Adapter Rules](#platform-native-adapter-rules)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
-- [Master Repository Index (All 63 Repos)](#-master-repository-index-all-63-repos)
+- [Master Repository Index (All 62 Repos)](#-master-repository-index-all-62-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
   - [Platform Compatibility Matrix & Config Locations](#client-configuration-file-locations)
   - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
@@ -188,7 +188,7 @@ Once the user selects their platform(s), **generate and translate every MCP serv
    - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
    - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
-2. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-63-repos)):
+2. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-62-repos)):
    - **`MCP` / `MCP Suite`**:
      1. Back up every target config file first (`cp <config_file> <config_file>.bak` if it exists).
      2. **Merge** (never overwrite) the new server block into the chosen platform's native schema (`"mcpServers"`, VS Code `"servers"` + `"type"` + `"inputs"`, or Codex TOML `[mcp_servers.<name>]`) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
@@ -397,7 +397,7 @@ Global User Configs (Per Platform):
 
 ---
 
-## 📋 Master Repository Index (All 63 Repos)
+## 📋 Master Repository Index (All 62 Repos)
 
 | # | Repository | Type | Primary Runner / Transport | Auth / Key Requirement | Jump To |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -408,62 +408,61 @@ Global User Configs (Per Platform):
 | 5 | [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server.git) | **MCP** | `npx` or Streamable HTTP | `APIFY_TOKEN` / OAuth | [Config](#apify-mcp-server) |
 | 6 | [upstash/context7](https://github.com/upstash/context7.git) | **MCP** | `npx -y @upstash/context7-mcp` (Stdio) | Optional `CONTEXT7_API_KEY` | [Config](#context7) |
 | 7 | [github/github-mcp-server](https://github.com/github/github-mcp-server.git) | **MCP** | Remote HTTP or Docker | GitHub OAuth / PAT | [Config](#github-mcp-server) |
-| 8 | [oraios/serena](https://github.com/oraios/serena.git) | **MCP** | `uvx` from Git (Stdio) | None (`uv`) | [Config](#serena) |
-| 9 | [microsoft/markitdown](https://github.com/microsoft/markitdown.git) | **MCP** | `uvx markitdown-mcp` or Docker | None (`uv` or Docker) | [Config](#markitdown) |
-| 10 | [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory.git) | **MCP** | `uvx basic-memory mcp` (Stdio) | None (`uv`) | [Config](#basic-memory) |
-| 11 | [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp.git) | **MCP** | `npx @drawio/mcp` or `uvx drawio-mcp` | None | [Config](#drawio-mcp) |
-| 12 | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP.git) | **MCP** | `npx -y @wonderwhy-er/desktop-commander@latest` | None (Node.js) | [Config](#desktopcommandermcp) |
-| 13 | [netdata/netdata](https://github.com/netdata/netdata.git) | **MCP** | Streamable HTTP | Netdata Cloud Token (`scope:mcp`) | [Config](#netdata) |
-| 14 | [superdesigndev/treg](https://github.com/superdesigndev/treg.git) | **Hybrid (MCP + Skills)** | Streamable HTTP + `npx skills add` | Treg account / token | [Config](#treg) |
-| 15 | [every-app/open-seo](https://github.com/every-app/open-seo.git) | **Hybrid (MCP + Skills)** | Plugin / Skills CLI / Self-host | DataForSEO / GSC / GA4 | [Config](#open-seo) |
-| 16 | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy.git) | **Library + MCP Wrapper** | Python (`python-jobspy`) / Community MCP | Python 3.10+ | [Config](#jobspy) |
-| 17 | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp.git) | **MCP** | Unity UPM + HTTP or `uvx` Stdio | Unity Editor + `uv` | [Config](#coplaydev-unity-mcp) |
-| 18 | [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP.git) | **Hybrid (MCP + Skills)** | Unity UPM + `.NET` binary + `npx skills` | Unity Editor (.NET 8 for standalone) | [Config](#ivanmurzak-unity-mcp) |
-| 19 | [laaielichter/Reverseport](https://github.com/laaielichter/Reverseport.git) | **Hybrid (MCP + Skills)** | `npx reverseport setup` (Stdio) | Node.js (optional Ghidra/IDA) | [Config](#reverseport) |
-| 20 | [gamedevpl/www.gamedev.pl](https://github.com/gamedevpl/www.gamedev.pl.git) | **MCP** | Streamable HTTP | Browser OAuth (Creator Beta) | [Config](#gamedevpl) |
-| 21 | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills.git) | **Skills** | `npx skills@latest add` / `git clone` | None | [Install](#appllama-skills) |
-| 22 | [awesome-skills/code-review-skill](https://github.com/awesome-skills/code-review-skill.git) | **Skills** | `npx skills add` / `git clone` | None | [Install](#code-review-skill) |
-| 23 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills.git) | **Skills** | `npx skills add` / `gh skill` / `git clone` | Inspect scripts before use | [Install](#agentic-awesome-skills) |
-| 24 | [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp.git) | **MCP** | `npx -y @google-cloud/gcloud-mcp` (Stdio) | Node 20+ & `gcloud` auth | [Config](#gcloud-mcp) |
-| 25 | [google/mcp](https://github.com/google/mcp.git) | **MCP Ecosystem Hub** | Directory of Google Managed & OSS MCPs | Varies by service (OAuth / IAM) | [Guide](#google-mcp-hub) |
-| 26 | [awslabs/mcp](https://github.com/awslabs/mcp.git) | **MCP Suite (AWS)** | `uvx awslabs.<server>@latest` (Stdio) | None (Docs) / AWS creds (API) | [Config](#awslabs-mcp) |
-| 27 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers.git) | **MCP Suite (7 Servers)** | `npx` (TS) & `uvx` (Python) (Stdio) | None (directory arg for `filesystem`) | [Config](#mcp-reference-servers) |
-| 28 | [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector.git) | **MCP DevTool (Debugger)** | `npx @modelcontextprotocol/inspector` | Node.js | [Usage](#mcp-inspector) |
-| 29 | [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk.git) | **MCP SDK (TS/JS)** | `npm install @modelcontextprotocol/sdk` | Node.js / Bun / Deno | [Install](#mcp-typescript-sdk) |
-| 30 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk.git) | **MCP SDK (Python)** | `uv add "mcp[cli]"` / `pip install` | Python 3.10+ | [Install](#mcp-python-sdk) |
-| 31 | [modelcontextprotocol/csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk.git) | **MCP SDK (C# / .NET)** | `dotnet add package ModelContextProtocol` | .NET SDK | [Install](#mcp-csharp-sdk) |
-| 32 | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol.git) | **MCP Core Spec & Docs** | Protocol Specification & Schema Hub | None | [Reference](#mcp-core-spec) |
-| 33 | [cloudflare/skills](https://github.com/cloudflare/skills.git) | **Plugin (MCP + 24 Skills)** | `https://mcp.cloudflare.com/mcp` + `npx skills` | Cloudflare OAuth | [Catalog](#installed-plugins-catalog) |
-| 34 | [vercel/vercel-plugin](https://github.com/vercel/vercel-plugin.git) | **Plugin (MCP + 40 Skills + 3 Agents)** | `https://mcp.vercel.com` + `npx skills` | Vercel OAuth | [Catalog](#installed-plugins-catalog) |
-| 35 | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide.git) | **Plugin (MCP + 18 Skills)** | `https://mcp.figma.com/mcp` + Plugin | Figma OAuth | [Catalog](#installed-plugins-catalog) |
-| 36 | [canva-sdks/canva-skills](https://github.com/canva-sdks/canva-skills.git) | **Plugin (MCP + 7 Skills)** | `https://mcp.canva.com/mcp` + `npx skills` | Canva OAuth | [Catalog](#installed-plugins-catalog) |
-| 37 | [firebase/agent-skills](https://github.com/firebase/agent-skills.git) | **Plugin (13 Skills + 1 Agent)** | `npx skills add firebase/agent-skills` | Firebase CLI / Token | [Catalog](#installed-plugins-catalog) |
-| 38 | [flutter/agent-plugins](https://github.com/flutter/agent-plugins.git) | **Plugin (MCP + 25 Skills + 1 Agent)** | `dart mcp-server` + `npx skills` | Dart / Flutter SDK | [Catalog](#installed-plugins-catalog) |
-| 39 | [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin.git) | **Plugin (14 MCPs + 41 Skills)** | GCP Data MCP Proxy + Plugin | Google Cloud Auth | [Catalog](#installed-plugins-catalog) |
-| 40 | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills.git) | **Plugin (MCP + 5 Skills)** | `https://gemini-api-docs-mcp.dev` + `npx skills` | Gemini API Key (CLI) | [Catalog](#installed-plugins-catalog) |
-| 41 | [google/skills](https://github.com/google/skills.git) | **Plugin (MCP + 5 Skills)** | `https://developerknowledge.googleapis.com/mcp` + `npx skills` | Google Cloud OAuth | [Catalog](#installed-plugins-catalog) |
-| 42 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model.git) | **Plugin (7 Skills + 10 Agents)** | Antigravity Plugin (`egm`) | None | [Catalog](#installed-plugins-catalog) |
-| 43 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance.git) | **Plugin (2 Skills)** | `npx skills add GoogleChrome/modern-web-guidance` | None | [Catalog](#installed-plugins-catalog) |
-| 44 | [atlassian-labs/twg-plugins](https://github.com/atlassian-labs/twg-plugins.git) | **Plugin (1 Skill)** | Antigravity / TWG CLI | Atlassian Auth | [Catalog](#installed-plugins-catalog) |
-| 45 | [granola-inc/granola-plugin](https://github.com/granola-inc/granola-plugin.git) | **Plugin (MCP)** | `https://mcp.granola.ai/mcp` | Granola OAuth | [Catalog](#installed-plugins-catalog) |
-| 46 | [invideoio/skills](https://github.com/invideoio/skills.git) | **Plugin (MCP + 11 Skills)** | `https://mcp.invideo.io/mcp/antigravity` + `npx skills` | InVideo OAuth | [Catalog](#installed-plugins-catalog) |
-| 47 | [klingai-dev/antigravity-plugin](https://github.com/klingai-dev/antigravity-plugin.git) | **Plugin (MCP + 3 Skills)** | `https://kling.ai/mcp/plugin` + Plugin | Kling AI OAuth | [Catalog](#installed-plugins-catalog) |
-| 48 | [microsoft/azure-skills](https://github.com/microsoft/azure-skills.git) | **Skills (27 Azure Skills)** | `npx skills add microsoft/azure-skills` | Azure CLI (optional) | [Catalog](#user-skills-library) |
-| 49 | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai.git) | **MCP (Security)** | Python backend (`:8888`) + `hexstrike_mcp.py` | Python venv + security tools | [Config](#hexstrike-ai) |
-| 50 | [dnakov/frida-mcp](https://github.com/dnakov/frida-mcp.git) | **MCP (Security / RE)** | `pip install frida-mcp` -> `frida-mcp` | Python + Frida | [Config](#frida-mcp) |
-| 51 | [morluto/rea](https://github.com/morluto/rea.git) | **MCP (Reverse Eng)** | `npx rea-agents setup` / `npx -y rea-agents` | Node.js | [Config](#rea-mcp) |
-| 52 | [president-xd/revula](https://github.com/president-xd/revula.git) | **MCP (Reverse Eng)** | Docker (`revula:latest`) or `python -m revula.server` | Docker or Python | [Config](#revula) |
-| 53 | [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile.git) | **MCP (Reverse Eng)** | `npx -y decompile@latest` or `install.sh`/`.ps1` | Node.js | [Config](#decompile-mcp) |
-| 54 | [IvanMurzak/GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server.git) | **MCP (Game Dev)** | `gamedev-mcp-server` binary (Stdio) | Unity / Unreal / Godot plugin | [Config](#gamedev-mcp-server) |
-| 55 | [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp.git) | **MCP (Godot)** | `npx @coding-solo/godot-mcp` (Stdio) | Node.js 18+ & Godot | [Config](#godot-mcp) |
-| 56 | [Sharks820/godot-mcp-ultimate](https://github.com/Sharks820/godot-mcp-ultimate.git) | **MCP (Godot 4.x)** | Local build -> `node dist/index.js` | Node.js & Godot 4.x | [Config](#godot-mcp-ultimate) |
-| 57 | [CoderGamester/mcp-unity](https://github.com/CoderGamester/mcp-unity.git) | **MCP (Unity)** | Unity UPM git URL + Editor setup | Node.js 18+ & Unity | [Config](#mcp-unity) |
-| 58 | [darkw3bb/GameMaker-MCP-Server](https://github.com/darkw3bb/GameMaker-MCP-Server.git) | **MCP (GameMaker)** | Local build -> `node dist/index.js` | Node.js & GameMaker | [Config](#gamemaker-mcp-server) |
-| 59 | [shahradzomorrodi/mcp-engineering-tools](https://github.com/shahradzomorrodi/mcp-engineering-tools.git) | **MCP (Engineering)** | `npx -y shahradzomorrodi/mcp-engineering-tools` | Node.js | [Config](#mcp-engineering-tools) |
-| 60 | [Dataring-engineering/mcp-server-trino](https://github.com/Dataring-engineering/mcp-server-trino.git) | **MCP (Data / SQL)** | `uv --directory ... run mcp_server_trino` | `uv` & Trino credentials (`TRINO_*`) | [Config](#mcp-server-trino) |
-| 61 | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp.git) | **MCP (CAD)** | FreeCAD `FreeCADMCP` Mod + `uvx freecad-mcp` | FreeCAD & `uv` | [Config](#freecad-mcp) |
-| 62 | [U-C4N/Autocad-MCP](https://github.com/U-C4N/Autocad-MCP.git) | **MCP (CAD)** | `uvx --from "autocad-mcp-pro[com,pdf,office]" autocad-mcp` | `uv` (AutoCAD COM or `ezdxf`) | [Config](#autocad-mcp) |
-| 63 | [bralca/context-engineering-mcp](https://github.com/bralca/context-engineering-mcp.git) | **MCP (Context Eng)** | Streamable HTTP `https://contextengineering.ai/mcp` | Bearer access key | [Config](#context-engineering-mcp) |
+| 8 | [microsoft/markitdown](https://github.com/microsoft/markitdown.git) | **MCP** | `uvx markitdown-mcp` or Docker | None (`uv` or Docker) | [Config](#markitdown) |
+| 9 | [basicmachines-co/basic-memory](https://github.com/basicmachines-co/basic-memory.git) | **MCP** | `uvx basic-memory mcp` (Stdio) | None (`uv`) | [Config](#basic-memory) |
+| 10 | [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp.git) | **MCP** | `npx @drawio/mcp` or `uvx drawio-mcp` | None | [Config](#drawio-mcp) |
+| 11 | [wonderwhy-er/DesktopCommanderMCP](https://github.com/wonderwhy-er/DesktopCommanderMCP.git) | **MCP** | `npx -y @wonderwhy-er/desktop-commander@latest` | None (Node.js) | [Config](#desktopcommandermcp) |
+| 12 | [netdata/netdata](https://github.com/netdata/netdata.git) | **MCP** | Streamable HTTP | Netdata Cloud Token (`scope:mcp`) | [Config](#netdata) |
+| 13 | [superdesigndev/treg](https://github.com/superdesigndev/treg.git) | **Hybrid (MCP + Skills)** | Streamable HTTP + `npx skills add` | Treg account / token | [Config](#treg) |
+| 14 | [every-app/open-seo](https://github.com/every-app/open-seo.git) | **Hybrid (MCP + Skills)** | Plugin / Skills CLI / Self-host | DataForSEO / GSC / GA4 | [Config](#open-seo) |
+| 15 | [speedyapply/JobSpy](https://github.com/speedyapply/JobSpy.git) | **Library + MCP Wrapper** | Python (`python-jobspy`) / Community MCP | Python 3.10+ | [Config](#jobspy) |
+| 16 | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp.git) | **MCP** | Unity UPM + HTTP or `uvx` Stdio | Unity Editor + `uv` | [Config](#coplaydev-unity-mcp) |
+| 17 | [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP.git) | **Hybrid (MCP + Skills)** | Unity UPM + `.NET` binary + `npx skills` | Unity Editor (.NET 8 for standalone) | [Config](#ivanmurzak-unity-mcp) |
+| 18 | [laaielichter/Reverseport](https://github.com/laaielichter/Reverseport.git) | **Hybrid (MCP + Skills)** | `npx reverseport setup` (Stdio) | Node.js (optional Ghidra/IDA) | [Config](#reverseport) |
+| 19 | [gamedevpl/www.gamedev.pl](https://github.com/gamedevpl/www.gamedev.pl.git) | **MCP** | Streamable HTTP | Browser OAuth (Creator Beta) | [Config](#gamedevpl) |
+| 20 | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills.git) | **Skills** | `npx skills@latest add` / `git clone` | None | [Install](#appllama-skills) |
+| 21 | [awesome-skills/code-review-skill](https://github.com/awesome-skills/code-review-skill.git) | **Skills** | `npx skills add` / `git clone` | None | [Install](#code-review-skill) |
+| 22 | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills.git) | **Skills** | `npx skills add` / `gh skill` / `git clone` | Inspect scripts before use | [Install](#agentic-awesome-skills) |
+| 23 | [googleapis/gcloud-mcp](https://github.com/googleapis/gcloud-mcp.git) | **MCP** | `npx -y @google-cloud/gcloud-mcp` (Stdio) | Node 20+ & `gcloud` auth | [Config](#gcloud-mcp) |
+| 24 | [google/mcp](https://github.com/google/mcp.git) | **MCP Ecosystem Hub** | Directory of Google Managed & OSS MCPs | Varies by service (OAuth / IAM) | [Guide](#google-mcp-hub) |
+| 25 | [awslabs/mcp](https://github.com/awslabs/mcp.git) | **MCP Suite (AWS)** | `uvx awslabs.<server>@latest` (Stdio) | None (Docs) / AWS creds (API) | [Config](#awslabs-mcp) |
+| 26 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers.git) | **MCP Suite (7 Servers)** | `npx` (TS) & `uvx` (Python) (Stdio) | None (directory arg for `filesystem`) | [Config](#mcp-reference-servers) |
+| 27 | [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector.git) | **MCP DevTool (Debugger)** | `npx @modelcontextprotocol/inspector` | Node.js | [Usage](#mcp-inspector) |
+| 28 | [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk.git) | **MCP SDK (TS/JS)** | `npm install @modelcontextprotocol/sdk` | Node.js / Bun / Deno | [Install](#mcp-typescript-sdk) |
+| 29 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk.git) | **MCP SDK (Python)** | `uv add "mcp[cli]"` / `pip install` | Python 3.10+ | [Install](#mcp-python-sdk) |
+| 30 | [modelcontextprotocol/csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk.git) | **MCP SDK (C# / .NET)** | `dotnet add package ModelContextProtocol` | .NET SDK | [Install](#mcp-csharp-sdk) |
+| 31 | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol.git) | **MCP Core Spec & Docs** | Protocol Specification & Schema Hub | None | [Reference](#mcp-core-spec) |
+| 32 | [cloudflare/skills](https://github.com/cloudflare/skills.git) | **Plugin (MCP + 24 Skills)** | `https://mcp.cloudflare.com/mcp` + `npx skills` | Cloudflare OAuth | [Catalog](#installed-plugins-catalog) |
+| 33 | [vercel/vercel-plugin](https://github.com/vercel/vercel-plugin.git) | **Plugin (MCP + 40 Skills + 3 Agents)** | `https://mcp.vercel.com` + `npx skills` | Vercel OAuth | [Catalog](#installed-plugins-catalog) |
+| 34 | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide.git) | **Plugin (MCP + 18 Skills)** | `https://mcp.figma.com/mcp` + Plugin | Figma OAuth | [Catalog](#installed-plugins-catalog) |
+| 35 | [canva-sdks/canva-skills](https://github.com/canva-sdks/canva-skills.git) | **Plugin (MCP + 7 Skills)** | `https://mcp.canva.com/mcp` + `npx skills` | Canva OAuth | [Catalog](#installed-plugins-catalog) |
+| 36 | [firebase/agent-skills](https://github.com/firebase/agent-skills.git) | **Plugin (13 Skills + 1 Agent)** | `npx skills add firebase/agent-skills` | Firebase CLI / Token | [Catalog](#installed-plugins-catalog) |
+| 37 | [flutter/agent-plugins](https://github.com/flutter/agent-plugins.git) | **Plugin (MCP + 25 Skills + 1 Agent)** | `dart mcp-server` + `npx skills` | Dart / Flutter SDK | [Catalog](#installed-plugins-catalog) |
+| 38 | [GoogleCloudPlatform/data-agent-kit-plugin](https://github.com/GoogleCloudPlatform/data-agent-kit-plugin.git) | **Plugin (14 MCPs + 41 Skills)** | GCP Data MCP Proxy + Plugin | Google Cloud Auth | [Catalog](#installed-plugins-catalog) |
+| 39 | [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills.git) | **Plugin (MCP + 5 Skills)** | `https://gemini-api-docs-mcp.dev` + `npx skills` | Gemini API Key (CLI) | [Catalog](#installed-plugins-catalog) |
+| 40 | [google/skills](https://github.com/google/skills.git) | **Plugin (MCP + 5 Skills)** | `https://developerknowledge.googleapis.com/mcp` + `npx skills` | Google Cloud OAuth | [Catalog](#installed-plugins-catalog) |
+| 41 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model.git) | **Plugin (7 Skills + 10 Agents)** | Antigravity Plugin (`egm`) | None | [Catalog](#installed-plugins-catalog) |
+| 42 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance.git) | **Plugin (2 Skills)** | `npx skills add GoogleChrome/modern-web-guidance` | None | [Catalog](#installed-plugins-catalog) |
+| 43 | [atlassian-labs/twg-plugins](https://github.com/atlassian-labs/twg-plugins.git) | **Plugin (1 Skill)** | Antigravity / TWG CLI | Atlassian Auth | [Catalog](#installed-plugins-catalog) |
+| 44 | [granola-inc/granola-plugin](https://github.com/granola-inc/granola-plugin.git) | **Plugin (MCP)** | `https://mcp.granola.ai/mcp` | Granola OAuth | [Catalog](#installed-plugins-catalog) |
+| 45 | [invideoio/skills](https://github.com/invideoio/skills.git) | **Plugin (MCP + 11 Skills)** | `https://mcp.invideo.io/mcp/antigravity` + `npx skills` | InVideo OAuth | [Catalog](#installed-plugins-catalog) |
+| 46 | [klingai-dev/antigravity-plugin](https://github.com/klingai-dev/antigravity-plugin.git) | **Plugin (MCP + 3 Skills)** | `https://kling.ai/mcp/plugin` + Plugin | Kling AI OAuth | [Catalog](#installed-plugins-catalog) |
+| 47 | [microsoft/azure-skills](https://github.com/microsoft/azure-skills.git) | **Skills (27 Azure Skills)** | `npx skills add microsoft/azure-skills` | Azure CLI (optional) | [Catalog](#user-skills-library) |
+| 48 | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai.git) | **MCP (Security)** | Python backend (`:8888`) + `hexstrike_mcp.py` | Python venv + security tools | [Config](#hexstrike-ai) |
+| 49 | [dnakov/frida-mcp](https://github.com/dnakov/frida-mcp.git) | **MCP (Security / RE)** | `pip install frida-mcp` -> `frida-mcp` | Python + Frida | [Config](#frida-mcp) |
+| 50 | [morluto/rea](https://github.com/morluto/rea.git) | **MCP (Reverse Eng)** | `npx rea-agents setup` / `npx -y rea-agents` | Node.js | [Config](#rea-mcp) |
+| 51 | [president-xd/revula](https://github.com/president-xd/revula.git) | **MCP (Reverse Eng)** | Docker (`revula:latest`) or `python -m revula.server` | Docker or Python | [Config](#revula) |
+| 52 | [1llu50ry/Decompile](https://github.com/1llu50ry/Decompile.git) | **MCP (Reverse Eng)** | `npx -y decompile@latest` or `install.sh`/`.ps1` | Node.js | [Config](#decompile-mcp) |
+| 53 | [IvanMurzak/GameDev-MCP-Server](https://github.com/IvanMurzak/GameDev-MCP-Server.git) | **MCP (Game Dev)** | `gamedev-mcp-server` binary (Stdio) | Unity / Unreal / Godot plugin | [Config](#gamedev-mcp-server) |
+| 54 | [Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp.git) | **MCP (Godot)** | `npx @coding-solo/godot-mcp` (Stdio) | Node.js 18+ & Godot | [Config](#godot-mcp) |
+| 55 | [Sharks820/godot-mcp-ultimate](https://github.com/Sharks820/godot-mcp-ultimate.git) | **MCP (Godot 4.x)** | Local build -> `node dist/index.js` | Node.js & Godot 4.x | [Config](#godot-mcp-ultimate) |
+| 56 | [CoderGamester/mcp-unity](https://github.com/CoderGamester/mcp-unity.git) | **MCP (Unity)** | Unity UPM git URL + Editor setup | Node.js 18+ & Unity | [Config](#mcp-unity) |
+| 57 | [darkw3bb/GameMaker-MCP-Server](https://github.com/darkw3bb/GameMaker-MCP-Server.git) | **MCP (GameMaker)** | Local build -> `node dist/index.js` | Node.js & GameMaker | [Config](#gamemaker-mcp-server) |
+| 58 | [shahradzomorrodi/mcp-engineering-tools](https://github.com/shahradzomorrodi/mcp-engineering-tools.git) | **MCP (Engineering)** | `npx -y shahradzomorrodi/mcp-engineering-tools` | Node.js | [Config](#mcp-engineering-tools) |
+| 59 | [Dataring-engineering/mcp-server-trino](https://github.com/Dataring-engineering/mcp-server-trino.git) | **MCP (Data / SQL)** | `uv --directory ... run mcp_server_trino` | `uv` & Trino credentials (`TRINO_*`) | [Config](#mcp-server-trino) |
+| 60 | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp.git) | **MCP (CAD)** | FreeCAD `FreeCADMCP` Mod + `uvx freecad-mcp` | FreeCAD & `uv` | [Config](#freecad-mcp) |
+| 61 | [U-C4N/Autocad-MCP](https://github.com/U-C4N/Autocad-MCP.git) | **MCP (CAD)** | `uvx --from "autocad-mcp-pro[com,pdf,office]" autocad-mcp` | `uv` (AutoCAD COM or `ezdxf`) | [Config](#autocad-mcp) |
+| 62 | [bralca/context-engineering-mcp](https://github.com/bralca/context-engineering-mcp.git) | **MCP (Context Eng)** | Streamable HTTP `https://contextengineering.ai/mcp` | Bearer access key | [Config](#context-engineering-mcp) |
 
 ---
 
@@ -741,40 +740,6 @@ apify mcp install cursor
     }
   }
 }
-```
-
-</details>
-
----
-
-<a id="serena"></a>
-#### 2.3 `oraios/serena` — Semantic Coding & Symbol-Level Editing
-- **Repo:** https://github.com/oraios/serena.git
-- **Type:** MCP Server (Stdio via `uvx`)
-- **Capabilities:** IDE-grade LSP symbol lookup, cross-file reference tracing, and precise semantic refactoring across large codebases.
-
-<details>
-<summary><strong>Plug-in Config (JSON &amp; CLI)</strong></summary>
-
-```json
-{
-  "mcpServers": {
-    "serena": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/oraios/serena",
-        "serena",
-        "start-mcp-server"
-      ]
-    }
-  }
-}
-```
-
-**Claude Code CLI:**
-```bash
-claude mcp add --transport stdio serena -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server
 ```
 
 </details>
@@ -2105,7 +2070,7 @@ When the user selects a platform without a standalone plugin manifest, **the AI 
 ### Ready-to-Use Stack Presets (Copy & Merge)
 
 <details>
-<summary><strong>Preset A — Full-Stack Coding & Docs Stack</strong> (Context7 + Serena + MarkItDown + DesktopCommander)</summary>
+<summary><strong>Preset A — Full-Stack Coding & Docs Stack</strong> (Context7 + MarkItDown + DesktopCommander)</summary>
 
 ```json
 {
@@ -2113,10 +2078,6 @@ When the user selects a platform without a standalone plugin manifest, **the AI 
     "context7": {
       "command": "npx",
       "args": ["-y", "@upstash/context7-mcp"]
-    },
-    "serena": {
-      "command": "uvx",
-      "args": ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server"]
     },
     "markitdown": {
       "command": "uvx",
@@ -2390,7 +2351,7 @@ Install open-source skill packs like `microsoft/azure-skills` (27 skills) via `n
 | Runner Used in Configs | Install Command / Source | Used By |
 | :--- | :--- | :--- |
 | **`npx` (Node.js 20+ recommended)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Google Cloud MCP (`Node 20+`), MCP Inspector, TS Reference Servers, Godot MCP, GameMaker MCP, MCP Unity, REA, Decompile, Engineering Tools, Skills CLI |
-| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | Serena, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`), Trino MCP, FreeCAD MCP, AutoCAD MCP |
+| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`), Trino MCP, FreeCAD MCP, AutoCAD MCP |
 | **Python 3 / `pip` venv** | https://www.python.org/ | HexStrike AI, Frida MCP, Revula (non-Docker), JobSpy |
 | **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), MarkItDown (sandboxed), Revula (isolated) |
 | **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP / GameDev-MCP-Server (standalone), Official C# MCP SDK (`csharp-sdk`) |

@@ -54,7 +54,7 @@ build/
 .cache/
 
 # ==============================================================================
-# Python / uv (uvx, python-sdk, serena, markitdown, JobSpy, awslabs/mcp)
+# Python / uv (uvx, python-sdk, markitdown, JobSpy, awslabs/mcp)
 # ==============================================================================
 __pycache__/
 *.py[cod]
