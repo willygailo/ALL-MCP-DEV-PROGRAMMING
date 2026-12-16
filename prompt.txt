@@ -38,6 +38,11 @@ Execute these steps in order:
 2. Once I choose my platform(s), check required runtimes (`node`, `npx`, `uv`, `uvx`). If a required runtime is missing, ask me once to confirm installing it.
 3. Back up my chosen platform's existing MCP config file, then safely MERGE (never overwrite) all free / no-API-key MCP servers from README.md translated into my chosen platform's EXACT native format and path (e.g., `"mcpServers"` for Antigravity/Cursor/Claude/Windsurf/Gemini CLI; `"servers"` + `"type"` for VS Code `Code/User/mcp.json`, VS Code Insiders `Code - Insiders/User/mcp.json`, or `.vscode/mcp.json`; TOML `[mcp_servers.<name>]` for Codex CLI; `"mcp"` for OpenCode):
    - upstash/context7
+   - DeusData/codebase-memory-mcp
+   - ast-grep/ast-grep-mcp
+   - yamadashy/repomix
+   - shadcn-ui/ui
+   - semgrep/mcp
    - microsoft/playwright-mcp
    - ChromeDevTools/chrome-devtools-mcp
    - microsoft/markitdown
@@ -45,8 +50,8 @@ Execute these steps in order:
    - jgraph/drawio-mcp
    - wonderwhy-er/DesktopCommanderMCP
    - modelcontextprotocol/servers (fetch, memory, sequential-thinking, time)
-4. Generate and install `awesome-skills/code-review-skill` into my chosen platform's native skills directory (e.g., `.agents/skills/` or `~/.gemini/config/skills/` for Antigravity; `.github/skills/` or `~/.copilot/skills/` for VS Code / VS Code Insiders; `.cursor/skills/` for Cursor; `.claude/skills/` for Claude Code; `.windsurf/skills/` for Windsurf; `.codex/skills/` for Codex; `.roo/skills/` for Cline/Roo; `~/.config/opencode/skills/` for OpenCode; or via `npx skills add` with the matching `--agent` flag) after inspecting SKILL.md.
-5. Validate every modified JSON/TOML config and SKILL.md frontmatter, report the exact paths created per platform, and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`), API-key servers (GitHub, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, `Appllama/appllama-skills` / `sickn33/agentic-awesome-skills`, or full Plugin bundles via PROMPT 6.
+4. Generate and install `awesome-skills/code-review-skill` (plus optional `obra/superpowers` or `anthropics/skills`) into my chosen platform's native skills directory (e.g., `.agents/skills/` or `~/.gemini/config/skills/` for Antigravity; `.github/skills/` or `~/.copilot/skills/` for VS Code / VS Code Insiders; `.cursor/skills/` for Cursor; `.claude/skills/` for Claude Code; `.windsurf/skills/` for Windsurf; `.codex/skills/` for Codex; `.roo/skills/` for Cline/Roo; `~/.config/opencode/skills/` for OpenCode; or via `npx skills add` with the matching `--agent` flag) after inspecting SKILL.md.
+5. Validate every modified JSON/TOML config and SKILL.md frontmatter, report the exact paths created per platform, and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud/DevOps MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`, `docker/mcp-gateway`, `containers/kubernetes-mcp-server`, `hashicorp/terraform-mcp-server`, `czlonkowski/n8n-mcp`), SaaS/DB/API-key servers (Supabase, Postgres Pro, Stripe, Notion, Sentry, GitHub, Exa, Tavily, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, top Agent Skills packs (`anthropics/skills`, `openai/skills`, `vercel-labs/skills`, `github/awesome-copilot`, `obra/superpowers`, `mattpocock/skills`, `garrytan/gstack`, `nextlevelbuilder/ui-ux-pro-max-skill`, `trailofbits/skills`, `Appllama/appllama-skills`, `sickn33/agentic-awesome-skills`), or full Plugin bundles via PROMPT 6.
 
 
 --------------------------------------------------------------------------------
@@ -73,14 +78,15 @@ PROMPT 2 — AUTO-INSTALL BY STACK PRESET (FASTEST SETUP)
 Read README.md in this repository and auto-install the preset stack below using the "AI Agent Bootstrap & Auto-Install Protocol".
 
 Choose one preset (keep only the one you want):
-- Preset A: Full-Stack Coding & Docs Stack (context7 + markitdown + DesktopCommanderMCP)
-- Preset B: Web Research & Browser QA Stack (playwright-mcp + chrome-devtools-mcp + firecrawl-mcp-server + basic-memory)
+- Preset A: Full-Stack Coding & Docs Stack (context7 + codebase-memory-mcp + ast-grep-mcp + repomix + markitdown + DesktopCommanderMCP)
+- Preset B: Web Research & Browser QA Stack (playwright-mcp + chrome-devtools-mcp + firecrawl-mcp-server + exa-mcp-server + tavily-mcp + basic-memory)
 - Preset C: Game Dev Stack (CoplayDev/unity-mcp or IvanMurzak/Unity-MCP or CoderGamester/mcp-unity + GameDev-MCP-Server + godot-mcp + godot-mcp-ultimate + GameMaker-MCP-Server + Reverseport + gamedev.pl)
 - Preset D: Growth, Ops & Data Stack (open-seo + treg + netdata + JobSpy)
 - Preset E: Cloud & Official MCP Reference Stack (googleapis/gcloud-mcp + awslabs/mcp + modelcontextprotocol/servers)
 - Preset F: MCP Builder & Debugger Toolkit (typescript-sdk / python-sdk / csharp-sdk + modelcontextprotocol/inspector)
-- Preset G: Security & Reverse Engineering Stack (hexstrike-ai + frida-mcp + rea + revula + Decompile — run in isolated VM/container only)
+- Preset G: Security & Reverse Engineering Stack (semgrep/mcp + hexstrike-ai + frida-mcp + rea + revula + Decompile — run in isolated VM/container only)
 - Preset H: CAD, Engineering & Data Stack (freecad-mcp + Autocad-MCP + mcp-engineering-tools + mcp-server-trino + context-engineering-mcp)
+- Preset I: Full-Stack SaaS, DB & DevOps Stack (supabase/mcp + crystaldba/postgres-mcp + stripe/ai + makenotion/notion-mcp-server + getsentry/toolkit + shadcn-ui/ui + docker/mcp-gateway + containers/kubernetes-mcp-server + hashicorp/terraform-mcp-server + czlonkowski/n8n-mcp + semgrep/mcp)
 
 Requirements:
 1. FIRST STOP and ask me which AI platform(s) I am using (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI, Codex CLI, Cline / Roo Code, OpenCode, or Other) and Scope (Global / Workspace / Both) — showing detected clients as hints only. Wait for my choice before making any changes.
@@ -94,7 +100,7 @@ PROMPT 3 — AUTO-INSTALL AGENT SKILLS ONLY (WITH SECURITY AUDIT)
 --------------------------------------------------------------------------------
 Read Part 2 of README.md in this repository and install the following Skills natively for my chosen AI platform:
 
-Selected Skills Repo(s): [Appllama/appllama-skills / awesome-skills/code-review-skill / sickn33/agentic-awesome-skills]
+Selected Skills Repo(s): [anthropics/skills / openai/skills / vercel-labs/skills / github/awesome-copilot / obra/superpowers / mattpocock/skills / garrytan/gstack / nextlevelbuilder/ui-ux-pro-max-skill / trailofbits/skills / Appllama/appllama-skills / awesome-skills/code-review-skill / sickn33/agentic-awesome-skills / VoltAgent/awesome-agent-skills]
 Specific Skill Name(s) (if selective, especially for agentic-awesome-skills): [e.g., all / code-review / specific-skill-name]
 Target Platform(s) (leave blank to let AI ask me first): [Antigravity / VS Code / VS Code Insiders / Cursor / Claude Code / Windsurf / Gemini CLI / Codex CLI / Cline-Roo Code / OpenCode / Other]
 Target Scope (leave blank to let AI ask me first): [Workspace / Global / Both]
@@ -165,9 +171,9 @@ Execute these steps in order:
    - Also ask my install Scope: Global, Workspace / Project-only, or Both. Wait for my selection before running auto-setup!
 2. Inventory what is already installed in my chosen platform's directories so existing working entries are preserved and never duplicated.
 3. Check runtimes (`node`, `npx`, `uv`, `uvx`, `docker`, `gh`, `dotnet`) and ask once before installing any missing runtime.
-4. Back up my chosen platform's active MCP config file(s), then generate and safely MERGE all free / no-key MCP servers (`context7`, `playwright-mcp`, `chrome-devtools-mcp`, `markitdown`, `basic-memory`, `drawio-mcp`, `DesktopCommanderMCP`, `fetch`, `memory`, `sequential-thinking`, `time`, `awslabs.aws-documentation-mcp-server`) using my chosen platform's EXACT native config file path and schema (`"mcpServers"`, VS Code / VS Code Insiders `"servers"` + `"type"`, Codex TOML `[mcp_servers.*]`, OpenCode `"mcp"`, etc.).
-5. Generate and install the open-source GitHub Plugin & Skill packs from the 62-Repo Index (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `google-gemini/gemini-skills`, `google/skills`, `GoogleChrome/modern-web-guidance`, `microsoft/azure-skills`, `awesome-skills/code-review-skill`, `Appllama/appllama-skills`) in my chosen platform's EXACT native plugin & skills layout (Antigravity `plugins/` + `skills/`; VS Code & VS Code Insiders `.github/skills/` or `~/.copilot/skills/` + `.github/plugin/` + `.vscode/mcp.json`; Claude Code `.claude-plugin/` + `.claude/skills/`; Cursor `.cursor-plugin/` + `.cursor/skills/`; or adapted native bundles for Windsurf/Gemini CLI/Codex/Cline-Roo/OpenCode).
-6. For OAuth-gated, API-key, or specialized desktop/security tools (`canva`, `figma`, `anydo`, `granola`, `invideo`, `kling-ai`, `cloudflare`, `vercel`, `github`, `firecrawl`, `apify`, `skyvern`, `netdata`, `gcloud-mcp`, `gamedev.pl`, `context-engineering-mcp`, `mcp-server-trino`, or Presets C/G/H):
+4. Back up my chosen platform's active MCP config file(s), then generate and safely MERGE all free / no-key MCP servers (`context7`, `codebase-memory-mcp`, `ast-grep-mcp`, `repomix`, `shadcn`, `semgrep`, `playwright-mcp`, `chrome-devtools-mcp`, `markitdown`, `basic-memory`, `drawio-mcp`, `DesktopCommanderMCP`, `fetch`, `memory`, `sequential-thinking`, `time`, `awslabs.aws-documentation-mcp-server`) using my chosen platform's EXACT native config file path and schema (`"mcpServers"`, VS Code / VS Code Insiders `"servers"` + `"type"`, Codex TOML `[mcp_servers.*]`, OpenCode `"mcp"`, etc.).
+5. Generate and install the open-source GitHub Plugin & Skill packs from the 91-Repo Index (`anthropics/skills`, `openai/skills`, `vercel-labs/skills`, `github/awesome-copilot`, `obra/superpowers`, `mattpocock/skills`, `nextlevelbuilder/ui-ux-pro-max-skill`, `trailofbits/skills`, `cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `google-gemini/gemini-skills`, `google/skills`, `GoogleChrome/modern-web-guidance`, `microsoft/azure-skills`, `awesome-skills/code-review-skill`, `Appllama/appllama-skills`) in my chosen platform's EXACT native plugin & skills layout (Antigravity `plugins/` + `skills/`; VS Code & VS Code Insiders `.github/skills/` or `~/.copilot/skills/` + `.github/plugin/` + `.vscode/mcp.json`; Claude Code `.claude-plugin/` + `.claude/skills/`; Cursor `.cursor-plugin/` + `.cursor/skills/`; or adapted native bundles for Windsurf/Gemini CLI/Codex/Cline-Roo/OpenCode).
+6. For OAuth-gated, API-key, or specialized desktop/security/DevOps tools (`supabase`, `postgres-mcp`, `stripe`, `notion`, `sentry`, `docker-mcp-gateway`, `kubernetes`, `terraform`, `n8n-mcp`, `exa`, `tavily`, `canva`, `figma`, `anydo`, `granola`, `invideo`, `kling-ai`, `cloudflare`, `vercel`, `github`, `firecrawl`, `apify`, `skyvern`, `netdata`, `gcloud-mcp`, `gamedev.pl`, `context-engineering-mcp`, `mcp-server-trino`, or Presets C/G/H/I):
    - On Antigravity: surface clickable Marketplace `<plugin-card>` install/sign-in prompts or ask before configuring.
    - On VS Code / VS Code Insiders: generate `"inputs"` (`"password": true`) placeholders or remote HTTP server blocks and ask before activating.
    - On all other platforms: ask before configuring and never hardcode plaintext secrets in tracked files.
@@ -190,7 +196,7 @@ Requirements:
 
 
 ================================================================================
-QUICK INDEX OF ALL 62 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
+QUICK INDEX OF ALL 91 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 ================================================================================
 1.  microsoft/playwright-mcp                  (MCP - Browser Automation)
 2.  ChromeDevTools/chrome-devtools-mcp        (MCP - Chrome DevTools Inspector)
@@ -254,4 +260,33 @@ QUICK INDEX OF ALL 62 REPOSITORIES (FOR EASY COPY-PASTE INTO PROMPT 1)
 60. neka-nat/freecad-mcp                      (MCP - FreeCAD 3D Modeling MCP)
 61. U-C4N/Autocad-MCP                         (MCP - AutoCAD DWG/DXF 240+ Tools)
 62. bralca/context-engineering-mcp            (MCP - Codebase Context & PRP Gen)
+63. DeusData/codebase-memory-mcp              (MCP - Pure-C Local Code Knowledge Graph)
+64. ast-grep/ast-grep-mcp                     (MCP - AST Structural Code Search & Refactor)
+65. yamadashy/repomix                         (MCP - AI Codebase Packing & Search)
+66. supabase/mcp                              (MCP - Official Supabase DB, Auth & Edge Fn)
+67. crystaldba/postgres-mcp                   (MCP - Postgres Pro DBA & EXPLAIN Tuning)
+68. stripe/ai                                 (Hybrid: MCP + Skills - Official Stripe AI)
+69. makenotion/notion-mcp-server              (MCP - Official Notion Docs & Workspace)
+70. getsentry/toolkit                         (MCP / Plugin - Official Sentry Traces)
+71. shadcn-ui/ui                              (MCP - Official shadcn/ui Component Registry)
+72. docker/mcp-gateway                        (MCP Gateway - Containerized MCP Runner)
+73. containers/kubernetes-mcp-server          (MCP - Native Go Kubernetes & OpenShift)
+74. hashicorp/terraform-mcp-server            (MCP - Official HashiCorp Terraform & HCP)
+75. czlonkowski/n8n-mcp                       (MCP - n8n Workflow Builder & Validator)
+76. semgrep/mcp                               (MCP - Static Security & SAST Scanning)
+77. exa-labs/exa-mcp-server                   (MCP - Exa Neural Web & Code Search)
+78. tavily-ai/tavily-mcp                      (MCP - Tavily Real-Time Search & Crawl)
+79. agentskills/agentskills                   (Skills Spec - Open SKILL.md Standard Hub)
+80. anthropics/skills                         (Skills - Official Anthropic Reference Pack)
+81. openai/skills                             (Skills - Official OpenAI Codex Catalog)
+82. vercel-labs/skills                        (Skills CLI & Vercel Web/React Guidelines)
+83. github/awesome-copilot                    (Skills / Agents / Hooks - Official GitHub)
+84. obra/superpowers                          (Skills Framework - TDD, Debug & Planning)
+85. mattpocock/skills                         (Skills - Practical Engineering Chains)
+86. garrytan/gstack                           (Skills - AI Engineering Team Roles & Ops)
+87. nextlevelbuilder/ui-ux-pro-max-skill      (Skills - Multi-Stack UI/UX Design Intel)
+88. trailofbits/skills                        (Skills - Security Audit, Fuzz & Patch Proof)
+89. modelcontextprotocol/registry             (MCP Registry - Official Server Discovery)
+90. punkpeye/awesome-mcp-servers              (Directory - 1,200+ Community MCP Servers)
+91. VoltAgent/awesome-agent-skills            (Directory - 1,000+ Production Team Skills)
 ================================================================================

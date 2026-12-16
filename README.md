@@ -8,7 +8,7 @@
 
 [![MCP Standard](https://img.shields.io/badge/Protocol-MCP%20Ready-0EA5E9?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Agent Skills](https://img.shields.io/badge/Agent-Skills%20%26%20Plugins-10B981?style=for-the-badge)](#-part-2-how-to-plug-in-agent-skills)
-[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-62-8B5CF6?style=for-the-badge)](#-master-repository-index-all-62-repos)
+[![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-91-8B5CF6?style=for-the-badge)](#-master-repository-index-all-91-repos)
 [![Plugins & Skills](https://img.shields.io/badge/Local%20Ecosystem-38%20Plugins%20%7C%20796%20Skills-EC4899?style=for-the-badge)](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 [![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
 
@@ -16,7 +16,7 @@
 
 [🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
 [🧭 Architecture](#-architecture--decision-flow) •
-[📋 62-Repo Index](#-master-repository-index-all-62-repos) •
+[📋 91-Repo Index](#-master-repository-index-all-91-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
 [🧠 Skills Setup](#-part-2-how-to-plug-in-agent-skills) •
 [📦 Plugin Bundles](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) •
@@ -41,8 +41,8 @@
     </td>
     <td width="33%" valign="top">
       <h4>💻 Code, Docs &amp; GitHub</h4>
-      <p>Versioned library docs lookup and GitHub PR, Issue, and workflow control.</p>
-      <a href="#2-code-intelligence-docs--github">2 MCP Servers →</a>
+      <p>Versioned docs (Context7), GitHub control, local code graphs, AST refactoring, and Repomix.</p>
+      <a href="#2-code-intelligence-docs--github">5 MCP Servers →</a>
     </td>
     <td width="33%" valign="top">
       <h4>📚 Knowledge &amp; Diagrams</h4>
@@ -85,6 +85,23 @@
     </td>
   </tr>
   <tr>
+    <td width="33%" valign="top">
+      <h4>🗄️ Databases, SaaS &amp; UI</h4>
+      <p>Supabase, Postgres Pro, Stripe, Notion, Sentry traces, and shadcn/ui component registries.</p>
+      <a href="#10-databases-saas-ui--observability">6 Official MCPs →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🐳 DevOps, Automation &amp; Search</h4>
+      <p>Docker MCP Gateway, Kubernetes, Terraform, n8n workflows, Semgrep security, Exa, and Tavily.</p>
+      <a href="#11-devops-containers-automation-security--ai-search">7 Infra &amp; Search MCPs →</a>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🧭 Registries &amp; Discovery Hubs</h4>
+      <p>Official MCP Registry, Awesome MCP Servers (1,200+), and VoltAgent Awesome Skills (1,000+).</p>
+      <a href="#12-official-registries--curated-discovery-hubs">3 Official &amp; Awesome Hubs →</a>
+    </td>
+  </tr>
+  <tr>
     <td width="100%" colspan="3" valign="top">
       <h4>🛠️ MCP SDKs, Inspector &amp; Core Spec</h4>
       <p>Build custom MCP servers (TypeScript, Python, C#), debug with MCP Inspector, and check protocol specs.</p>
@@ -101,7 +118,7 @@
   - [Step 0: Mandatory Platform Selection Gate (Ask First)](#step-0-mandatory-platform-selection-gate-ask-first)
   - [Platform-Native Adapter Rules](#platform-native-adapter-rules)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
-- [Master Repository Index (All 62 Repos)](#-master-repository-index-all-62-repos)
+- [Master Repository Index (All 91 Repos)](#-master-repository-index-all-91-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
   - [Platform Compatibility Matrix & Config Locations](#client-configuration-file-locations)
   - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
@@ -113,6 +130,9 @@
   - [Cloud (Google & AWS) & Official MCP Reference Servers](#7-cloud-google--aws--official-mcp-reference-servers)
   - [Cybersecurity, Pentesting & Reverse Engineering](#8-cybersecurity-pentesting--reverse-engineering)
   - [CAD, Engineering, Data & Context Engineering](#9-cad-engineering-data--context-engineering)
+  - [Databases, SaaS, UI & Observability](#10-databases-saas-ui--observability)
+  - [DevOps, Containers, Automation, Security & AI Search](#11-devops-containers-automation-security--ai-search)
+  - [Official Registries & Curated Discovery Hubs](#12-official-registries--curated-discovery-hubs)
 - [Part 2: How to Plug In Agent Skills](#-part-2-how-to-plug-in-agent-skills)
   - [Installation Methods (CLI vs. Directory Discovery)](#installation-methods-cli-vs-directory-discovery)
   - [Standard `SKILL.md` Anatomy](#standard-skillmd-anatomy)
@@ -188,7 +208,7 @@ Once the user selects their platform(s), **generate and translate every MCP serv
    - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
    - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
-2. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-62-repos)):
+2. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-91-repos)):
    - **`MCP` / `MCP Suite`**:
      1. Back up every target config file first (`cp <config_file> <config_file>.bak` if it exists).
      2. **Merge** (never overwrite) the new server block into the chosen platform's native schema (`"mcpServers"`, VS Code `"servers"` + `"type"` + `"inputs"`, or Codex TOML `[mcp_servers.<name>]`) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
@@ -397,7 +417,7 @@ Global User Configs (Per Platform):
 
 ---
 
-## 📋 Master Repository Index (All 62 Repos)
+## 📋 Master Repository Index (All 91 Repos)
 
 | # | Repository | Type | Primary Runner / Transport | Auth / Key Requirement | Jump To |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -463,6 +483,35 @@ Global User Configs (Per Platform):
 | 60 | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp.git) | **MCP (CAD)** | FreeCAD `FreeCADMCP` Mod + `uvx freecad-mcp` | FreeCAD & `uv` | [Config](#freecad-mcp) |
 | 61 | [U-C4N/Autocad-MCP](https://github.com/U-C4N/Autocad-MCP.git) | **MCP (CAD)** | `uvx --from "autocad-mcp-pro[com,pdf,office]" autocad-mcp` | `uv` (AutoCAD COM or `ezdxf`) | [Config](#autocad-mcp) |
 | 62 | [bralca/context-engineering-mcp](https://github.com/bralca/context-engineering-mcp.git) | **MCP (Context Eng)** | Streamable HTTP `https://contextengineering.ai/mcp` | Bearer access key | [Config](#context-engineering-mcp) |
+| 63 | [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp.git) | **MCP (Code Graph)** | `npx -y codebase-memory-mcp` (Stdio) | None (Pure-C local) | [Config](#codebase-memory-mcp) |
+| 64 | [ast-grep/ast-grep-mcp](https://github.com/ast-grep/ast-grep-mcp.git) | **MCP (AST Refactor)** | `uvx --from git+https://github.com/ast-grep/ast-grep-mcp ast-grep-server` | None (`uv` + `ast-grep`) | [Config](#ast-grep-mcp) |
+| 65 | [yamadashy/repomix](https://github.com/yamadashy/repomix.git) | **MCP (Repo Packer)** | `npx -y repomix --mcp` (Stdio) | None (Node.js) | [Config](#repomix-mcp) |
+| 66 | [supabase/mcp](https://github.com/supabase/mcp.git) | **MCP (Database / BaaS)** | Streamable HTTP `https://mcp.supabase.com/mcp` or `npx` | Supabase OAuth / PAT | [Config](#supabase-mcp) |
+| 67 | [crystaldba/postgres-mcp](https://github.com/crystaldba/postgres-mcp.git) | **MCP (PostgreSQL DBA)** | Docker `crystaldba/postgres-mcp` or `uvx` | `DATABASE_URI` | [Config](#postgres-mcp) |
+| 68 | [stripe/ai](https://github.com/stripe/ai.git) | **Hybrid (MCP + Skills)** | Streamable HTTP `https://mcp.stripe.com` + Plugin/Skills | Stripe OAuth / API Key | [Config](#stripe-mcp) |
+| 69 | [makenotion/notion-mcp-server](https://github.com/makenotion/notion-mcp-server.git) | **MCP (Docs / Workspace)** | Remote `https://mcp.notion.com/mcp` or `npx` | Notion OAuth / Token | [Config](#notion-mcp) |
+| 70 | [getsentry/toolkit](https://github.com/getsentry/toolkit.git) | **MCP / Plugin (Errors)** | Remote `https://mcp.sentry.dev/mcp` or `npx @sentry/mcp-server` | Sentry OAuth / Auth Token | [Config](#sentry-mcp) |
+| 71 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui.git) | **MCP (UI Components)** | `npx shadcn@latest mcp` (Stdio) | None (Node.js) | [Config](#shadcn-mcp) |
+| 72 | [docker/mcp-gateway](https://github.com/docker/mcp-gateway.git) | **MCP Gateway (Containers)** | `docker mcp gateway run` | Docker Desktop / CLI Plugin | [Config](#docker-mcp-gateway) |
+| 73 | [containers/kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server.git) | **MCP (Kubernetes)** | `npx -y kubernetes-mcp-server@latest` (Stdio) | Local `KUBECONFIG` | [Config](#kubernetes-mcp) |
+| 74 | [hashicorp/terraform-mcp-server](https://github.com/hashicorp/terraform-mcp-server.git) | **MCP (IaC / Terraform)** | Docker `hashicorp/terraform-mcp-server` | Optional `TFE_TOKEN` | [Config](#terraform-mcp) |
+| 75 | [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp.git) | **MCP (Workflow Auto)** | Docker `ghcr.io/czlonkowski/n8n-mcp:latest` or `npx` | Optional `N8N_API_URL` / Key | [Config](#n8n-mcp) |
+| 76 | [semgrep/mcp](https://github.com/semgrep/mcp.git) | **MCP (AppSec / SAST)** | `uvx semgrep-mcp` or Docker `ghcr.io/semgrep/mcp` | None (Optional AppSec Token) | [Config](#semgrep-mcp) |
+| 77 | [exa-labs/exa-mcp-server](https://github.com/exa-labs/exa-mcp-server.git) | **MCP (AI Web Search)** | `npx -y @exa-labs/exa-mcp-server` | `EXA_API_KEY` | [Config](#exa-mcp) |
+| 78 | [tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp.git) | **MCP (AI Search & Crawl)** | `npx -y tavily-mcp` | `TAVILY_API_KEY` | [Config](#tavily-mcp) |
+| 79 | [agentskills/agentskills](https://github.com/agentskills/agentskills.git) | **Skills Spec & Standard** | Open `SKILL.md` Specification (`agentskills.io`) | None | [Install](#agentskills-spec) |
+| 80 | [anthropics/skills](https://github.com/anthropics/skills.git) | **Skills (Official Ref)** | `npx skills add anthropics/skills` / `git clone` | None | [Install](#anthropics-skills) |
+| 81 | [openai/skills](https://github.com/openai/skills.git) | **Skills (Codex Catalog)** | `npx skills add openai/skills` / `git clone` | None | [Install](#openai-skills) |
+| 82 | [vercel-labs/skills](https://github.com/vercel-labs/skills.git) | **Skills CLI & Pack** | `npx skills add vercel-labs/agent-skills` | None | [Install](#vercel-labs-skills) |
+| 83 | [github/awesome-copilot](https://github.com/github/awesome-copilot.git) | **Skills / Agents / Hooks** | `npx skills add github/awesome-copilot` / `git clone` | None | [Install](#awesome-copilot) |
+| 84 | [obra/superpowers](https://github.com/obra/superpowers.git) | **Skills Framework (TDD)** | Plugin / `npx skills add obra/superpowers` | None | [Install](#superpowers-skills) |
+| 85 | [mattpocock/skills](https://github.com/mattpocock/skills.git) | **Skills (Engineering)** | `npx skills@latest add mattpocock/skills` | None | [Install](#mattpocock-skills) |
+| 86 | [garrytan/gstack](https://github.com/garrytan/gstack.git) | **Skills (Eng Team Ops)** | `git clone` / Claude Code skills setup | None | [Install](#gstack-skills) |
+| 87 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git) | **Skills (UI/UX Design)** | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` | None | [Install](#ui-ux-pro-max-skill) |
+| 88 | [trailofbits/skills](https://github.com/trailofbits/skills.git) | **Skills (Security Audit)** | `npx skills add trailofbits/skills` / `git clone` | None | [Install](#trailofbits-skills) |
+| 89 | [modelcontextprotocol/registry](https://github.com/modelcontextprotocol/registry.git) | **MCP Official Registry** | Official MCP Server Registry & API | None | [Guide](#mcp-registry) |
+| 90 | [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers.git) | **Directory (1,200+ MCPs)** | Curated Community MCP Catalog | None | [Guide](#awesome-mcp-servers) |
+| 91 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills.git) | **Directory (1,000+ Skills)** | Curated Team & Production Agent Skills Catalog | None | [Guide](#voltagent-awesome-skills) |
 
 ---
 
@@ -737,6 +786,87 @@ apify mcp install cursor
       "env": {
         "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"
       }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="codebase-memory-mcp"></a>
+#### 2.3 `DeusData/codebase-memory-mcp` — Pure-C Local Code Knowledge Graph
+- **Repo:** https://github.com/DeusData/codebase-memory-mcp.git
+- **Type:** MCP Server (Stdio via `npx` or Python package)
+- **Capabilities:** Builds a fast, persistent local code knowledge graph mapping source code, call paths, configs, and change impact with zero cloud API calls.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; CLI)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "codebase-memory-mcp": {
+      "command": "npx",
+      "args": ["-y", "codebase-memory-mcp"]
+    }
+  }
+}
+```
+
+**Claude Code CLI:**
+```bash
+claude mcp add codebase-memory-mcp -- npx -y codebase-memory-mcp
+```
+
+</details>
+
+---
+
+<a id="ast-grep-mcp"></a>
+#### 2.4 `ast-grep/ast-grep-mcp` — AST Structural Code Search & Refactoring
+- **Repo:** https://github.com/ast-grep/ast-grep-mcp.git
+- **Type:** MCP Server (Stdio via `uvx`)
+- **Capabilities:** Syntax-aware AST pattern matching, rule authoring, and structural refactoring across 20+ programming languages using metavariables (`$VAR`).
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "ast-grep": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/ast-grep/ast-grep-mcp",
+        "ast-grep-server"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="repomix-mcp"></a>
+#### 2.5 `yamadashy/repomix` — AI-Friendly Codebase Packing & Search
+- **Repo:** https://github.com/yamadashy/repomix.git
+- **Type:** MCP Server (Stdio via `npx`)
+- **Capabilities:** Packs, searches, and reads local or remote GitHub repositories into clean, token-optimized context without manual file copying.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "repomix": {
+      "command": "npx",
+      "args": ["-y", "repomix", "--mcp"]
     }
   }
 }
@@ -1774,6 +1904,457 @@ claude plugin install autocad-mcp-pro@autocad-mcp
 
 ---
 
+### 10. Databases, SaaS, UI & Observability
+
+<a id="supabase-mcp"></a>
+#### 10.1 `supabase/mcp` — Official Supabase MCP Server
+- **Repo:** https://github.com/supabase/mcp.git
+- **Type:** MCP Server (Hosted Streamable HTTP OAuth or Local `npx` Stdio)
+- **Capabilities:** Inspect schemas, run SQL, manage migrations, deploy Edge Functions, manage branches, and query logs across Supabase projects.
+
+<details>
+<summary><strong>Plug-in Config (Remote HTTP &amp; Local `npx`)</strong></summary>
+
+**Option A — Hosted Remote OAuth (Recommended):**
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+    }
+  }
+}
+```
+
+**Option B — Local Stdio (`npx` with Personal Access Token):**
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "YOUR_SUPABASE_PAT"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="postgres-mcp"></a>
+#### 10.2 `crystaldba/postgres-mcp` — Postgres MCP Pro (AI DBA)
+- **Repo:** https://github.com/crystaldba/postgres-mcp.git
+- **Type:** MCP Server (Docker or Python `uvx`)
+- **Capabilities:** PostgreSQL index tuning, `EXPLAIN` plan analysis, database health checks, and safe read-only (`--access-mode=restricted`) SQL execution.
+
+<details>
+<summary><strong>Plug-in Config (Docker JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "postgres-mcp": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "DATABASE_URI",
+        "crystaldba/postgres-mcp",
+        "--access-mode=restricted"
+      ],
+      "env": {
+        "DATABASE_URI": "postgresql://USER:PASSWORD@localhost:5432/DBNAME"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="stripe-mcp"></a>
+#### 10.3 `stripe/ai` — Official Stripe MCP Server & Agent Skills
+- **Repo:** https://github.com/stripe/ai.git
+- **Type:** Hybrid (Hosted Streamable HTTP MCP + Official Agent Skills/Plugins)
+- **Capabilities:** Inspect customers, payment intents, invoices, subscriptions, analytics, and search up-to-date Stripe API documentation.
+
+<details>
+<summary><strong>Plug-in Config (Hosted Remote HTTP &amp; Skills)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "stripe": {
+      "type": "http",
+      "url": "https://mcp.stripe.com"
+    }
+  }
+}
+```
+
+**Install Companion Skills:**
+```bash
+npx skills add stripe/ai
+```
+
+</details>
+
+---
+
+<a id="notion-mcp"></a>
+#### 10.4 `makenotion/notion-mcp-server` — Official Notion MCP Server
+- **Repo:** https://github.com/makenotion/notion-mcp-server.git
+- **Type:** MCP Server (Hosted Remote OAuth HTTP or Local `npx`)
+- **Capabilities:** Search workspaces, read/create/update Notion pages and databases, and pull live product specs into coding sessions.
+
+<details>
+<summary><strong>Plug-in Config (Remote OAuth &amp; Local `npx`)</strong></summary>
+
+**Option A — Official Remote OAuth (Recommended):**
+```json
+{
+  "mcpServers": {
+    "notion": {
+      "type": "http",
+      "url": "https://mcp.notion.com/mcp"
+    }
+  }
+}
+```
+
+**Option B — Local Stdio (`npx`):**
+```json
+{
+  "mcpServers": {
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "NOTION_TOKEN": "YOUR_NOTION_INTERNAL_INTEGRATION_TOKEN"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="sentry-mcp"></a>
+#### 10.5 `getsentry/toolkit` — Official Sentry MCP Server & Plugin
+- **Repo:** https://github.com/getsentry/toolkit.git
+- **Type:** MCP Server / Plugin (Hosted Streamable HTTP or Local `npx`)
+- **Capabilities:** Query production error reports, inspect stack traces, analyze performance bottlenecks, and correlate issues with source commits.
+
+<details>
+<summary><strong>Plug-in Config (Remote HTTP &amp; Local `npx`)</strong></summary>
+
+**Option A — Hosted Sentry.io Remote Endpoint (Recommended):**
+```json
+{
+  "mcpServers": {
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp"
+    }
+  }
+}
+```
+
+**Option B — Local Stdio (`npx`):**
+```json
+{
+  "mcpServers": {
+    "sentry": {
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server@latest"],
+      "env": {
+        "SENTRY_AUTH_TOKEN": "YOUR_SENTRY_AUTH_TOKEN"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="shadcn-mcp"></a>
+#### 10.6 `shadcn-ui/ui` — Official shadcn/ui Component Registry MCP
+- **Repo:** https://github.com/shadcn-ui/ui.git
+- **Type:** MCP Server (Stdio via `npx`)
+- **Capabilities:** Browse, search, and install UI components, blocks, and templates from public or custom shadcn/ui registries directly from your AI editor.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; CLI Init)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+**Automated Project Init:**
+```bash
+npx shadcn@latest mcp init
+```
+
+</details>
+
+---
+
+### 11. DevOps, Containers, Automation, Security & AI Search
+
+<a id="docker-mcp-gateway"></a>
+#### 11.1 `docker/mcp-gateway` — Official Docker MCP Gateway & Toolkit
+- **Repo:** https://github.com/docker/mcp-gateway.git
+- **Type:** MCP Gateway / Meta-Server (Docker CLI Plugin)
+- **Capabilities:** Orchestrates containerized MCP servers behind a single gateway with centralized secret injection, isolation, and catalog management.
+
+<details>
+<summary><strong>Plug-in Config (JSON &amp; CLI)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "docker-mcp-gateway": {
+      "command": "docker",
+      "args": ["mcp", "gateway", "run"]
+    }
+  }
+}
+```
+
+**Inspect Active Gateway Tools:**
+```bash
+docker mcp tools ls
+```
+
+</details>
+
+---
+
+<a id="kubernetes-mcp"></a>
+#### 11.2 `containers/kubernetes-mcp-server` — Native Kubernetes & OpenShift MCP
+- **Repo:** https://github.com/containers/kubernetes-mcp-server.git
+- **Type:** MCP Server (Native Go binary wrapped via `npx`)
+- **Capabilities:** Interacts directly with the Kubernetes API (no `kubectl` wrapper needed) with granular toolsets, pod logs, Helm charts, and workload diagnostics.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "kubernetes": {
+      "command": "npx",
+      "args": ["-y", "kubernetes-mcp-server@latest"]
+    }
+  }
+}
+```
+*(Uses your local `KUBECONFIG` context; configure read-only or specific toolsets to minimize token bloat and blast radius.)*
+
+</details>
+
+---
+
+<a id="terraform-mcp"></a>
+#### 11.3 `hashicorp/terraform-mcp-server` — Official HashiCorp Terraform MCP
+- **Repo:** https://github.com/hashicorp/terraform-mcp-server.git
+- **Type:** MCP Server (Docker Stdio)
+- **Capabilities:** Queries Terraform Registry providers/modules and manages HCP Terraform / Terraform Enterprise workspaces and runs.
+
+<details>
+<summary><strong>Plug-in Config (Docker JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "terraform": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"]
+    }
+  }
+}
+```
+*(Pass `-e TFE_TOKEN` and `-e TFE_ADDRESS` inside `args` when connecting to HCP Terraform or Terraform Enterprise.)*
+
+</details>
+
+---
+
+<a id="n8n-mcp"></a>
+#### 11.4 `czlonkowski/n8n-mcp` — n8n Workflow Builder & Validator MCP
+- **Repo:** https://github.com/czlonkowski/n8n-mcp.git
+- **Type:** MCP Server (Docker Stdio or `npx`)
+- **Capabilities:** Gives coding agents structured access to n8n node schemas, workflow validation, and live n8n instance creation/debugging.
+
+<details>
+<summary><strong>Plug-in Config (Docker JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "n8n-mcp": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "MCP_MODE=stdio",
+        "-e",
+        "LOG_LEVEL=error",
+        "-e",
+        "DISABLE_CONSOLE_OUTPUT=true",
+        "ghcr.io/czlonkowski/n8n-mcp:latest"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="semgrep-mcp"></a>
+#### 11.5 `semgrep/mcp` — Official Semgrep Static Security Analysis MCP
+- **Repo:** https://github.com/semgrep/mcp.git
+- **Type:** MCP Server (`uvx` Stdio or Docker)
+- **Capabilities:** Runs deterministic SAST vulnerability scans, hardcoded-secret checks, AST inspection, and custom Semgrep rule verification on agent-written code.
+
+<details>
+<summary><strong>Plug-in Config (`uvx` &amp; Docker JSON)</strong></summary>
+
+**Option A — Lightweight Local (`uvx`):**
+```json
+{
+  "mcpServers": {
+    "semgrep": {
+      "command": "uvx",
+      "args": ["semgrep-mcp"]
+    }
+  }
+}
+```
+
+**Option B — Sandboxed Docker:**
+```json
+{
+  "mcpServers": {
+    "semgrep": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/semgrep/mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="exa-mcp"></a>
+#### 11.6 `exa-labs/exa-mcp-server` — Official Exa Neural Web & Code Search
+- **Repo:** https://github.com/exa-labs/exa-mcp-server.git
+- **Type:** MCP Server (Stdio via `npx` or Hosted Remote)
+- **Capabilities:** Semantic neural web search, code context search, and clean page extraction built specifically for LLM research workflows.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "exa": {
+      "command": "npx",
+      "args": ["-y", "@exa-labs/exa-mcp-server"],
+      "env": {
+        "EXA_API_KEY": "YOUR_EXA_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+<a id="tavily-mcp"></a>
+#### 11.7 `tavily-ai/tavily-mcp` — Official Tavily AI Search, Extract & Crawl
+- **Repo:** https://github.com/tavily-ai/tavily-mcp.git
+- **Type:** MCP Server (Stdio via `npx`)
+- **Capabilities:** Real-time web search, structured URL extraction, site mapping, and documentation crawling tailored for AI agents.
+
+<details>
+<summary><strong>Plug-in Config (JSON)</strong></summary>
+
+```json
+{
+  "mcpServers": {
+    "tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp"],
+      "env": {
+        "TAVILY_API_KEY": "YOUR_TAVILY_API_KEY"
+      }
+    }
+  }
+}
+```
+
+</details>
+
+---
+
+### 12. Official Registries & Curated Discovery Hubs
+
+> [!NOTE]
+> These 3 repositories are **registries and curated directories**—use them to discover, audit, and select additional MCP servers or Agent Skills rather than adding them directly to `mcpServers`.
+
+<a id="mcp-registry"></a>
+#### 12.1 `modelcontextprotocol/registry` — Official MCP Server Registry
+- **Repo:** https://github.com/modelcontextprotocol/registry.git
+- **Type:** Official Registry & Discovery API
+- **Capabilities:** Canonical open registry for publishing and discovering verified community and vendor-maintained MCP servers across AI clients.
+
+---
+
+<a id="awesome-mcp-servers"></a>
+#### 12.2 `punkpeye/awesome-mcp-servers` — 1,200+ Community MCP Servers
+- **Repo:** https://github.com/punkpeye/awesome-mcp-servers.git
+- **Type:** Curated Directory
+- **Capabilities:** Categorized index covering 1,200+ production and experimental MCP servers across databases, cloud, DevOps, coding, media, and productivity.
+
+---
+
+<a id="voltagent-awesome-skills"></a>
+#### 12.3 `VoltAgent/awesome-agent-skills` — 1,000+ Production Team Agent Skills
+- **Repo:** https://github.com/VoltAgent/awesome-agent-skills.git
+- **Type:** Curated Agent Skills Directory
+- **Capabilities:** Aggregates 1,000+ vetted `SKILL.md` packs contributed by official engineering teams (Supabase, Stripe, Vercel, Cloudflare, Google Cloud, Firebase) and community authors.
+
+---
+
 ## 🧠 Part 2: How to Plug In Agent Skills
 
 Skills use **progressive disclosure**: the AI only sees each skill's `name` and `description` until it decides the task matches, then it reads the full `SKILL.md` instructions on demand.
@@ -1916,8 +2497,119 @@ git clone https://github.com/sickn33/agentic-awesome-skills.git
 
 ---
 
-#### 4. Hybrid Repositories That Also Ship Skills
+<a id="agentskills-spec"></a>
+#### 4. `agentskills/agentskills` — Open `SKILL.md` Specification & Standard Hub
+- **Repo:** https://github.com/agentskills/agentskills.git
+- **Focus:** The open Agent Skills specification (`agentskills.io`) defining progressive disclosure, YAML frontmatter rules, and cross-platform skill portability.
+
+---
+
+<a id="anthropics-skills"></a>
+#### 5. `anthropics/skills` — Official Anthropic Reference Skills
+- **Repo:** https://github.com/anthropics/skills.git
+- **Focus:** Canonical document-processing (`pdf`, `docx`, `pptx`, `xlsx`), frontend design, and skill-authoring reference skills maintained by Anthropic.
+
+```bash
+npx skills add anthropics/skills
+```
+
+---
+
+<a id="openai-skills"></a>
+#### 6. `openai/skills` — Official OpenAI Codex Skills Catalog
+- **Repo:** https://github.com/openai/skills.git
+- **Focus:** Official OpenAI Codex / cross-agent `SKILL.md` catalog covering modular scripts, workflows, and engineering automations.
+
+```bash
+npx skills add openai/skills
+```
+
+---
+
+<a id="vercel-labs-skills"></a>
+#### 7. `vercel-labs/skills` — Universal `npx skills` CLI & Vercel Agent Skills
+- **Repo:** https://github.com/vercel-labs/skills.git
+- **Focus:** Powers the universal `npx skills` installer CLI alongside Vercel's official React, Next.js, and Web Interface Guidelines skill packs (`vercel-labs/agent-skills`).
+
+```bash
+npx skills add vercel-labs/agent-skills
+```
+
+---
+
+<a id="awesome-copilot"></a>
+#### 8. `github/awesome-copilot` — Official GitHub Copilot & Agent Skills Collection
+- **Repo:** https://github.com/github/awesome-copilot.git
+- **Focus:** Official GitHub community collection of custom instructions, `.agent.md` personas, `SKILL.md` packs, hooks, and plugins for VS Code / Copilot & cross-agent workflows.
+
+```bash
+npx skills add github/awesome-copilot
+```
+
+---
+
+<a id="superpowers-skills"></a>
+#### 9. `obra/superpowers` — Agentic Engineering Methodology (TDD & Debugging)
+- **Repo:** https://github.com/obra/superpowers.git
+- **Focus:** High-discipline software engineering skill framework enforcing Socratic brainstorming, strict red-green-refactor TDD, 4-phase root-cause debugging, and subagent-driven plans.
+
+```bash
+# Universal Skills CLI
+npx skills add obra/superpowers
+
+# Or Claude Code Plugin
+claude plugin install superpowers@claude-plugins-official
+```
+
+---
+
+<a id="mattpocock-skills"></a>
+#### 10. `mattpocock/skills` — Practical Engineering Skill Chains
+- **Repo:** https://github.com/mattpocock/skills.git
+- **Focus:** Composable day-to-day engineering skills (`grill-me`, `to-spec`, `to-tickets`, `tdd`) designed for structured production building instead of ad-hoc prompting.
+
+```bash
+npx skills@latest add mattpocock/skills
+```
+
+---
+
+<a id="gstack-skills"></a>
+#### 11. `garrytan/gstack` — AI Engineering Team Roles & Release Ops
+- **Repo:** https://github.com/garrytan/gstack.git
+- **Focus:** Opinionated role-based engineering skills (CEO, Designer, Engineering Manager, QA, Release Manager) with destructive-command guards and evidence-backed PR reviews.
+
+```bash
+git clone https://github.com/garrytan/gstack.git
+```
+
+---
+
+<a id="ui-ux-pro-max-skill"></a>
+#### 12. `nextlevelbuilder/ui-ux-pro-max-skill` — Multi-Stack UI/UX Design Intelligence
+- **Repo:** https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+- **Focus:** Production UI/UX design guidelines (typography, color palettes, responsive layouts, and design systems) across React, Next.js, Vue, Tailwind, and SwiftUI.
+
+```bash
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill
+```
+
+---
+
+<a id="trailofbits-skills"></a>
+#### 13. `trailofbits/skills` — Security Auditing, Fuzzing & Patch Verification Skills
+- **Repo:** https://github.com/trailofbits/skills.git
+- **Focus:** AppSec & vulnerability-research skills by Trail of Bits covering code auditing, regression hunting, patch verification, fuzzing harnesses, and constant-time checks.
+
+```bash
+npx skills add trailofbits/skills
+```
+
+---
+
+#### 14. Hybrid Repositories That Also Ship Skills
 Don't forget that these MCP repositories also include installable Skills:
+- **`stripe/ai`**: `npx skills add stripe/ai`
 - **`every-app/open-seo`**: `npx skills add https://github.com/every-app/open-seo/tree/main/plugins/openseo/skills`
 - **`superdesigndev/treg`**: `npx skills add superdesigndev/treg`
 - **`IvanMurzak/Unity-MCP`**: `npx skills add IvanMurzak/Unity-MCP`
@@ -2070,7 +2762,7 @@ When the user selects a platform without a standalone plugin manifest, **the AI 
 ### Ready-to-Use Stack Presets (Copy & Merge)
 
 <details>
-<summary><strong>Preset A — Full-Stack Coding & Docs Stack</strong> (Context7 + MarkItDown + DesktopCommander)</summary>
+<summary><strong>Preset A — Full-Stack Coding & Docs Stack</strong> (Context7 + Codebase Memory + ast-grep + Repomix + MarkItDown + DesktopCommander)</summary>
 
 ```json
 {
@@ -2078,6 +2770,18 @@ When the user selects a platform without a standalone plugin manifest, **the AI 
     "context7": {
       "command": "npx",
       "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "codebase-memory-mcp": {
+      "command": "npx",
+      "args": ["-y", "codebase-memory-mcp"]
+    },
+    "ast-grep": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ast-grep/ast-grep-mcp", "ast-grep-server"]
+    },
+    "repomix": {
+      "command": "npx",
+      "args": ["-y", "repomix", "--mcp"]
     },
     "markitdown": {
       "command": "uvx",
@@ -2117,6 +2821,42 @@ When the user selects a platform without a standalone plugin manifest, **the AI 
     "basic-memory": {
       "command": "uvx",
       "args": ["basic-memory", "mcp"]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>Preset I — Full-Stack SaaS, DB & DevOps Stack</strong> (Supabase + Postgres Pro + shadcn/ui + Sentry + Semgrep + Kubernetes + Terraform)</summary>
+
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp"
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    },
+    "semgrep": {
+      "command": "uvx",
+      "args": ["semgrep-mcp"]
+    },
+    "kubernetes": {
+      "command": "npx",
+      "args": ["-y", "kubernetes-mcp-server@latest"]
+    },
+    "terraform": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"]
     }
   }
 }
@@ -2350,14 +3090,14 @@ Install open-source skill packs like `microsoft/azure-skills` (27 skills) via `n
 
 | Runner Used in Configs | Install Command / Source | Used By |
 | :--- | :--- | :--- |
-| **`npx` (Node.js 20+ recommended)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Google Cloud MCP (`Node 20+`), MCP Inspector, TS Reference Servers, Godot MCP, GameMaker MCP, MCP Unity, REA, Decompile, Engineering Tools, Skills CLI |
-| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`), Trino MCP, FreeCAD MCP, AutoCAD MCP |
+| **`npx` (Node.js 20+ recommended)** | https://nodejs.org/ | Playwright, Chrome DevTools, Context7, Codebase Memory, Repomix, shadcn/ui, Supabase (local), Notion (local), Sentry (local), Kubernetes MCP, Exa, Tavily, Firecrawl, Apify, DesktopCommander, Draw.io, Reverseport, Google Cloud MCP (`Node 20+`), MCP Inspector, TS Reference Servers, Godot MCP, GameMaker MCP, MCP Unity, REA, Decompile, Engineering Tools, Skills CLI |
+| **`uvx` (`uv`)** | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | ast-grep MCP, Semgrep MCP, MarkItDown, Basic Memory, Skyvern, Draw.io (Python), CoplayDev Unity-MCP, AWS Labs MCP (`awslabs/mcp`), Python Reference Servers (`fetch`, `git`, `time`), Trino MCP, FreeCAD MCP, AutoCAD MCP |
 | **Python 3 / `pip` venv** | https://www.python.org/ | HexStrike AI, Frida MCP, Revula (non-Docker), JobSpy |
-| **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), MarkItDown (sandboxed), Revula (isolated) |
+| **Docker** | https://docs.docker.com/get-docker/ | GitHub MCP Server (local), Postgres MCP Pro, Terraform MCP, Docker MCP Gateway, n8n MCP, Semgrep (Docker), MarkItDown (sandboxed), Revula (isolated) |
 | **.NET 8 SDK** | https://dotnet.microsoft.com/ | IvanMurzak Unity-MCP / GameDev-MCP-Server (standalone), Official C# MCP SDK (`csharp-sdk`) |
 
 ### Security Checklist
-1. **Never commit tokens** (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, `TRINO_PASSWORD`, Context Engineering keys, Netdata tokens) to Git. Add `.env*`, `mcp_config.json` (if containing keys), and local secrets to `.gitignore`.
+1. **Never commit tokens** (`GITHUB_PERSONAL_ACCESS_TOKEN`, `SUPABASE_ACCESS_TOKEN`, `SENTRY_AUTH_TOKEN`, `NOTION_TOKEN`, `DATABASE_URI`, `EXA_API_KEY`, `TAVILY_API_KEY`, `TFE_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, `TRINO_PASSWORD`, Context Engineering keys, Netdata tokens) to Git. Add `.env*`, `mcp_config.json` (if containing keys), and local secrets to `.gitignore`.
 2. **Isolate security & binary tools**: Run `hexstrike-ai`, `frida-mcp`, `revula`, `rea`, and `Decompile` inside isolated VMs/containers and only on authorized targets.
 3. **Audit third-party Skills** before enabling them—especially skills with executable `scripts/` from large community repositories.
 4. **Use least-privilege tokens**: Scope GitHub PATs and Netdata tokens (`scope:mcp`) strictly to what the agent needs.
