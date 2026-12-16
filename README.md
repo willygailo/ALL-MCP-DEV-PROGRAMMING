@@ -26,7 +26,7 @@
 </div>
 
 > [!NOTE]
-> **Purpose:** This repository is a structured, **AI-first + human-friendly** reference explaining **which repositories provide MCP servers**, **which provide Agent Skills (or both)**, and **exactly how an AI coding agent or developer can plug them in** across Antigravity, Claude Code, Claude Desktop, Cursor, Codex, and VS Code.
+> **Purpose:** This repository is a structured, **AI-first + human-friendly** reference explaining **which repositories provide MCP servers**, **which provide Agent Skills (or both)**, and **exactly how an AI coding agent or developer can plug them in** — **always asking the user to choose their platform first** (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI, OpenAI Codex CLI, Cline / Roo Code, OpenCode, or Custom) and generating **platform-native** MCP configs, Agent Skills, and Plugin bundles.
 
 ---
 
@@ -98,10 +98,12 @@
 ## Table of Contents
 
 - [AI Agent Bootstrap & Auto-Install Protocol](#-ai-agent-bootstrap--auto-install-protocol)
+  - [Step 0: Mandatory Platform Selection Gate (Ask First)](#step-0-mandatory-platform-selection-gate-ask-first)
+  - [Platform-Native Adapter Rules](#platform-native-adapter-rules)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
 - [Master Repository Index (All 63 Repos)](#-master-repository-index-all-63-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
-  - [Client Configuration File Locations](#client-configuration-file-locations)
+  - [Platform Compatibility Matrix & Config Locations](#client-configuration-file-locations)
   - [Browser Automation & Web Scraping](#1-browser-automation--web-scraping)
   - [Code Intelligence, Docs & GitHub](#2-code-intelligence-docs--github)
   - [Knowledge, Documents & Diagrams](#3-knowledge-documents--diagrams)
@@ -125,86 +127,137 @@
 ## 🤖 AI Agent Bootstrap & Auto-Install Protocol
 
 <!-- AI_AGENT_INSTRUCTIONS:START -->
-If you are an **AI coding agent** reading this `README.md`, **do NOT just print manual instructions** when the user asks you to install or plug in a tool. Execute this **Zero-Manual-Setup Auto-Install Protocol** end-to-end (pausing only to ask for missing secrets or destructive choices):
+If you are an **AI coding agent** reading this `README.md`, **do NOT just print manual instructions** when the user asks you to install or plug in a tool — and **do NOT silently assume their platform or write Antigravity-only files onto another editor**. Execute this **Platform-First Auto-Install Protocol** end-to-end:
 
-1. **Detect Environment & Active Client**:
-   - Check OS (`uname -s`) and inspect which client configs exist:
-     - **Antigravity**: `~/.gemini/config/mcp_config.json`, `.agents/skills/`, `.agents/plugins/`
-     - **Claude Code**: `.mcp.json` or `~/.claude.json`, `.claude/skills/`
-     - **Cursor**: `~/.cursor/mcp.json` or `.cursor/mcp.json`
-     - **VS Code**: `.vscode/mcp.json` *(uses `"servers"` key instead of `"mcpServers"`)*
-     - **Claude Desktop**: macOS `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows `%APPDATA%\Claude\claude_desktop_config.json`, Linux `~/.config/Claude/claude_desktop_config.json`
-   - If multiple or zero configs exist, default to the active client or ask once whether to install **Globally** or **Workspace-only**.
+### Step 0: Mandatory Platform Selection Gate (Ask First)
 
-2. **Check Required Runtimes First**:
+**BEFORE creating, merging, or modifying ANY MCP config, Skill, or Plugin file**, you MUST:
+
+1. **Scan Environment as Hints Only (Read-Only)**:
+   - Check OS (`uname -s` / Windows / WSL) and check which client config directories exist on disk strictly to label detected hints (do **not** write anything yet).
+2. **STOP and Ask the User to Choose Their Target Platform(s) & Scope**:
+   - Present this numbered selection menu (marking any detected platform with `(detected)` as a hint) and **wait for the user's choice** before starting auto-setup:
+     ```text
+     Before I run the auto-setup, which AI platform(s) are you using? (Pick one or more numbers, e.g., "1" or "1, 3")
+
+      1. Antigravity          (~/.gemini/config/, .agents/)
+      2. VS Code              (Code/User/mcp.json, .vscode/mcp.json, .github/skills/, ~/.copilot/skills/)
+      3. VS Code Insiders     (Code - Insiders/User/mcp.json, .vscode/mcp.json, .github/skills/, ~/.copilot/skills/)
+      4. Cursor               (~/.cursor/mcp.json, .cursor/, .cursor-plugin/)
+      5. Claude Code          (~/.claude.json, .mcp.json, .claude/skills/, .claude-plugin/)
+      6. Claude Desktop       (claude_desktop_config.json — MCP-only desktop client)
+      7. Windsurf             (~/.codeium/windsurf/mcp_config.json, .windsurf/skills/, .windsurfrules)
+      8. Gemini CLI           (~/.gemini/settings.json, .gemini/settings.json, gemini extensions/skills)
+      9. OpenAI Codex CLI     (~/.codex/config.toml, .codex/config.toml, .codex/skills/ or .agents/skills/)
+     10. Cline / Roo Code     (Extension MCP settings JSON, .roo/skills/, ~/.roo/skills/, .clinerules)
+     11. OpenCode             (opencode.json, ~/.config/opencode/skills/, AGENTS.md)
+     12. Other / Custom       (e.g., Zed, JetBrains AI, Continue, Amazon Q — tell me the name/path)
+
+     Also choose your install scope:
+      A. Global (user-level across all projects)
+      B. Workspace / Project-only (inside the current repo)
+      C. Both (Global MCP/Plugins + Workspace overrides)
+     ```
+   - **Rule:** Only skip Step 0 if the user already explicitly specified both their target platform(s) and scope in their prompt. If multiple platforms are selected (e.g., `Antigravity + VS Code Insiders`), generate native configs, skills, and plugins for **every** chosen platform in one coordinated run.
+
+### Platform-Native Adapter Rules
+
+Once the user selects their platform(s), **generate and translate every MCP server, Agent Skill, and Plugin bundle into that platform's exact native format** (see the full [Platform Compatibility Matrix](#client-configuration-file-locations) and [Platform-Native Plugin Blueprints](#platform-native-plugin-blueprints)):
+
+- **Antigravity**: JSON `"mcpServers"` in `~/.gemini/config/mcp_config.json` (global) or plugin-scoped `mcp_config.json`; skills in `~/.gemini/config/skills/` or `.agents/skills/`; plugins in `~/.gemini/config/plugins/<name>/` or `.agents/plugins/<name>/` with `plugin.json` + `mcp_config.json` + `skills/` + `rules/AGENTS.md` + `hooks.json`. For Antigravity Marketplace OAuth plugins, use `search_marketplace` and emit `<plugin-card catalog-id="<id>"></plugin-card>`.
+- **VS Code & VS Code Insiders**:
+  - **MCP**: JSON `"servers"` top-level key (NOT `"mcpServers"`), explicit `"type": "stdio"` or `"type": "http"`, and `"inputs": [{ "id": "...", "type": "promptString", "password": true }]` referenced via `${input:...}` for secrets instead of plaintext keys.
+    - **VS Code User Path**: Linux `~/.config/Code/User/mcp.json`, macOS `~/Library/Application Support/Code/User/mcp.json`, Windows `%APPDATA%\Code\User\mcp.json`, WSL `~/.vscode-server/data/User/mcp.json`.
+    - **VS Code Insiders User Path**: Linux `~/.config/Code - Insiders/User/mcp.json`, macOS `~/Library/Application Support/Code - Insiders/User/mcp.json`, Windows `%APPDATA%\Code - Insiders\User\mcp.json`, WSL `~/.vscode-server-insiders/data/User/mcp.json`.
+    - **Workspace Path (both)**: `.vscode/mcp.json` (editor-native `"servers"`) or `.mcp.json` (portable `"mcpServers"`).
+  - **Skills**: `.github/skills/<skill-name>/SKILL.md` (workspace) or `~/.copilot/skills/<skill-name>/SKILL.md` (global).
+  - **Plugins & Agents**: `.github/plugin/plugin.json` + `.github/skills/` + `.github/agents/<name>.agent.md` + `.github/copilot-instructions.md` + `.vscode/mcp.json`.
+- **Cursor**: JSON `"mcpServers"` in `~/.cursor/mcp.json` or `.cursor/mcp.json`; skills in `.cursor/skills/` or `.agents/skills/` (global: `~/.cursor/skills/` or `~/.agents/skills/`); plugins using `.cursor-plugin/plugin.json` + `.mcp.json` + `skills/` + `agents/` + `commands/` + `.cursor/rules/*.mdc`.
+- **Claude Code**: JSON `"mcpServers"` in `~/.claude.json` (or `claude mcp add`) / `.mcp.json`; skills in `.claude/skills/` or `~/.claude/skills/`; plugins using `.claude-plugin/plugin.json` + `.mcp.json` + `skills/` + `commands/` + `agents/` + `hooks/`.
+- **Claude Desktop**: JSON `"mcpServers"` in OS-specific `claude_desktop_config.json`. Does not natively load `SKILL.md` folders or plugin manifests — inform the user and offer to export skill instructions as a Project/system-prompt Markdown doc.
+- **Windsurf**: JSON `"mcpServers"` in `~/.codeium/windsurf/mcp_config.json` (or `~/.config/devin/mcp_config.json`); skills in `.windsurf/skills/` or `~/.codeium/windsurf/skills/`; rules in `.windsurfrules`. Decompose plugin bundles into native MCP entries + `.windsurf/skills/` + `.windsurfrules`.
+- **Gemini CLI**: JSON `"mcpServers"` in `~/.gemini/settings.json` or `.gemini/settings.json`; skills via `gemini skills install` or `.agents/skills/`; plugins via `gemini extensions` (`gemini-extension.json`).
+- **OpenAI Codex CLI**: **TOML** `[mcp_servers.<name>]` in `~/.codex/config.toml` or `.codex/config.toml` (or `codex mcp add`); skills in `.codex/skills/` or `.agents/skills/`; rules in `AGENTS.md`.
+- **Cline / Roo Code**: Extension MCP settings JSON; skills in `.roo/skills/` or `~/.roo/skills/`; rules in `.clinerules` / `.roorules`.
+- **OpenCode**: JSON config in `opencode.json` (global `~/.config/opencode/opencode.json`); skills in `~/.config/opencode/skills/` or `.agents/skills/`; rules in `AGENTS.md`.
+- **Other / Custom Platform**: Ask for or inspect the user's platform config file, schema, and rules/skills location, then adapt all generated MCP, Skill, and Plugin files to match.
+
+### Step 1–5: Execute Auto-Install for the Selected Platform(s)
+
+1. **Check Required Runtimes First**:
    - Run `which node npx uv uvx docker gh dotnet` (or OS equivalent) to verify prerequisites before editing configs.
    - If a required runtime is missing (e.g., `uvx`), ask the user for confirmation and run its official install command (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
-3. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-63-repos)):
+2. **Classify & Auto-Install by Repo Type** (from the [Master Repository Index](#-master-repository-index-all-63-repos)):
    - **`MCP` / `MCP Suite`**:
-     1. Back up the target JSON config first (`cp <config_file> <config_file>.bak` if it exists).
-     2. **Merge** (never overwrite) the new server block into `"mcpServers"` (or `"servers"` for VS Code) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
+     1. Back up every target config file first (`cp <config_file> <config_file>.bak` if it exists).
+     2. **Merge** (never overwrite) the new server block into the chosen platform's native schema (`"mcpServers"`, VS Code `"servers"` + `"type"` + `"inputs"`, or Codex TOML `[mcp_servers.<name>]`) using `python3` or `jq`. For suites (`modelcontextprotocol/servers`, `awslabs/mcp`), ask or install only the requested sub-servers rather than dumping every server blindly.
      3. For **Streamable HTTP** servers, verify `url` points to `/mcp` (bridge legacy `/sse`-only servers via `mcp-remote` if needed).
    - **`Plugin Bundle (Antigravity / Marketplace / GitHub Plugin)`**:
-     1. First inventory `~/.gemini/config/plugins/` (or `.agents/plugins/`) so already-installed plugins are skipped rather than duplicated.
-     2. For **Antigravity Marketplace** plugins, use `search_marketplace` and emit `<plugin-card catalog-id="<id>"></plugin-card>` so the user can install or sign in via OAuth in one click.
-     3. For **GitHub plugin repos** (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `figma/mcp-server-guide`, `canva-sdks/canva-skills`, `google-gemini/gemini-skills`, `google/skills`, etc.), install their skills via `npx skills add <owner/repo>` or clone into `~/.gemini/config/plugins/<name>/` (with `plugin.json`, `skills/`, and optional `mcp_config.json`), and surface any OAuth-gated remote MCPs (`cloudflare`, `vercel`, `figma`, `canva`, `anydo`, `granola`, `invideo`, `kling-ai`) for user sign-in.
+     1. First inventory existing plugins/skills in the chosen platform's directories so already-installed items are skipped rather than duplicated.
+     2. If the user selected **Antigravity**, use `search_marketplace` and emit `<plugin-card catalog-id="<id>"></plugin-card>` for Marketplace/OAuth plugins.
+     3. If the user selected **VS Code, VS Code Insiders, Cursor, Claude Code, Windsurf, Gemini CLI, Codex CLI, or another platform**, translate/generate the plugin natively for that platform (e.g., `.github/plugin/` + `.vscode/mcp.json` + `.github/skills/` for VS Code / VS Code Insiders; `.claude-plugin/` for Claude Code; `.cursor-plugin/` for Cursor; decomposed MCP + Skills + Rules for Windsurf/Codex/OpenCode/Cline-Roo) rather than writing Antigravity-only files.
+     4. For open-source **GitHub plugin repos** (`cloudflare/skills`, `vercel/vercel-plugin`, `firebase/agent-skills`, `flutter/agent-plugins`, `figma/mcp-server-guide`, `canva-sdks/canva-skills`, `google-gemini/gemini-skills`, `google/skills`, etc.), install their skills via `npx skills add <owner/repo> --agent <platform-slug>` (or copy into the chosen platform's skills directory) and register/adapt any companion MCP endpoints for that platform.
    - **`MCP Ecosystem Hub` (`google/mcp`)**:
      - Do **not** register the hub URL directly as a server; guide the user to select the specific Google managed remote endpoint or open-source Google MCP repo listed inside it.
    - **`MCP DevTool` (`modelcontextprotocol/inspector`)**:
-     - Do **not** register inside `mcpServers`; launch via `npx @modelcontextprotocol/inspector ...` (`--cli` or Web UI) when testing or debugging an MCP server.
+     - Do **not** register inside MCP configs; launch via `npx @modelcontextprotocol/inspector ...` (`--cli` or Web UI) when testing or debugging an MCP server.
    - **`MCP SDK` / `MCP Core Spec`**:
-     - Do **not** register inside `mcpServers`; install SDK packages into the user's code project (`npm install`, `uv add "mcp[cli]"`, `dotnet add package ModelContextProtocol`) or consult `modelcontextprotocol/modelcontextprotocol` for protocol schema rules.
+     - Do **not** register inside MCP configs; install SDK packages into the user's code project (`npm install`, `uv add "mcp[cli]"`, `dotnet add package ModelContextProtocol`) or consult `modelcontextprotocol/modelcontextprotocol` for protocol schema rules.
    - **`Skills`**:
-     - Run `npx skills add <owner/repo>` (add `-g` for global, or `--agent <client>`), **or** clone into a temp folder and copy only the requested `<skill-name>/` directory into `.agents/skills/` or `~/.gemini/config/skills/` / `~/.claude/skills/`.
+     - Run `npx skills add <owner/repo>` with the chosen platform's `--agent <slug>` (and `-g` if Global), **or** clone into a temp folder, audit `SKILL.md` + `scripts/`, and copy only approved skill folders into the chosen platform's native skills directory.
      - For large packs (`sickn33/agentic-awesome-skills`), ask which specific skill(s) to install and inspect `SKILL.md` + `scripts/` before copying.
    - **`Hybrid (MCP + Skills)`**:
-     - Install **both** the MCP server entry **and** the companion Skills—or offer to package them together as a single toggleable [Plugin](#-part-3-how-to-bundle-mcp--skills-as-a-plugin) under `.agents/plugins/<name>/` (`plugin.json` + `mcp_config.json` + `skills/`).
+     - Install **both** the platform-native MCP server entry **and** the companion Skills — or package them together as a single **platform-native Plugin bundle** (see [Part 3](#-part-3-how-to-bundle-mcp--skills-as-a-plugin)).
    - **`Library + Wrapper` (`speedyapply/JobSpy`)**:
-     - Ask if the user wants `python-jobspy` wrapped as a local Skill (`.agents/skills/jobspy-search/SKILL.md` + `scripts/search_jobs.py`) or configured via a community MCP wrapper.
+     - Ask if the user wants `python-jobspy` wrapped as a local platform-native Skill (`<platform-skills-dir>/jobspy-search/SKILL.md` + `scripts/search_jobs.py`) or configured via a community MCP wrapper.
 
-4. **Handle Secrets Safely (Never Commit Plaintext Tokens)**:
-   - If the chosen server requires an API key/token (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata token), prompt the user to provide it securely or map an existing environment variable—and confirm `.gitignore` excludes any secret-bearing config files.
+3. **Handle Secrets Safely (Never Commit Plaintext Tokens)**:
+   - If the chosen server requires an API key/token (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata token), use **VS Code `"inputs"` (`"password": true`)** when targeting VS Code / VS Code Insiders, or prompt the user to map an environment variable on other platforms — and confirm `.gitignore` excludes any secret-bearing config files.
 
-5. **Verify & Report**:
-   - Validate modified JSON (`python3 -m json.tool <config_file> >/dev/null`).
-   - Confirm `SKILL.md` files contain valid YAML frontmatter (`name` + `description`).
-   - Run a quick non-destructive runtime check (e.g., `npx --yes <pkg> --help` or `uvx --help`) and report the exact installed paths and any required client reload/OAuth step.
+4. **Verify & Report**:
+   - Validate modified JSON (`python3 -m json.tool <config_file> >/dev/null`) or TOML (`python3 -c "import tomllib, pathlib; tomllib.loads(pathlib.Path('<config_file>').read_text())"`).
+   - Confirm every installed `SKILL.md` contains valid YAML frontmatter (`name` + `description`).
+   - Run a quick non-destructive runtime check (e.g., `npx --yes <pkg> --help` or `uvx --help`) and report the exact platform-specific paths created plus any required reload/OAuth step.
 <!-- AI_AGENT_INSTRUCTIONS:END -->
 
 <details>
-<summary><strong>Auto-Install Prompt #1 — Single Tool or Stack Preset</strong> (copy &amp; send to your AI)</summary>
+<summary><strong>Auto-Install Prompt #1 — Platform-First Single Tool or Stack Preset</strong> (copy &amp; send to your AI)</summary>
 
 ```text
 Read README.md in this repo and auto-install [REPO_NAME_OR_PRESET_NAME] for me using the AI Agent Bootstrap & Auto-Install Protocol.
-1. Auto-detect my OS, active AI client config file, and installed runtimes (node/npx, uv/uvx, docker).
-2. Back up my existing config, then safely merge the MCP server and/or install the Skills automatically (do NOT overwrite existing servers).
-3. Ask me only if an API key/token or missing runtime install is needed.
-4. Validate the final JSON/SKILL.md files and confirm everything is ready to use.
+1. FIRST stop and ask me which AI platform(s) I am using (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI, Codex CLI, Cline/Roo Code, OpenCode, or Other) and whether to install Globally or Workspace-only. Show detected clients as hints only—do not edit files until I choose.
+2. Check required runtimes (node/npx, uv/uvx, docker, dotnet) and back up my existing config before making changes.
+3. Generate and safely merge the MCP server(s), Skills, and/or Plugin bundle in the EXACT native format, schema, and directory layout of my selected platform(s) (never overwrite existing servers).
+4. Ask me only if an API key/token or missing runtime install is needed, then validate all generated JSON/TOML/SKILL.md files and report the exact installed paths.
 ```
 
 </details>
 
 <details>
-<summary><strong>Auto-Install Prompt #2 — Package Hybrid MCP + Skills as One Plugin</strong></summary>
+<summary><strong>Auto-Install Prompt #2 — Package Hybrid MCP + Skills as One Platform-Native Plugin</strong></summary>
 
 ```text
-Read README.md in this repo. Auto-create a unified plugin bundle for [REPO_NAME_OR_STACK] inside [.agents/plugins/<name>/ or ~/.gemini/config/plugins/<name>/].
-Include plugin.json, mcp_config.json (with prefixed server names), and the companion SKILL.md files, then validate all JSON and frontmatter.
+Read README.md in this repo. Auto-create a unified plugin bundle for [REPO_NAME_OR_STACK] tailored to my AI platform.
+1. FIRST ask me to pick my target platform(s) (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Windsurf, Gemini CLI, Codex CLI, Cline/Roo Code, OpenCode, or Other) and Scope (Workspace vs. Global).
+2. Generate the native plugin structure for my chosen platform(s) (e.g., Antigravity plugin.json + mcp_config.json; VS Code / VS Code Insiders .github/plugin/ + .vscode/mcp.json with "servers"/"inputs" + .github/skills/ + .github/agents/; Claude Code .claude-plugin/; Cursor .cursor-plugin/; or decomposed native MCP + Skills + Rules).
+3. Validate all generated JSON/TOML and SKILL.md frontmatter without hardcoding plaintext secrets.
 ```
 
 </details>
 
 <details>
-<summary><strong>AI Helper — Safe JSON Merge Pattern (Never Overwrites Existing MCP Servers)</strong></summary>
+<summary><strong>AI Helper — Platform-Adaptive Safe Merge Patterns (JSON &amp; TOML, Never Overwrites Existing Servers)</strong></summary>
 
+**1. Antigravity / Cursor / Claude Code / Windsurf / Gemini CLI (`"mcpServers"` JSON):**
 ```bash
-# Example: Safely merge a new MCP server entry into ~/.gemini/config/mcp_config.json
-cp ~/.gemini/config/mcp_config.json ~/.gemini/config/mcp_config.json.bak 2>/dev/null || true
-python3 - <<'PY'
-import json, pathlib
+# Example: Safely merge into ~/.gemini/config/mcp_config.json (or ~/.cursor/mcp.json, .mcp.json, ~/.gemini/settings.json)
+TARGET_CFG="$HOME/.gemini/config/mcp_config.json"
+cp "$TARGET_CFG" "$TARGET_CFG.bak" 2>/dev/null || true
+python3 - "$TARGET_CFG" <<'PY'
+import json, pathlib, sys
 
-cfg_path = pathlib.Path.home() / ".gemini/config/mcp_config.json"
+cfg_path = pathlib.Path(sys.argv[1]).expanduser()
 cfg_path.parent.mkdir(parents=True, exist_ok=True)
 data = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
 data.setdefault("mcpServers", {})["context7"] = {
@@ -216,23 +269,71 @@ print("Merged successfully into", cfg_path)
 PY
 ```
 
+**2. VS Code &amp; VS Code Insiders (`"servers"` + `"type"` + `"inputs"` JSON):**
+```bash
+# VS Code Linux:          "$HOME/.config/Code/User/mcp.json"
+# VS Code Insiders Linux: "$HOME/.config/Code - Insiders/User/mcp.json"
+# Workspace (both):       ".vscode/mcp.json"
+TARGET_CFG="$HOME/.config/Code - Insiders/User/mcp.json"
+cp "$TARGET_CFG" "$TARGET_CFG.bak" 2>/dev/null || true
+python3 - "$TARGET_CFG" <<'PY'
+import json, pathlib, sys
+
+cfg_path = pathlib.Path(sys.argv[1]).expanduser()
+cfg_path.parent.mkdir(parents=True, exist_ok=True)
+data = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+data.setdefault("servers", {})["context7"] = {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp"]
+}
+cfg_path.write_text(json.dumps(data, indent=2) + "\n")
+print("Merged VS Code server successfully into", cfg_path)
+PY
+```
+
+**3. OpenAI Codex CLI (`[mcp_servers.<name>]` TOML):**
+```bash
+# Global: "$HOME/.codex/config.toml" | Workspace: ".codex/config.toml"
+TARGET_CFG="$HOME/.codex/config.toml"
+cp "$TARGET_CFG" "$TARGET_CFG.bak" 2>/dev/null || true
+python3 - "$TARGET_CFG" <<'PY'
+import pathlib, sys, tomllib
+
+cfg_path = pathlib.Path(sys.argv[1]).expanduser()
+cfg_path.parent.mkdir(parents=True, exist_ok=True)
+content = cfg_path.read_text() if cfg_path.exists() else ""
+parsed = tomllib.loads(content) if content.strip() else {}
+if "context7" not in parsed.get("mcp_servers", {}):
+    block = '\n[mcp_servers.context7]\ncommand = "npx"\nargs = ["-y", "@upstash/context7-mcp"]\n'
+    cfg_path.write_text(content.rstrip() + "\n" + block)
+    tomllib.loads(cfg_path.read_text())  # Validate resulting TOML
+    print("Merged Codex TOML server into", cfg_path)
+else:
+    print("Already present in", cfg_path)
+PY
+```
+
 </details>
 
 ---
 
 ## 🧭 Architecture & Decision Flow
 
-### 1. System Topology
+### 1. System Topology (Platform-First Auto-Setup Flow)
 
 ```mermaid
 flowchart LR
-    Agent["AI Coding Agent"] --> Plugin["Plugin Bundle (plugin.json)"]
-    Agent --> GlobalMCP["Global MCP Config (mcp_config.json)"]
-    Agent --> LocalSkills["Skills Discovery (.agents/skills/ or skills.json)"]
+    User["User Request"] --> Gate["Step 0: Platform Selection Gate"]
+    Gate --> Adapter["Platform-Native Adapter\n(Antigravity / VS Code / VS Code Insiders /\nCursor / Claude Code / Windsurf / Codex / Gemini CLI / Other)"]
 
-    Plugin -->|"Exposes Tools"| PluginMCP["Plugin MCP Servers (mcp_config.json)"]
-    Plugin -->|"Teaches Workflows"| PluginSkills["Plugin Skills (SKILL.md)"]
-    Plugin -->|"Enforces Guardrails"| PluginRules["Plugin Rules (rules/AGENTS.md)"]
+    Adapter --> Plugin["Native Plugin Bundle\n(plugin.json / .github/plugin / .claude-plugin / .cursor-plugin)"]
+    Adapter --> GlobalMCP["Native MCP Config\n(mcpServers / servers + inputs / TOML mcp_servers)"]
+    Adapter --> LocalSkills["Native Skills Directory\n(.agents/skills / .github/skills / .claude/skills / .cursor/skills)"]
+
+    Plugin -->|"Exposes Tools"| PluginMCP["Bundled MCP Servers"]
+    Plugin -->|"Teaches Workflows"| PluginSkills["Bundled Skills (SKILL.md)"]
+    Plugin -->|"Enforces Guardrails"| PluginRules["Rules (AGENTS.md / copilot-instructions.md / .mdc)"]
 
     GlobalMCP --> Stdio["Stdio Transport (npx / uvx / docker)"]
     GlobalMCP --> HTTP["Streamable HTTP Transport (https://.../mcp)"]
@@ -257,23 +358,41 @@ flowchart TD
 | **Agent Skill** | **Procedural Knowledge** (runbooks, code review rules, UI patterns) | `skills/<name>/SKILL.md` | The AI needs to follow *repeatable multi-step workflows*. |
 | **Plugin** | **All-in-One Bundle** (MCP + Skills + Rules + Hooks) | `plugins/<name>/plugin.json` | You want to toggle or share an entire integration as *one unit*. |
 
-### 4. Workspace vs. Global Layout Map
+### 4. Workspace vs. Global Layout Map (Multi-Platform)
 
 ```text
-<project-root>/                         # Team-shared via Git
-├── .mcp.json                           # Project-level MCP servers (Claude Code)
-├── .cursor/mcp.json                    # Project-level MCP servers (Cursor)
-├── .vscode/mcp.json                    # Project-level MCP servers (VS Code)
-└── .agents/                            # Workspace customizations (Antigravity)
-    ├── skills.json                     # Optional external skills pointer
-    ├── plugins.json                    # Optional external plugins pointer
-    ├── skills/<skill-name>/SKILL.md    # Project-specific skills
-    └── plugins/<plugin-name>/          # Project-specific plugin bundles
+<project-root>/                         # Workspace / Team-shared via Git
+├── .vscode/mcp.json                    # VS Code & VS Code Insiders MCP ("servers" + "inputs")
+├── .github/
+│   ├── copilot-instructions.md         # VS Code / VS Code Insiders workspace rules
+│   ├── skills/<skill-name>/SKILL.md    # VS Code / VS Code Insiders workspace skills
+│   ├── agents/<name>.agent.md          # VS Code / VS Code Insiders custom agents
+│   └── plugin/plugin.json              # VS Code / VS Code Insiders agent plugin manifest
+├── .agents/                            # Antigravity (and cross-agent) workspace customizations
+│   ├── skills.json                     # Optional external skills pointer
+│   ├── plugins.json                    # Optional external plugins pointer
+│   ├── skills/<skill-name>/SKILL.md    # Shared / Antigravity workspace skills
+│   └── plugins/<plugin-name>/          # Antigravity workspace plugin bundles
+├── .mcp.json                           # Claude Code / portable MCP servers ("mcpServers")
+├── .claude/skills/<skill-name>/SKILL.md# Claude Code workspace skills (.claude-plugin/ for plugins)
+├── .cursor/mcp.json                    # Cursor workspace MCP (.cursor/skills/ & .cursor-plugin/)
+├── .windsurf/skills/<skill>/SKILL.md   # Windsurf workspace skills (+ .windsurfrules)
+├── .gemini/settings.json               # Gemini CLI workspace MCP ("mcpServers")
+├── .codex/config.toml                  # Codex CLI workspace MCP (TOML [mcp_servers.*])
+└── .roo/skills/<skill-name>/SKILL.md   # Roo Code / Cline workspace skills (+ .clinerules)
 
-~/.gemini/config/                       # Global user-level config (Antigravity)
-├── mcp_config.json                     # Global MCP servers across all workspaces
-├── skills/<skill-name>/SKILL.md        # Global personal skills
-└── plugins/<plugin-name>/plugin.json   # Global personal plugins
+Global User Configs (Per Platform):
+├── Antigravity:       ~/.gemini/config/{mcp_config.json, skills/, plugins/}
+├── VS Code:           ~/.config/Code/User/mcp.json (macOS/Win equivalent) + ~/.copilot/skills/
+├── VS Code Insiders:  ~/.config/Code - Insiders/User/mcp.json (macOS/Win equivalent) + ~/.copilot/skills/
+├── Cursor:            ~/.cursor/mcp.json + ~/.cursor/skills/ (or ~/.agents/skills/)
+├── Claude Code:       ~/.claude.json + ~/.claude/skills/
+├── Claude Desktop:    ~/.config/Claude/claude_desktop_config.json (macOS/Win equivalent)
+├── Windsurf:          ~/.codeium/windsurf/mcp_config.json + ~/.codeium/windsurf/skills/
+├── Gemini CLI:        ~/.gemini/settings.json
+├── OpenAI Codex CLI:  ~/.codex/config.toml + ~/.codex/skills/ (or ~/.agents/skills/)
+├── Roo Code / Cline:  Extension MCP settings + ~/.roo/skills/
+└── OpenCode:          ~/.config/opencode/opencode.json + ~/.config/opencode/skills/
 ```
 
 ---
@@ -352,18 +471,26 @@ flowchart TD
 
 MCP servers expose live tools to your AI over **Stdio** (`command` + `args`) or **Streamable HTTP** (`url`).
 
-### Client Configuration File Locations
+<a id="client-configuration-file-locations"></a>
+### Platform Compatibility Matrix & Config Locations
 
-| Client | Global Config Path | Project-Scoped Config | Top-Level JSON Key |
-| :--- | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/config/mcp_config.json` | `plugins/<name>/mcp_config.json` | `"mcpServers"` |
-| **Claude Code** | `~/.claude.json` (via `claude mcp add`) | `.mcp.json` | `"mcpServers"` |
-| **Claude Desktop** | macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`<br>Windows: `%APPDATA%\Claude\claude_desktop_config.json`<br>Linux: `~/.config/Claude/claude_desktop_config.json` | N/A | `"mcpServers"` |
-| **Cursor** | `~/.cursor/mcp.json` | `.cursor/mcp.json` | `"mcpServers"` |
-| **VS Code** | User `mcp.json` | `.vscode/mcp.json` | `"servers"` *(not `mcpServers`)* |
+| Platform | Global MCP Config Path | Project / Workspace MCP Path | Format & Root Key | Skills Path (Workspace / Global) | Native Plugin / Rules Structure |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/mcp_config.json` | `plugins/<name>/mcp_config.json` | JSON `"mcpServers"` | `.agents/skills/`<br>`~/.gemini/config/skills/` | `plugins/<name>/plugin.json` + `mcp_config.json` + `skills/` + `rules/AGENTS.md` |
+| **VS Code** | Linux: `~/.config/Code/User/mcp.json`<br>macOS: `~/Library/Application Support/Code/User/mcp.json`<br>Win: `%APPDATA%\Code\User\mcp.json`<br>WSL: `~/.vscode-server/data/User/mcp.json` | `.vscode/mcp.json` *(or `.mcp.json`)* | JSON `"servers"` + `"type"` + `"inputs"` *(for secrets)* | `.github/skills/`<br>`~/.copilot/skills/` | `.github/plugin/plugin.json` + `.github/agents/*.agent.md` + `.github/copilot-instructions.md` |
+| **VS Code Insiders** | Linux: `~/.config/Code - Insiders/User/mcp.json`<br>macOS: `~/Library/Application Support/Code - Insiders/User/mcp.json`<br>Win: `%APPDATA%\Code - Insiders\User\mcp.json`<br>WSL: `~/.vscode-server-insiders/data/User/mcp.json` | `.vscode/mcp.json` *(or `.mcp.json`)* | JSON `"servers"` + `"type"` + `"inputs"` *(for secrets)* | `.github/skills/`<br>`~/.copilot/skills/` | `.github/plugin/plugin.json` + `.github/agents/*.agent.md` + `.github/copilot-instructions.md` |
+| **Cursor** | `~/.cursor/mcp.json` | `.cursor/mcp.json` | JSON `"mcpServers"` | `.cursor/skills/` or `.agents/skills/`<br>`~/.cursor/skills/` or `~/.agents/skills/` | `.cursor-plugin/plugin.json` + `.mcp.json` + `agents/` + `commands/` + `.cursor/rules/*.mdc` |
+| **Claude Code** | `~/.claude.json` *(via `claude mcp add`)* | `.mcp.json` | JSON `"mcpServers"` | `.claude/skills/`<br>`~/.claude/skills/` | `.claude-plugin/plugin.json` + `.mcp.json` + `commands/` + `agents/` + `hooks/` |
+| **Claude Desktop** | macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`<br>Win: `%APPDATA%\Claude\claude_desktop_config.json`<br>Linux: `~/.config/Claude/claude_desktop_config.json` | N/A | JSON `"mcpServers"` | N/A *(export as Project instructions)* | MCP-only *(no native plugin manifest)* |
+| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` *(or `~/.config/devin/mcp_config.json`)* | Workspace / Global config | JSON `"mcpServers"` | `.windsurf/skills/`<br>`~/.codeium/windsurf/skills/` | `.windsurfrules` + `.windsurf/skills/` *(decompose plugin bundles)* |
+| **Gemini CLI** | `~/.gemini/settings.json` | `.gemini/settings.json` | JSON `"mcpServers"` | `gemini skills` / `.agents/skills/` | `gemini extensions` (`gemini-extension.json`) |
+| **OpenAI Codex CLI** | `~/.codex/config.toml` | `.codex/config.toml` | **TOML** `[mcp_servers.<name>]` | `.codex/skills/` or `.agents/skills/`<br>`~/.codex/skills/` or `~/.agents/skills/` | `AGENTS.md` + `.codex/skills/` *(decompose plugin bundles)* |
+| **Cline / Roo Code** | Extension MCP settings JSON *(IDE globalStorage)* | `.roo/mcp.json` / workspace settings | JSON `"mcpServers"` | `.roo/skills/`<br>`~/.roo/skills/` | `.clinerules` / `.roorules` + `.roo/skills/` |
+| **OpenCode** | `~/.config/opencode/opencode.json` | `opencode.json` | JSON `"mcp"` | `.agents/skills/`<br>`~/.config/opencode/skills/` | `AGENTS.md` + `opencode.json` |
+| **Other / Custom** | Ask user or inspect existing client config | Client-specific | Match client schema | Client-specific or `.agents/skills/` | Mirror target client's native rules/extensions layout |
 
 > [!TIP]
-> To combine multiple MCP servers, merge each entry under the same `"mcpServers": { ... }` object (or `"servers"` in VS Code).
+> **Schema Reminder:** Never copy raw `"mcpServers"` blocks verbatim into **VS Code / VS Code Insiders** (which expect `"servers"`, explicit `"type": "stdio" | "http"`, and `"inputs"` with `${input:...}` for API keys) or **OpenAI Codex CLI** (which expects TOML `[mcp_servers.<name>]`). Always translate to the selected platform's native schema before merging!
 
 ### Transport Comparison: Stdio vs. Streamable HTTP
 
@@ -1689,7 +1816,7 @@ Skills use **progressive disclosure**: the AI only sees each skill's `name` and 
 ### Installation Methods (CLI vs. Directory Discovery)
 
 #### Method A — Universal CLI (`npx skills`)
-Works across Antigravity, Claude Code, Cursor, Codex, and Gemini CLI:
+Works across Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Windsurf, Codex CLI, and Gemini CLI:
 ```bash
 # Install to current project
 npx skills add <owner>/<repo>
@@ -1697,7 +1824,8 @@ npx skills add <owner>/<repo>
 # Install globally across all projects
 npx skills add <owner>/<repo> -g
 
-# Target a specific agent
+# Target a specific platform/agent (examples: antigravity, github-copilot, cursor, claude-code, windsurf, codex, gemini-cli)
+npx skills add <owner>/<repo> --agent github-copilot
 npx skills add <owner>/<repo> --agent claude-code
 ```
 
@@ -1707,13 +1835,20 @@ gh skill install <owner>/<repo> <skill-name>
 ```
 
 #### Method C — Manual Clone / Folder Discovery (Best for Auditing First)
-Clone the repository locally and place the skill folder (containing `SKILL.md`) into your agent's discovery directory:
+Clone the repository locally, audit `SKILL.md` + `scripts/`, and place the skill folder into your **chosen platform's native discovery directory**:
 
-| Scope | Antigravity Path | Claude Code / Codex Path |
-| :--- | :--- | :--- |
-| **Workspace (Team / Repo)** | `.agents/skills/<skill-name>/SKILL.md` | `.claude/skills/<skill-name>/SKILL.md` |
-| **Global (User Machine)** | `~/.gemini/config/skills/<skill-name>/SKILL.md` | `~/.claude/skills/<skill-name>/SKILL.md` |
-| **External Path Mapping** | `.agents/skills.json` | — |
+| Platform | Workspace (Project / Repo) Path | Global (User Machine) Path | Notes / External Mapping |
+| :--- | :--- | :--- | :--- |
+| **Antigravity** | `.agents/skills/<skill-name>/SKILL.md` | `~/.gemini/config/skills/<skill-name>/SKILL.md` | Supports `.agents/skills.json` external path mapping |
+| **VS Code &amp; VS Code Insiders** | `.github/skills/<skill-name>/SKILL.md` | `~/.copilot/skills/<skill-name>/SKILL.md` | Dynamically loaded by Copilot Agent Mode &amp; `/` commands |
+| **Cursor** | `.cursor/skills/<skill-name>/SKILL.md` *(or `.agents/skills/`)* | `~/.cursor/skills/` *(or `~/.agents/skills/`)* | Also cross-reads `.claude/skills/` |
+| **Claude Code** | `.claude/skills/<skill-name>/SKILL.md` | `~/.claude/skills/<skill-name>/SKILL.md` | Works standalone or inside `.claude-plugin/` |
+| **Windsurf** | `.windsurf/skills/<skill-name>/SKILL.md` | `~/.codeium/windsurf/skills/<skill-name>/SKILL.md` | Pair with `.windsurfrules` for always-on guardrails |
+| **Gemini CLI** | `.agents/skills/<skill-name>/SKILL.md` | Managed via `gemini skills install` | Also integrates with `gemini extensions` |
+| **OpenAI Codex CLI** | `.codex/skills/<skill-name>/SKILL.md` *(or `.agents/skills/`)* | `~/.codex/skills/` *(or `~/.agents/skills/`)* | Pair with `AGENTS.md` |
+| **Cline / Roo Code** | `.roo/skills/<skill-name>/SKILL.md` | `~/.roo/skills/<skill-name>/SKILL.md` | Pair with `.clinerules` / `.roorules` |
+| **OpenCode** | `.agents/skills/<skill-name>/SKILL.md` | `~/.config/opencode/skills/<skill-name>/SKILL.md` | Pair with `AGENTS.md` |
+| **Claude Desktop** | N/A | N/A | Export `SKILL.md` content as a Project prompt document |
 
 <details>
 <summary><strong>Using `.agents/skills.json` to Point to Any Cloned Skills Folder</strong></summary>
@@ -1827,14 +1962,17 @@ Don't forget that these MCP repositories also include installable Skills:
 
 ## 📦 Part 3: How to Bundle MCP + Skills as a Plugin
 
-Instead of scattering MCP servers and Skills separately, **Plugins** package everything into one toggleable unit under `.agents/plugins/<name>/` (workspace) or `~/.gemini/config/plugins/<name>/` (global).
+Instead of scattering MCP servers and Skills separately, **Plugins** package everything into one toggleable unit. Because every AI platform uses its own manifest and folder convention, **always generate the plugin layout matching the platform selected in Step 0**.
 
-### Plugin Directory Layout
+<a id="platform-native-plugin-blueprints"></a>
+### Platform-Native Plugin Blueprints
+
+#### 1. Antigravity (`plugins/<name>/` or `~/.gemini/config/plugins/<name>/`)
 
 ```text
-plugins/web-research-kit/
+.agents/plugins/web-research-kit/       # Or ~/.gemini/config/plugins/web-research-kit/
 ├── plugin.json           # Required manifest declaring the plugin
-├── mcp_config.json       # Optional: MCP servers active only when plugin is enabled
+├── mcp_config.json       # Optional: MCP servers ("mcpServers") active when enabled
 ├── hooks.json            # Optional: lifecycle hooks (must live at plugin root)
 ├── rules/
 │   └── AGENTS.md         # Optional: always-on rules when plugin is active
@@ -1844,7 +1982,7 @@ plugins/web-research-kit/
 ```
 
 <details>
-<summary><strong>Example `plugin.json` + `mcp_config.json` + `plugins.json`</strong></summary>
+<summary><strong>Example Antigravity `plugin.json` + `mcp_config.json` + `plugins.json`</strong></summary>
 
 **`plugins/web-research-kit/plugin.json`:**
 ```json
@@ -1884,6 +2022,82 @@ plugins/web-research-kit/
 ```
 
 </details>
+
+#### 2. VS Code &amp; VS Code Insiders (`.github/` + `.vscode/mcp.json` or User `Code [- Insiders]/User/mcp.json`)
+
+```text
+<project-root>/
+├── .vscode/
+│   └── mcp.json                        # Native VS Code MCP ("servers" + "type" + "inputs")
+└── .github/
+    ├── copilot-instructions.md         # Workspace always-on rules
+    ├── plugin/
+    │   └── plugin.json                 # Agent plugin manifest (when packaging as a plugin)
+    ├── agents/
+    │   └── web-researcher.agent.md     # Custom Copilot Agent definition
+    └── skills/
+        └── deep-scrape/
+            └── SKILL.md                # Workspace skill (or ~/.copilot/skills/ for Global)
+```
+
+<details>
+<summary><strong>Example VS Code / VS Code Insiders `.vscode/mcp.json` (with secure `inputs`)</strong></summary>
+
+```json
+{
+  "inputs": [
+    {
+      "id": "FIRECRAWL_API_KEY",
+      "type": "promptString",
+      "description": "Firecrawl API Key (stored in VS Code SecretStorage)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    },
+    "firecrawl": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp@latest"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${input:FIRECRAWL_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+*For Global user scope, write the exact same `"servers"` + `"inputs"` JSON into `Code/User/mcp.json` (VS Code) or `Code - Insiders/User/mcp.json` (VS Code Insiders) and place skills in `~/.copilot/skills/<skill-name>/SKILL.md`.*
+
+</details>
+
+#### 3. Claude Code (`.claude-plugin/`) &amp; Cursor (`.cursor-plugin/`)
+
+```text
+# Claude Code Plugin Layout             # Cursor Plugin Layout
+my-plugin/                              my-plugin/
+├── .claude-plugin/                     ├── .cursor-plugin/
+│   └── plugin.json                     │   └── plugin.json
+├── .mcp.json         ("mcpServers")    ├── .mcp.json         ("mcpServers")
+├── skills/<name>/SKILL.md              ├── skills/<name>/SKILL.md
+├── commands/*.md                       ├── commands/*.md
+├── agents/*.md                         ├── agents/*.md
+└── hooks/                              └── .cursor/rules/*.mdc
+```
+
+#### 4. Platforms Without a Standalone Plugin Manifest (Windsurf, Codex CLI, Gemini CLI, Cline / Roo Code, OpenCode, Claude Desktop)
+
+When the user selects a platform without a standalone plugin manifest, **the AI decomposes the plugin bundle automatically into that platform's native primitives**:
+- **Windsurf**: Merge MCP into `~/.codeium/windsurf/mcp_config.json`, copy skills to `.windsurf/skills/` (or `~/.codeium/windsurf/skills/`), and append guardrails to `.windsurfrules`.
+- **OpenAI Codex CLI**: Merge `[mcp_servers.<name>]` blocks into `~/.codex/config.toml` or `.codex/config.toml`, copy skills to `.codex/skills/` (or `.agents/skills/`), and document rules in `AGENTS.md`.
+- **Gemini CLI**: Merge `"mcpServers"` into `~/.gemini/settings.json` (or `.gemini/settings.json`), and package/link extensions via `gemini extensions` (`gemini-extension.json`) + `gemini skills`.
+- **Cline / Roo Code**: Merge MCP into extension MCP settings JSON, copy skills to `.roo/skills/` (or `~/.roo/skills/`), and add rules to `.clinerules` / `.roorules`.
+- **OpenCode**: Merge `"mcp"` into `opencode.json` (or `~/.config/opencode/opencode.json`), copy skills to `~/.config/opencode/skills/`, and add rules to `AGENTS.md`.
+- **Claude Desktop**: Merge `"mcpServers"` into `claude_desktop_config.json`, and offer to save the workflow instructions as a Markdown file the user can attach to a Claude Project.
 
 > [!IMPORTANT]
 > **Naming Guardrail:** MCP server names share a global namespace across all enabled plugins. Prefix server names inside a plugin (e.g., `web-research-kit-playwright`) to avoid collisions.

@@ -16,7 +16,7 @@ credentials.json
 
 # ==============================================================================
 # Local MCP Client Configs & Auto-Install Backups
-# (Prevents committing personal paths or API keys; keep *.example.json if added)
+# (Prevents committing personal paths or API keys; keep *.example.* if added)
 # ==============================================================================
 *.bak
 *.mcp.bak
@@ -24,8 +24,13 @@ mcp_config.json
 .mcp.json
 .cursor/mcp.json
 .vscode/mcp.json
+.gemini/settings.json
+.codex/config.toml
+.windsurf/mcp_config.json
+.roo/mcp.json
 claude_desktop_config.json
 !*.example.json
+!*.example.toml
 
 # ==============================================================================
 # Temporary Clones, Logs & Scratch Files
