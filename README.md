@@ -11,10 +11,12 @@
 [![Repositories Indexed](https://img.shields.io/badge/Indexed%20Repos-91-8B5CF6?style=for-the-badge)](#-master-repository-index-all-91-repos)
 [![Plugins & Skills](https://img.shields.io/badge/Local%20Ecosystem-38%20Plugins%20%7C%20796%20Skills-EC4899?style=for-the-badge)](#-part-5-installed-ecosystem-inventory-38-plugins-31-mcps-796-skills)
 [![AI Parseable](https://img.shields.io/badge/Format-AI%20Agent%20Readable-F59E0B?style=for-the-badge)](#-ai-agent-bootstrap--auto-install-protocol)
+[![Self-Healing Check](https://img.shields.io/badge/Post--Install-Auto--Audit%20%26%20Fix-14B8A6?style=for-the-badge)](#step-5-post-install-auto-audit-surgical-auto-fix--health-gate)
 
 <br/>
 
 [🤖 AI Auto-Install](#-ai-agent-bootstrap--auto-install-protocol) •
+[🩺 Auto-Audit &amp; Fix](#step-5-post-install-auto-audit-surgical-auto-fix--health-gate) •
 [🧭 Architecture](#-architecture--decision-flow) •
 [📋 91-Repo Index](#-master-repository-index-all-91-repos) •
 [🔌 MCP Setup](#-part-1-how-to-plug-in-mcp-servers) •
@@ -117,6 +119,7 @@
 - [AI Agent Bootstrap & Auto-Install Protocol](#-ai-agent-bootstrap--auto-install-protocol)
   - [Step 0: Mandatory Platform Selection Gate (Ask First)](#step-0-mandatory-platform-selection-gate-ask-first)
   - [Platform-Native Adapter Rules](#platform-native-adapter-rules)
+  - [Step 5: Post-Install Auto-Audit, Surgical Auto-Fix & Health Gate](#step-5-post-install-auto-audit-surgical-auto-fix--health-gate)
 - [Architecture & Decision Flow](#-architecture--decision-flow)
 - [Master Repository Index (All 91 Repos)](#-master-repository-index-all-91-repos)
 - [Part 1: How to Plug In MCP Servers](#-part-1-how-to-plug-in-mcp-servers)
@@ -233,35 +236,80 @@ Once the user selects their platform(s), **generate and translate every MCP serv
      - Ask if the user wants `python-jobspy` wrapped as a local platform-native Skill (`<platform-skills-dir>/jobspy-search/SKILL.md` + `scripts/search_jobs.py`) or configured via a community MCP wrapper.
 
 3. **Handle Secrets Safely (Never Commit Plaintext Tokens)**:
-   - If the chosen server requires an API key/token (`GITHUB_PERSONAL_ACCESS_TOKEN`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata token), use **VS Code `"inputs"` (`"password": true`)** when targeting VS Code / VS Code Insiders, or prompt the user to map an environment variable on other platforms — and confirm `.gitignore` excludes any secret-bearing config files.
+   - If the chosen server requires an API key/token (`GITHUB_PERSONAL_ACCESS_TOKEN`, `SUPABASE_ACCESS_TOKEN`, `SENTRY_AUTH_TOKEN`, `NOTION_TOKEN`, `EXA_API_KEY`, `TAVILY_API_KEY`, `FIRECRAWL_API_KEY`, `APIFY_TOKEN`, `SKYVERN_API_KEY`, Netdata token), use **VS Code `"inputs"` (`"password": true`)** when targeting VS Code / VS Code Insiders, or prompt the user to map an environment variable on other platforms — and confirm `.gitignore` excludes any secret-bearing config files.
 
-4. **Verify & Report**:
-   - Validate modified JSON (`python3 -m json.tool <config_file> >/dev/null`) or TOML (`python3 -c "import tomllib, pathlib; tomllib.loads(pathlib.Path('<config_file>').read_text())"`).
-   - Confirm every installed `SKILL.md` contains valid YAML frontmatter (`name` + `description`).
-   - Run a quick non-destructive runtime check (e.g., `npx --yes <pkg> --help` or `uvx --help`) and report the exact platform-specific paths created plus any required reload/OAuth step.
+4. **Run Post-Install Auto-Audit Immediately After Setup**:
+   - Do **NOT** stop right after writing files. Immediately run the built-in read-only validator for the chosen platform(s) and scope:
+     ```bash
+     python3 scripts/verify_setup.py --platform <platform-slug(s)> --scope <global|workspace|both> --json
+     ```
+   - Inspect every reported `error` across **MCP configs**, **Plugin bundles**, and **Agent Skills** (`SKILL.md`).
+
+5. **Surgical Auto-Fix ONLY Detected Errors -> Re-Verify -> Final Health Update**:
+   - Follow [Step 5: Post-Install Auto-Audit, Surgical Auto-Fix & Health Gate](#step-5-post-install-auto-audit-surgical-auto-fix--health-gate) below strictly: **fix ONLY the exact errors/missing items found**, never touch already-working configs/plugins/skills, re-run `scripts/verify_setup.py` until `0` errors remain, and report **`✅ ALL MCP, Plugins & Skills: GOOD`** to the user.
+
+<a id="step-5-post-install-auto-audit-surgical-auto-fix--health-gate"></a>
+### Step 5: Post-Install Auto-Audit, Surgical Auto-Fix & Health Gate
+
+After installing or updating any MCP server, Plugin bundle, or Agent Skill, the AI agent **MUST** execute this self-healing verification loop before reporting completion:
+
+1. **Auto-Check Matrix (Read-Only Scan via `scripts/verify_setup.py`)**:
+   - **MCP Configs**: Valid JSON/TOML syntax; exact platform root key (`"mcpServers"` vs. VS Code `"servers"` + `"type"` vs. Codex `[mcp_servers.*]` vs. OpenCode `"mcp"`); required executable binaries (`npx`, `uvx`, `docker`, `python3`, `dotnet`) exist on `PATH`; Streamable HTTP URLs valid (flag legacy `/sse`).
+   - **Plugin Bundles**: Valid `plugin.json` / `.github/plugin/plugin.json` / `.claude-plugin/plugin.json` / `.cursor-plugin/plugin.json` with required `name` & `description`; sibling `mcp_config.json` and `hooks.json` parse cleanly; zero cross-plugin MCP server name collisions; `.agents/plugins.json` paths resolve.
+   - **Agent Skills (`SKILL.md`)**: Every installed skill folder contains `SKILL.md` with valid YAML frontmatter (`name` + `description`), non-empty instructions, and zero broken relative links (`./scripts/...`, `./references/...`); `.agents/skills.json` paths resolve.
+   - **Secrets & Pending Auth Separation**: Never print secret values. Placeholder tokens (`YOUR_*`) or OAuth logins are classified as **`WARNING` (Action Needed by User)** — never confused with broken setup errors.
+
+2. **Strict Surgical Auto-Fix Rule (Touch ONLY Broken / Missing Items)**:
+   - **If `error_count == 0`**: Do **not** modify anything — jump straight to the Final Health Update.
+   - **If `error_count > 0`**: Repair **ONLY** the specific broken or missing item(s) flagged in `errors[]` (for example: fixing a wrong VS Code root key, adding missing `"type"`, repairing a malformed JSON/TOML block, adding missing `SKILL.md` frontmatter, copying a missing referenced script, or resolving a duplicate plugin MCP server name).
+   - **DO NOT** overwrite, reformat, delete, or disturb already-working MCP servers, plugins, or skills!
+   - **Re-Verify Loop**: Re-run `python3 scripts/verify_setup.py --platform <platform> --scope <scope>` after applying surgical fixes (max **2 repair passes** to prevent infinite loops; if a missing runtime binary or OAuth/API key needs user approval, stop and ask clearly).
+
+3. **Mandatory Final User Health Update**:
+   Once re-verification returns **`0` errors**, present a concise health summary ending with the exact status banner:
+   ```text
+   ✅ ALL MCP, Plugins & Skills: GOOD
+   - Platform(s) & Scope: <platform(s)> (<scope>)
+   - Verified: <N> MCP config(s) (<M> server(s)), <P> plugin(s), <S> skill(s)
+   - Surgically Fixed During Auto-Check: <exact list of only the repaired item(s), or "None — passed on first check">
+   - Action Needed (Optional / Auth): <list of OAuth sign-ins or API keys if any, or "None">
+   ```
 <!-- AI_AGENT_INSTRUCTIONS:END -->
 
 <details>
-<summary><strong>Auto-Install Prompt #1 — Platform-First Single Tool or Stack Preset</strong> (copy &amp; send to your AI)</summary>
+<summary><strong>Auto-Install Prompt #1 — Platform-First Single Tool or Stack Preset (with Auto-Audit &amp; Surgical Fix)</strong> (copy &amp; send to your AI)</summary>
 
 ```text
 Read README.md in this repo and auto-install [REPO_NAME_OR_PRESET_NAME] for me using the AI Agent Bootstrap & Auto-Install Protocol.
 1. FIRST stop and ask me which AI platform(s) I am using (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI, Codex CLI, Cline/Roo Code, OpenCode, or Other) and whether to install Globally or Workspace-only. Show detected clients as hints only—do not edit files until I choose.
 2. Check required runtimes (node/npx, uv/uvx, docker, dotnet) and back up my existing config before making changes.
 3. Generate and safely merge the MCP server(s), Skills, and/or Plugin bundle in the EXACT native format, schema, and directory layout of my selected platform(s) (never overwrite existing servers).
-4. Ask me only if an API key/token or missing runtime install is needed, then validate all generated JSON/TOML/SKILL.md files and report the exact installed paths.
+4. POST-INSTALL AUTO-AUDIT & SURGICAL FIX: Immediately run `python3 scripts/verify_setup.py --platform <chosen> --scope <chosen> --json` (and verify every installed MCP, Plugin, and Skill). If any error or missing piece is found, surgically fix ONLY the reported error(s) without touching already-working configs/plugins/skills, then re-verify until 0 errors remain.
+5. Finish with a clear health update showing what was installed, what (if anything) was fixed during auto-check, any pending OAuth/API key, and confirm: "✅ ALL MCP, Plugins & Skills: GOOD".
 ```
 
 </details>
 
 <details>
-<summary><strong>Auto-Install Prompt #2 — Package Hybrid MCP + Skills as One Platform-Native Plugin</strong></summary>
+<summary><strong>Auto-Install Prompt #2 — Package Hybrid MCP + Skills as One Platform-Native Plugin (with Auto-Audit)</strong></summary>
 
 ```text
 Read README.md in this repo. Auto-create a unified plugin bundle for [REPO_NAME_OR_STACK] tailored to my AI platform.
 1. FIRST ask me to pick my target platform(s) (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Windsurf, Gemini CLI, Codex CLI, Cline/Roo Code, OpenCode, or Other) and Scope (Workspace vs. Global).
 2. Generate the native plugin structure for my chosen platform(s) (e.g., Antigravity plugin.json + mcp_config.json; VS Code / VS Code Insiders .github/plugin/ + .vscode/mcp.json with "servers"/"inputs" + .github/skills/ + .github/agents/; Claude Code .claude-plugin/; Cursor .cursor-plugin/; or decomposed native MCP + Skills + Rules).
-3. Validate all generated JSON/TOML and SKILL.md frontmatter without hardcoding plaintext secrets.
+3. Run `python3 scripts/verify_setup.py --platform <chosen> --scope <chosen> --json` right after creation. Surgically fix ONLY any detected error or missing manifest/frontmatter/link without disturbing working items, re-verify until 0 errors remain, and report "✅ ALL MCP, Plugins & Skills: GOOD".
+```
+
+</details>
+
+<details>
+<summary><strong>Auto-Install Prompt #3 — Standalone Post-Install Health Check &amp; Surgical Auto-Fix</strong></summary>
+
+```text
+Read Step 5 ("Post-Install Auto-Audit, Surgical Auto-Fix & Health Gate") in README.md and audit my existing MCP servers, Plugins, and Agent Skills setup.
+1. FIRST ask me which platform(s) and scope (Global / Workspace / Both) to audit, then run `python3 scripts/verify_setup.py --platform <chosen> --scope <chosen> --json` (read-only).
+2. If any errors or missing setup items are detected, surgically fix ONLY those exact errors in the broken MCP, Plugin, or Skill — NEVER overwrite or touch already-working entries.
+3. Re-run `scripts/verify_setup.py` to confirm 0 errors remain, summarize only what was fixed (plus any pending OAuth/API keys), and finish with "✅ ALL MCP, Plugins & Skills: GOOD".
 ```
 
 </details>
@@ -357,6 +405,13 @@ flowchart LR
 
     GlobalMCP --> Stdio["Stdio Transport (npx / uvx / docker)"]
     GlobalMCP --> HTTP["Streamable HTTP Transport (https://.../mcp)"]
+
+    Plugin --> Audit["Step 5: Post-Install Auto-Audit\n(scripts/verify_setup.py)"]
+    GlobalMCP --> Audit
+    LocalSkills --> Audit
+    Audit -->|"Errors Found"| Fix["Surgical Auto-Fix\n(Repair ONLY Broken Items)"]
+    Fix -->|"Re-Verify (Max 2 Passes)"| Audit
+    Audit -->|"0 Errors"| Good["✅ ALL MCP, Plugins & Skills: GOOD"]
 ```
 
 ### 2. Decision Flow: What Should You Plug In?

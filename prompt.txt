@@ -2,13 +2,20 @@
 AI AUTO-INSTALL PROMPTS FOR ALL-MCP-DEV-PROGRAMMING
 ================================================================================
 Instructions for User:
-- ALL auto-setup prompts below start with a mandatory PLATFORM SELECTION STEP:
-  the AI will FIRST ask you which platform(s) you use (Antigravity, VS Code,
-  VS Code Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI,
-  Codex CLI, Cline / Roo Code, OpenCode, or Other) and your install scope
-  (Global / Workspace / Both) BEFORE writing any config, skill, or plugin!
+- ALL auto-setup prompts below start with a mandatory PLATFORM SELECTION STEP
+  and end with a mandatory POST-INSTALL AUTO-AUDIT & SURGICAL AUTO-FIX GATE:
+  1. FIRST, the AI asks which platform(s) you use (Antigravity, VS Code, VS Code
+     Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI, Codex
+     CLI, Cline / Roo Code, OpenCode, or Other) and your Scope (Global /
+     Workspace / Both) BEFORE writing any file.
+  2. AFTER setup finishes, the AI automatically runs `scripts/verify_setup.py`
+     to check every installed MCP, Plugin, and Skill, surgically fixes ONLY the
+     specific errors/missing items it detects (never touching working items),
+     re-verifies until 0 errors remain, and updates you with:
+     "✅ ALL MCP, Plugins & Skills: GOOD".
 - Want ZERO editing (fast free MCPs + Code Review skill)? Paste PROMPT 0.
 - Want ZERO editing (auto-install ALL Plugins + MCPs + Skills)? Paste PROMPT 6.
+- Already installed and want an automatic health check + surgical fix? Paste PROMPT 8.
 - Want custom picks? Copy PROMPT 1, 2, 3, 4, 5, or 7 and fill in [BRACKETS].
 ================================================================================
 
@@ -51,7 +58,11 @@ Execute these steps in order:
    - wonderwhy-er/DesktopCommanderMCP
    - modelcontextprotocol/servers (fetch, memory, sequential-thinking, time)
 4. Generate and install `awesome-skills/code-review-skill` (plus optional `obra/superpowers` or `anthropics/skills`) into my chosen platform's native skills directory (e.g., `.agents/skills/` or `~/.gemini/config/skills/` for Antigravity; `.github/skills/` or `~/.copilot/skills/` for VS Code / VS Code Insiders; `.cursor/skills/` for Cursor; `.claude/skills/` for Claude Code; `.windsurf/skills/` for Windsurf; `.codex/skills/` for Codex; `.roo/skills/` for Cline/Roo; `~/.config/opencode/skills/` for OpenCode; or via `npx skills add` with the matching `--agent` flag) after inspecting SKILL.md.
-5. Validate every modified JSON/TOML config and SKILL.md frontmatter, report the exact paths created per platform, and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud/DevOps MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`, `docker/mcp-gateway`, `containers/kubernetes-mcp-server`, `hashicorp/terraform-mcp-server`, `czlonkowski/n8n-mcp`), SaaS/DB/API-key servers (Supabase, Postgres Pro, Stripe, Notion, Sentry, GitHub, Exa, Tavily, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, top Agent Skills packs (`anthropics/skills`, `openai/skills`, `vercel-labs/skills`, `github/awesome-copilot`, `obra/superpowers`, `mattpocock/skills`, `garrytan/gstack`, `nextlevelbuilder/ui-ux-pro-max-skill`, `trailofbits/skills`, `Appllama/appllama-skills`, `sickn33/agentic-awesome-skills`), or full Plugin bundles via PROMPT 6.
+5. POST-INSTALL AUTO-AUDIT & SURGICAL FIX (Step 5 of README.md):
+   - Immediately run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json` (read-only).
+   - If any error or missing item is detected in an MCP config, Plugin, or Skill, surgically fix ONLY those specific broken/missing items — NEVER overwrite or disturb already-working MCPs, plugins, or skills.
+   - Re-run `scripts/verify_setup.py` (max 2 repair passes) until 0 errors remain.
+6. Report the exact paths created per platform, list ONLY what was fixed during auto-check (or "None — passed on first check"), confirm "✅ ALL MCP, Plugins & Skills: GOOD", and ask me at the end if I also want to add `filesystem` (needs allowed folder path), cloud/DevOps MCPs (`googleapis/gcloud-mcp`, `awslabs/mcp`, `google/mcp`, `docker/mcp-gateway`, `containers/kubernetes-mcp-server`, `hashicorp/terraform-mcp-server`, `czlonkowski/n8n-mcp`), SaaS/DB/API-key servers (Supabase, Postgres Pro, Stripe, Notion, Sentry, GitHub, Exa, Tavily, Firecrawl, Apify, Skyvern, Netdata, OpenSEO, Treg), Unity/GameDev tools, top Agent Skills packs (`anthropics/skills`, `openai/skills`, `vercel-labs/skills`, `github/awesome-copilot`, `obra/superpowers`, `mattpocock/skills`, `garrytan/gstack`, `nextlevelbuilder/ui-ux-pro-max-skill`, `trailofbits/skills`, `Appllama/appllama-skills`, `sickn33/agentic-awesome-skills`), or full Plugin bundles via PROMPT 6.
 
 
 --------------------------------------------------------------------------------
@@ -69,7 +80,7 @@ Execute these steps automatically:
 3. Back up any existing MCP config file first, then safely MERGE the new server entries using my selected platform's EXACT native config path and schema (`"mcpServers"`, VS Code / VS Code Insiders `"servers"` + `"type"` + `"inputs"`, Codex TOML `[mcp_servers.*]`, OpenCode `"mcp"`, etc.) without overwriting existing servers.
 4. For Skills, Hybrid, or Plugin repos, generate and install the Skills and Plugin bundle using my selected platform's native directory layout (e.g., Antigravity `plugin.json`; VS Code / VS Code Insiders `.github/skills/` + `.github/plugin/` + `.vscode/mcp.json`; Claude Code `.claude-plugin/`; Cursor `.cursor-plugin/`; or decomposed MCP + Skills + Rules) after auditing `SKILL.md` and `scripts/`.
 5. Never put real API keys or tokens in tracked git files. Use VS Code `"inputs"` (`"password": true`) when targeting VS Code / VS Code Insiders, or map environment variables safely on other platforms.
-6. Validate all JSON/TOML files and SKILL.md frontmatter, run a quick runtime check, and report the exact paths installed plus any OAuth/reload step needed.
+6. POST-INSTALL AUTO-AUDIT & SURGICAL FIX: Run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json`. If any error or missing item is detected in an MCP config, Plugin, or Skill, surgically fix ONLY those exact errors without touching working entries, re-verify until 0 errors remain, and finish with a summary of installed paths, any surgical fixes made, pending OAuth/API keys, and "✅ ALL MCP, Plugins & Skills: GOOD".
 
 
 --------------------------------------------------------------------------------
@@ -92,7 +103,7 @@ Requirements:
 1. FIRST STOP and ask me which AI platform(s) I am using (Antigravity, VS Code, VS Code Insiders, Cursor, Claude Code, Claude Desktop, Windsurf, Gemini CLI, Codex CLI, Cline / Roo Code, OpenCode, or Other) and Scope (Global / Workspace / Both) — showing detected clients as hints only. Wait for my choice before making any changes.
 2. Check installed runtimes, back up my existing config, and generate + safely merge all selected MCP servers in my chosen platform's EXACT native format without overwriting existing ones.
 3. Generate and install any companion Skills or Plugin bundles for Hybrid repos in the chosen preset using my chosen platform's native layout.
-4. Ask me only if an API key or missing runtime is needed (using VS Code `"inputs"` for VS Code / VS Code Insiders), then validate all JSON/TOML/SKILL.md configs and report the final status.
+4. Ask me only if an API key or missing runtime is needed (using VS Code `"inputs"` for VS Code / VS Code Insiders), then run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json`. Surgically fix ONLY any reported errors in broken MCPs, Plugins, or Skills without touching working items, re-verify until 0 errors remain, and update me with "✅ ALL MCP, Plugins & Skills: GOOD" plus any surgical fixes applied.
 
 
 --------------------------------------------------------------------------------
@@ -109,7 +120,7 @@ Requirements:
 1. If Target Platform(s) or Target Scope is blank, FIRST ask me to pick my platform(s) and scope before installing anything.
 2. Inspect `SKILL.md` and any `scripts/` before copying or enabling third-party skills.
 3. Install into my chosen platform's native skills directory (Antigravity `.agents/skills/` or `~/.gemini/config/skills/`; VS Code & VS Code Insiders `.github/skills/` or `~/.copilot/skills/`; Cursor `.cursor/skills/` or `~/.cursor/skills/`; Claude Code `.claude/skills/` or `~/.claude/skills/`; Windsurf `.windsurf/skills/` or `~/.codeium/windsurf/skills/`; Codex `.codex/skills/`; Cline/Roo `.roo/skills/`; OpenCode `~/.config/opencode/skills/`) or via `npx skills add --agent <platform-slug>`.
-4. Verify each installed `SKILL.md` has valid YAML frontmatter (`name` and `description`) and list all installed skill paths.
+4. Run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json` to verify every installed `SKILL.md` (frontmatter `name`/`description`, body, and local `./scripts/` links). Surgically fix ONLY any detected skill errors without touching working skills, re-verify until 0 errors remain, list installed skill paths, and confirm "✅ ALL MCP, Plugins & Skills: GOOD".
 
 
 --------------------------------------------------------------------------------
@@ -130,7 +141,7 @@ Requirements:
    - Claude Code: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/`, `commands/`, `agents/`, `hooks/`.
    - Cursor: `.cursor-plugin/plugin.json`, `.mcp.json`, `skills/`, `agents/`, `commands/`, `.cursor/rules/*.mdc`.
    - Windsurf / Codex CLI / Gemini CLI / Cline-Roo / OpenCode / Other: decompose cleanly into native MCP config (JSON or TOML) + native skills directory + native rules file (`AGENTS.md`, `.windsurfrules`, `.clinerules`, or `gemini-extension.json`).
-3. Validate all generated JSON/TOML files and `SKILL.md` frontmatter, never hardcode plaintext secrets, and verify required runtimes exist.
+3. Run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json` right after generating the plugin bundle (never hardcode plaintext secrets). Surgically fix ONLY any detected manifest, MCP schema, collision, or `SKILL.md` errors without touching working components, re-verify until 0 errors remain, and confirm "✅ ALL MCP, Plugins & Skills: GOOD".
 
 
 --------------------------------------------------------------------------------
@@ -177,7 +188,11 @@ Execute these steps in order:
    - On Antigravity: surface clickable Marketplace `<plugin-card>` install/sign-in prompts or ask before configuring.
    - On VS Code / VS Code Insiders: generate `"inputs"` (`"password": true`) placeholders or remote HTTP server blocks and ask before activating.
    - On all other platforms: ask before configuring and never hardcode plaintext secrets in tracked files.
-7. Validate every modified JSON/TOML file and `SKILL.md` frontmatter, then give me a clean per-platform checklist of: (a) newly created/installed MCPs, Plugins, and Skills with exact paths, (b) already-installed skipped items, and (c) any items waiting for OAuth sign-in or an API key.
+7. POST-INSTALL AUTO-AUDIT & SURGICAL FIX (Step 5 of README.md):
+   - Immediately run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json`.
+   - If any errors or missing setup pieces are detected in any MCP config, Plugin bundle, or Skill, surgically fix ONLY those specific broken items — NEVER overwrite or disturb already-working MCPs, Plugins, or Skills.
+   - Re-run `scripts/verify_setup.py` (max 2 repair passes) until 0 errors remain.
+8. Give me a clean per-platform health update showing: (a) newly created/installed MCPs, Plugins, and Skills with exact paths, (b) already-installed skipped items, (c) ONLY the items surgically fixed during auto-check (or "None — passed on first check"), (d) any items waiting for OAuth sign-in or an API key, and end with: "✅ ALL MCP, Plugins & Skills: GOOD".
 
 
 --------------------------------------------------------------------------------
@@ -192,7 +207,26 @@ Requirements:
 1. If Source or Target Platform(s) is blank, FIRST ask me to pick my source platform and target platform(s) (plus Global vs. Workspace scope) before writing any files.
 2. Inventory all installed plugins, MCP server endpoints/commands, and skill packs from the source platform while stripping/redacting ALL tokens, cookies, and private credentials.
 3. Translate every MCP config (`"mcpServers"` <-> VS Code `"servers"` + `"type"` + `"inputs"` <-> Codex TOML `[mcp_servers.*]` <-> OpenCode `"mcp"`), Skill folder, and Plugin manifest into the target platform's exact native format (or export a clean, secret-free reproducible bundle).
-4. Validate every generated JSON/TOML and `SKILL.md` file before finishing.
+4. Run `python3 scripts/verify_setup.py --platform <target-platform(s)> --scope <chosen-scope> --json` on the target setup. Surgically fix ONLY any detected schema, manifest, or `SKILL.md` errors without disturbing working entries, re-verify until 0 errors remain, and confirm "✅ ALL MCP, Plugins & Skills: GOOD".
+
+
+--------------------------------------------------------------------------------
+PROMPT 8 — STANDALONE POST-INSTALL HEALTH CHECK & SURGICAL AUTO-FIX
+--------------------------------------------------------------------------------
+Read Step 5 ("Post-Install Auto-Audit, Surgical Auto-Fix & Health Gate") in README.md and run an automated health check on my existing MCP servers, Plugins, and Agent Skills setup.
+
+Target Platform(s) (leave blank to let AI ask me first): [Antigravity / VS Code / VS Code Insiders / Cursor / Claude Code / Claude Desktop / Windsurf / Gemini CLI / Codex CLI / Cline-Roo Code / OpenCode / All]
+Scope (leave blank to let AI ask me first): [Global / Workspace / Both]
+
+Execute these steps in order:
+1. If Target Platform(s) or Scope above is blank, FIRST ask me which platform(s) and scope to audit before modifying anything.
+2. Run the read-only auditor: `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope> --json` (and inspect every reported error/warning without printing secret values).
+3. STRICT SURGICAL AUTO-FIX RULE:
+   - If 0 errors are found: do NOT modify any files.
+   - If errors or missing pieces are found (e.g., broken JSON/TOML, wrong VS Code `"servers"`/`"type"` schema, missing `plugin.json` fields, duplicate plugin MCP names, missing `SKILL.md` frontmatter, or broken local `./scripts/` links): back up the affected file and surgically fix ONLY the specific detected error(s) — NEVER overwrite, reformat, or disturb already-working MCPs, Plugins, or Skills!
+   - If a missing runtime binary (`npx`, `uvx`, `docker`) or OAuth/API key requires my input, ask me clearly instead of guessing.
+4. Re-run `python3 scripts/verify_setup.py --platform <chosen-platform(s)> --scope <chosen-scope>` (max 2 repair passes) to prove 0 errors remain.
+5. Finish with a concise health report listing what was checked, ONLY the exact item(s) surgically fixed (or "None — passed on first check"), any pending OAuth/API keys, and confirm: "✅ ALL MCP, Plugins & Skills: GOOD".
 
 
 ================================================================================
